@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap');
 
 :root{--paper-0:#11110f;--paper-1:#f0eee8;--paper-2:#e3e0d8;--accent:#d7ff3f;--accent-dim:#9fbf25;--accent-glow:rgba(215,255,63,.14);--text-1:#11110f;--text-2:#4f504b;--text-3:#777872;--ff-d:'Bricolage Grotesque',Arial,sans-serif;--ff-b:'Manrope',Arial,sans-serif;--radius:0}
 html{scroll-behavior:smooth}

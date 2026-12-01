@@ -1,0 +1,439 @@
+{
+  "analisis-mensual.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "auditoria-web.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "automatizaciones-sin-codigo.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "automatizaciones.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "como-usar-claude-en-tu-pyme.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "conectar-tus-canales.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "contenido-ia.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "design-system.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": []
+  },
+  "diagnostico-10-puntos.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "diagnostico-digital.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "diagnostico.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "eliminacion-de-datos.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "ga4.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "google-business.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "google-shopping.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "identidad-visual.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "index.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "inpi.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "mercado-libre.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "meta-ads.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "metricas-que-importan.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "privacidad.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "recursos.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "seo-geo.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "seo-local-pymes.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "soluciones.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "terminos.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "tiendanube.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "web-profesional.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "whatsapp-business-setup.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "whatsapp-business.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap",
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog/aumentar-ventas-tiendanube.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog/fichas-de-producto-tiendanube.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog/ga4-ecommerce-pymes.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog/proteger-tu-marca-argentina.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog/tiendanube-guia-completa.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "blog/tiendanube-vs-mercado-libre.html": {
+    "fonts": [],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "recursos/auditoria-tienda-claude.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "ads"
+    ]
+  },
+  "recursos/guia-catalogo-mercado-libre.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "ads"
+    ]
+  },
+  "recursos/prompts-claude-whatsapp.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "ads"
+    ]
+  },
+  "herramientas/product-lock.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": [
+      "gtm"
+    ]
+  }
+}
