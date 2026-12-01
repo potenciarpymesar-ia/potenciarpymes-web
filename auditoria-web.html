@@ -1346,6 +1346,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
   overflow-wrap: anywhere;
 }
 </style>
+<script src="/medicion.js" defer></script>
 </head>
 <body data-service="auditoria-web">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WW77R29R" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1377,7 +1378,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
           <div class="audit-field">
             <label for="auditUrl">Dirección de tu web</label>
             <div class="audit-row">
-              <input class="audit-input" type="text" id="auditUrl" inputmode="url" aria-describedby="auditContactNotice auditStartError" placeholder="ejemplo: mitienda.com.ar" autocomplete="url" data-clarity-mask="true">
+              <input class="audit-input" type="text" id="auditUrl" maxlength="300" inputmode="url" aria-describedby="auditContactNotice auditStartError" placeholder="ejemplo: mitienda.com.ar" autocomplete="url" data-clarity-mask="true">
             </div>
           </div>
           <button class="audit-submit" id="auditStartBtn" type="button">REVISAR MI WEB</button>
@@ -1395,19 +1396,19 @@ footer > p:has(> a[href^="/recursos/"]) > a {
           <p class="lead" style="margin-bottom:1.25rem;">El chequeo terminó. Completá nombre y WhatsApp para ver las señales detectadas en esta página. Tipo de negocio y qué querés mejorar son opcionales.</p>
           <div class="audit-field">
             <label for="auditNombre">Nombre (obligatorio)</label>
-            <input class="audit-input" type="text" id="auditNombre" required autocomplete="name" aria-describedby="auditRevealError" data-clarity-mask="true">
+            <input class="audit-input" type="text" id="auditNombre" maxlength="100" required autocomplete="name" aria-describedby="auditRevealError" data-clarity-mask="true">
           </div>
           <div class="audit-field">
             <label for="auditWhatsapp">WhatsApp (obligatorio)</label>
-            <input class="audit-input" type="tel" id="auditWhatsapp" required autocomplete="tel" placeholder="11 1234 5678" aria-describedby="auditRevealError" data-clarity-mask="true">
+            <input class="audit-input" type="tel" id="auditWhatsapp" maxlength="30" required autocomplete="tel" placeholder="11 1234 5678" aria-describedby="auditRevealError" data-clarity-mask="true">
           </div>
           <div class="audit-field">
             <label for="auditTipoNegocio">Tipo de negocio</label>
-            <input class="audit-input" type="text" id="auditTipoNegocio" placeholder="ej. indumentaria, gastronomía, servicios" data-clarity-mask="true">
+            <input class="audit-input" type="text" id="auditTipoNegocio" maxlength="150" placeholder="ej. indumentaria, gastronomía, servicios" data-clarity-mask="true">
           </div>
           <div class="audit-field">
             <label for="auditProblema">¿Qué te gustaría mejorar?</label>
-            <input class="audit-input" type="text" id="auditProblema" placeholder="ej. no me encuentran en Google" data-clarity-mask="true">
+            <input class="audit-input" type="text" id="auditProblema" maxlength="500" placeholder="ej. no me encuentran en Google" data-clarity-mask="true">
           </div>
           <button class="audit-submit" id="auditRevealBtn" type="button">Ver mi resultado</button>
           <p class="audit-note">Al enviar, aceptás que use tus datos para contactarte, según mi <a href="/privacidad">política de privacidad</a>.</p>
@@ -1713,6 +1714,8 @@ footer > p:has(> a[href^="/recursos/"]) > a {
     window.ppTrack('audit_contact_submitted', { flow: 'chequeo_web' });
     submitContact({ token: token, nombre: nombre, whatsapp: whatsapp, tipoNegocio: tipoNegocio, problema: problema }).then(function(data){
       window.ppTrack('generate_lead', { form_name: 'chequeo_web', flow: 'chequeo_web' });
+      window.ppTrack('chequeo_web_pedido', { flow: 'chequeo_web' });
+      if (window.ppPixel) window.ppPixel('chequeo_web_pedido');
       window.ppTrack(data.stored ? 'audit_contact_saved' : 'audit_contact_sent', { flow: 'chequeo_web' });
       tool.setAttribute('aria-busy', 'false');
       contactStatus.textContent = '';

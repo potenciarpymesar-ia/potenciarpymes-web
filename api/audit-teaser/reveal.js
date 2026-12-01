@@ -57,6 +57,11 @@ module.exports = async (req, res) => {
     res.status(400).json({ error: 'invalid_fields' });
     return;
   }
+  const allowed = ['token', 'nombre', 'whatsapp', 'tipoNegocio', 'problema', 'requestId', 'hp'];
+  if (Object.keys(body).some((key) => !allowed.includes(key))) {
+    res.status(400).json({ error: 'invalid_fields' });
+    return;
+  }
   const { token, nombre, whatsapp, tipoNegocio, problema, requestId } = body;
 
   if (
@@ -76,7 +81,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  if (nombre.length > 200 || whatsapp.length > 60 || (tipoNegocio || '').length > 200 || (problema || '').length > 500) {
+  if (nombre.length > 100 || whatsapp.length > 30 || (tipoNegocio || '').length > 150 || (problema || '').length > 500) {
     res.status(400).json({ error: 'field_too_long' });
     return;
   }

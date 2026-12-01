@@ -9,6 +9,10 @@ const { isRateLimited, getClientIp } = require('./_lib/rateLimit');
 // También lo usa el formulario simple de contacto de la home (mismo bug,
 // mismo fix): ese envío no trae score/nivel/canales/brechas, solo rubro.
 
+const ALLOWED_FIELDS = ['nombre', 'whatsapp', 'score', 'nivel', 'canales', 'brechas', 'rubro', 'requestId', 'problema_declarado', 'respuestas'];
+// rubro junta profesión, etapa y web en el formulario de Web Profesional.
+const MAX_LENGTH = { nombre: 100, whatsapp: 30, nivel: 300, canales: 300, brechas: 300, rubro: 400, problema_declarado: 500 };
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' });
@@ -25,11 +29,28 @@ module.exports = async (req, res) => {
     res.status(400).json({ error: 'invalid_fields' });
     return;
   }
+  if (Object.keys(body).some((key) => key !== 'hp' && !ALLOWED_FIELDS.includes(key))) {
+    res.status(400).json({ error: 'invalid_fields' });
+    return;
+  }
   const { nombre, whatsapp, score, nivel, canales, brechas, rubro, requestId, problema_declarado, respuestas } = body;
 
   if (typeof nombre !== 'string' || !nombre.trim() || typeof whatsapp !== 'string') {
     res.status(400).json({ error: 'missing_fields' });
     return;
+  }
+
+  for (const [key, max] of Object.entries(MAX_LENGTH)) {
+    const value = body[key];
+    if (value === undefined || value === null) continue;
+    if (typeof value !== 'string') {
+      res.status(400).json({ error: 'invalid_fields' });
+      return;
+    }
+    if (value.length > max) {
+      res.status(400).json({ error: 'field_too_long' });
+      return;
+    }
   }
 
   const digits = whatsapp.replace(/[^0-9]/g, '').length;
@@ -46,15 +67,15 @@ module.exports = async (req, res) => {
 
   try {
     const receipt = await notifyDiagnosticLead({
-    nombre: nombre.trim().slice(0, 200),
-    whatsapp: whatsapp.trim().slice(0, 60),
+    nombre: nombre.trim(),
+    whatsapp: whatsapp.trim(),
     score: Number.isFinite(score) ? score : null,
-    nivel: typeof nivel === 'string' ? nivel.slice(0, 300) : '',
-    canales: typeof canales === 'string' ? canales.slice(0, 300) : '',
-    brechas: typeof brechas === 'string' ? brechas.slice(0, 300) : '',
-    rubro: rubro ? String(rubro).slice(0, 300) : '',
+    nivel: nivel || '',
+    canales: canales || '',
+    brechas: brechas || '',
+    rubro: rubro || '',
     ...(requestId ? { requestId } : {}),
-    problema_declarado: problema_declarado ? String(problema_declarado).slice(0, 500) : '',
+    problema_declarado: problema_declarado || '',
     ...(respuestas ? { respuestas: {
       q1: respuestas.q1, q2: respuestas.q2, q3: respuestas.q3, q5: respuestas.q5,
     } } : {}),

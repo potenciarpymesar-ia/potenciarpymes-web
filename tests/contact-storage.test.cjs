@@ -230,11 +230,11 @@ test('audit reveal preserves the score when sheet storage and Resend succeed', a
   assert.deepEqual(result.data.score, { passed: 1, total: 2 });
 });
 
-test('diagnostic contact fields are normalized before reaching storage', async () => {
+test('diagnostic contact fields at the limit reach storage and an odd score is dropped', async () => {
   const h = harness(env2, [sheetReceipt, emailReceipt]);
   const result = await h.request('api/diagnostic-lead.js', {
-    ...lead, nivel: 'a'.repeat(1000), canales: [], brechas: 'b'.repeat(1000),
-    score: {}, rubro: 'c'.repeat(1000),
+    ...lead, nivel: 'a'.repeat(300), canales: '', brechas: 'b'.repeat(300),
+    score: {}, rubro: 'c'.repeat(400),
   });
   assert.equal(result.code, 200);
   const payload = JSON.parse(h.calls[0].options.body);
@@ -242,7 +242,18 @@ test('diagnostic contact fields are normalized before reaching storage', async (
   assert.equal(payload.canales, '');
   assert.equal(payload.brechas.length, 300);
   assert.equal(payload.score, null);
-  assert.equal(payload.rubro.length, 300);
+  assert.equal(payload.rubro.length, 400);
+});
+
+for (const [name, extra, error] of [
+  ['oversized text', { nivel: 'a'.repeat(1000) }, 'field_too_long'],
+  ['wrong type', { canales: [] }, 'invalid_fields'],
+]) test(`diagnostic contact with ${name} is rejected before reaching storage`, async () => {
+  const h = harness(env2, [sheetReceipt, emailReceipt]);
+  const result = await h.request('api/diagnostic-lead.js', { ...lead, ...extra });
+  assert.equal(result.code, 400);
+  assert.equal(result.data.error, error);
+  assert.equal(h.calls.length, 0);
 });
 
 test('the browser receipt excludes the sheet URL and token', async () => {
@@ -270,12 +281,15 @@ for (const cached of [false, true]) {
   });
 }
 
+// Solo el chequeo web recibe token: cada ruta rechaza campos que no son suyos.
+const bodyFor = (endpoint) => endpoint.includes('reveal') ? { ...lead, token: token() } : { ...lead };
+
 for (const endpoint of ['api/diagnostic-lead.js', 'api/audit-teaser/reveal.js']) {
   const testEnv = { ...env, AUDIT_TOKEN_SECRET: 'test-secret' };
   for (const whatsapp of ['abc', '123', '1234567890123456']) {
     test(`${endpoint} rejects WhatsApp ${whatsapp} without calling a provider`, async () => {
       const h = harness(testEnv);
-      const result = await h.request(endpoint, { ...lead, token: token(), whatsapp });
+      const result = await h.request(endpoint, { ...bodyFor(endpoint), whatsapp });
       assert.equal(result.code, 400);
       assert.equal(result.data.error, 'invalid_whatsapp');
       assert.equal(h.calls.length, 0);
@@ -284,14 +298,14 @@ for (const endpoint of ['api/diagnostic-lead.js', 'api/audit-teaser/reveal.js'])
 
   test(`${endpoint} accepts a formatted WhatsApp number`, async () => {
     const h = harness(testEnv, [{ body: { stored: true, leadId: 'lead-whatsapp' } }]);
-    const result = await h.request(endpoint, { ...lead, token: token(), whatsapp: '+54 9 11 2345-6789' });
+    const result = await h.request(endpoint, { ...bodyFor(endpoint), whatsapp: '+54 9 11 2345-6789' });
     assert.equal(result.code, 200);
     assert.equal(h.calls.length, 1);
   });
 
   test(`${endpoint} rejects the filled honeypot without calling a provider`, async () => {
     const h = harness(testEnv);
-    const result = await h.request(endpoint, { ...lead, token: token(), hp: 'x' });
+    const result = await h.request(endpoint, { ...bodyFor(endpoint), hp: 'x' });
     assert.equal(result.code, 400);
     assert.equal(result.data.error, 'invalid_fields');
     assert.equal(h.calls.length, 0);

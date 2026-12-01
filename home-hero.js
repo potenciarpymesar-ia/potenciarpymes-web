@@ -91,21 +91,33 @@
       if (gsap) gsap.set(Array.from(lines).concat(inners), { clearProps:'transform,overflow' });
     }
 
+    // La entrada esconde el título para revelarlo: solo vale si todavía no se vio.
+    // En celular nunca, porque en equipos lentos se veía aparecer, desaparecer y volver.
+    function skipEntrance() {
+      if (env.matchMedia && env.matchMedia('(max-width: 780px)').matches) return true;
+      var perf = env.performance;
+      var paint = perf && perf.getEntriesByName && perf.getEntriesByName('first-contentful-paint')[0];
+      return !!paint && perf.now() - paint.startTime > 300;
+    }
+
     function build() {
       clear();
       if (gsap && !media.matches) {
         root.classList.add('has-hero-motion');
-        var entrance = gsap.timeline({ paused:true, defaults:{ ease:'power3.out' } });
-        // Revelado tipo cortina: cada línea sube desde su máscara. El texto nunca se desvanece
-        // y, si el script falla, queda visible en su lugar.
-        entrance.set(lines, { overflow:'hidden' }, 0)
-          .from(inners, { yPercent:105, duration:0.8, stagger:0.09, clearProps:'transform' }, 0)
-          .set(lines, { clearProps:'overflow' }, '>');
+        var entrance = null;
+        if (!skipEntrance()) {
+          // Revelado tipo cortina: cada línea sube desde su máscara. El texto nunca se desvanece
+          // y, si el script falla, queda visible en su lugar.
+          entrance = gsap.timeline({ paused:true, defaults:{ ease:'power3.out' } });
+          entrance.set(lines, { overflow:'hidden' }, 0)
+            .from(inners, { yPercent:105, duration:0.8, stagger:0.09, clearProps:'transform' }, 0)
+            .set(lines, { clearProps:'overflow' }, '>');
+        }
         // Los cinco canales se resaltan de a uno, en bucle, mientras el hero está visible.
         var story = gsap.timeline({ paused:true, repeat:-1 });
         Array.from(channels).forEach(function (channel, i) { story.call(setLit, [i], i * STEP); });
         story.to({}, { duration: Math.max(1, channels.length) * STEP });
-        animations = [entrance, story];
+        animations = entrance ? [entrance, story] : [story];
       }
       sync();
     }

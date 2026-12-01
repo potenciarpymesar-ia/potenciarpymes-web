@@ -451,6 +451,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
   overflow-wrap: anywhere;
 }
 </style>
+<script src="/medicion.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -474,6 +475,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Respondé cuatro preguntas sobre cómo vendés, atraés clientes y medís resultados.</p><p class="diag-disclosure">Gratis. La orientación se basa en tus respuestas; no incluye una revisión de tus canales. Sirve con o sin web.</p><p class="diag-disclosure">Al terminar las preguntas te pido nombre y WhatsApp para identificar tus respuestas y poder contactarte. La orientación se muestra en esta página.</p>
   </section>
   <p class="diag-kicker">4 preguntas · gratis · orientación al final</p>
+
+  <p class="diag-aviso">Gratis. Al final te pido nombre y WhatsApp para contactarte; la orientación se muestra acá.</p>
 
   <!-- PROGRESS -->
   <div class="progress-wrap" id="progressWrap">
@@ -563,11 +566,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="contact-form">
         <div class="field">
           <label for="inp-nombre">Nombre</label>
-          <input type="text" id="inp-nombre" placeholder="Tu nombre" autocomplete="given-name" oninput="checkContact()" data-clarity-mask="true">
+          <input type="text" id="inp-nombre" maxlength="100" placeholder="Tu nombre" autocomplete="given-name" oninput="checkContact()" data-clarity-mask="true">
         </div>
         <div class="field">
           <label for="inp-wa">WhatsApp</label>
-          <input type="tel" id="inp-wa" placeholder="+54 9 11..." autocomplete="tel" oninput="checkContact()" data-clarity-mask="true">
+          <input type="tel" id="inp-wa" maxlength="30" placeholder="+54 9 11..." autocomplete="tel" oninput="checkContact()" data-clarity-mask="true">
         </div>
       </div>
       <div class="actions">
@@ -629,7 +632,7 @@ var diagnosticSubmitting = false;
 var diagnosticStored = false;
 var submitDiagnosticContact = window.ppCreateContactSubmitter('/api/diagnostic-lead');
 var diagnosisStarted = false;
-function trackDiagnosisStart(){if(!diagnosisStarted){diagnosisStarted=true;ppTrack('diagnostico_iniciado', { flow:'diagnostico_inicial' });}}
+function trackDiagnosisStart(){if(!diagnosisStarted){diagnosisStarted=true;ppTrack('diagnostico_iniciado', { flow:'diagnostico_inicial' });if(window.ppPixel)window.ppPixel('test_iniciado');}}
 document.querySelectorAll('.option').forEach(function(opt){opt.addEventListener('click',trackDiagnosisStart);});
 
 /* ── MULTI-SELECT ── */
@@ -805,6 +808,7 @@ async function showResult() {
   ppTrack('generate_lead', leadEvent);
   ppTrack(receipt.stored === true ? 'diagnostico_contact_saved' : 'diagnostico_contact_sent', { flow:'diagnostico_inicial' });
   ppTrack('diagnostico_completado', { flow:'diagnostico_inicial' });
+  if(window.ppPixel)window.ppPixel('test_completado');
   ppTrack('diagnosis_completed', { flow:'diagnostico_inicial' });
   status.textContent = 'Listo, recibí tus datos.';
   document.getElementById('diagnosticSavedStatus').textContent = 'Te voy a escribir por WhatsApp para conversar sobre tu orientación.';

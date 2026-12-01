@@ -38,3 +38,18 @@ body::before{opacity:.62;background:radial-gradient(ellipse 42% 36% at 18% 58%,r
 @media(max-width:900px){.page{grid-template-columns:1fr;gap:1.2rem;padding-top:7.5rem}.diag-intro{grid-column:1;grid-row:auto;position:static;margin-bottom:3rem}.diag-intro h2{font-size:clamp(4rem,14vw,7rem)}.diag-intro::after{position:absolute;right:1rem;top:4rem;z-index:-1;margin:0;font-size:38vw;opacity:.5}.diag-kicker,.progress-wrap,.card{grid-column:1}.card{min-height:0}}
 @media(max-width:520px){.nav{height:68px}.nav-back{font-size:.61rem}.page{padding-top:6.5rem;padding-bottom:3rem}.diag-intro{margin-bottom:2rem}.diag-intro h2{font-size:clamp(3.7rem,16vw,5.5rem)}.question-h{font-size:clamp(2.5rem,11vw,4rem)}.card{padding:1.5rem 1.25rem}.actions{flex-direction:column-reverse}.btn-next,.btn-back{width:100%}.score-wrap{align-items:flex-start}.score-circle{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}.step{animation:none}}
+/* Celular: la primera pregunta entra en la pantalla inicial (375x812). */
+.diag-aviso{display:none}
+@media(max-width:520px){
+  .page{padding-top:5.25rem;gap:.75rem}
+  .diag-aviso{display:block;grid-column:1;margin:0;color:rgba(240,238,232,.82);font-size:.82rem;line-height:1.5}
+  .diag-kicker{display:none}
+  .diag-intro{order:3;margin:2rem 0 0}.diag-intro::after{display:none}
+  .progress-wrap{margin-bottom:0}
+  .card{padding:1.15rem 1.25rem}
+  .step-label{margin-bottom:.5rem}
+  .question-h{margin-bottom:.4rem;font-size:2rem}
+  .question-sub{margin-bottom:.75rem}
+  .option{min-height:52px;padding-block:.65rem}
+  #step1 .actions{margin-top:1rem}
+}
