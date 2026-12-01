@@ -125,7 +125,7 @@ test('ningún archivo público contiene el domicilio fiscal', () => {
 test('la política de privacidad nombra al responsable y no cita calle ni número', () => {
   const text = visibleText(read('privacidad.html'));
   assert.ok(text.includes('nombre comercial potenciar pymes'));
-  assert.ok(text.includes('noviembre de 2026'));
+  assert.ok(text.includes('diciembre de 2026'));
   assert.ok(!/(domicilio|calle)[^.]{0,80}\b\d{2,5}\b/.test(text), 'no debe haber calle con número');
 });
 
