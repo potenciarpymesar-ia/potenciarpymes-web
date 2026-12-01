@@ -11,16 +11,36 @@ const pages = ['', 'blog', 'recursos', 'herramientas'].flatMap((dir) => fs.readd
   .filter((name) => name.endsWith('.html'))
   .map((name) => path.posix.join(dir, name)));
 
+function run({ host = 'ejemplo.invalid', search = '', storage = new Map(), tools = 'gtm pixel ads clarity', fbq, blockedStorage = false } = {}) {
+  let listener;
+  const scripts = [];
+  const notices = [];
+  const window = {
+    location: { hostname: host, search },
+    sessionStorage: {
+      getItem: (k) => { if (blockedStorage) throw new Error('bloqueado'); return storage.has(k) ? storage.get(k) : null; },
+      setItem: (k, v) => { if (blockedStorage) throw new Error('bloqueado'); storage.set(k, v); },
+      removeItem: (k) => { storage.delete(k); },
+    },
+    ...(fbq ? { fbq } : {}),
+  };
+  const document = {
+    currentScript: { getAttribute: (name) => (name === 'data-medicion' ? tools : null) },
+    addEventListener: (type, fn, capture) => { assert.equal(type, 'click'); assert.equal(capture, true); listener = fn; },
+    createElement: (tag) => ({ tag, style: {}, setAttribute() {} }),
+    head: { appendChild: (el) => scripts.push(el.src) },
+    body: { appendChild: (el) => notices.push(el.textContent) },
+  };
+  vm.runInNewContext(read('medicion.js'), { window, document, URLSearchParams });
+  const click = (href) => listener({ target: { closest: () => (href ? { href } : null) } });
+  return { window, scripts, notices, storage, click };
+}
+
+// Las acciones se prueban con un Píxel falso en un dominio sin medición.
 function load() {
   const calls = [];
-  let listener;
-  const context = {
-    window: { fbq: (...args) => calls.push(args) },
-    document: { addEventListener: (type, fn, capture) => { assert.equal(type, 'click'); assert.equal(capture, true); listener = fn; } },
-  };
-  vm.runInNewContext(read('medicion.js'), context);
-  const click = (href) => listener({ target: { closest: () => (href ? { href } : null) } });
-  return { calls: () => JSON.parse(JSON.stringify(calls)), pixel: context.window.ppPixel, click };
+  const page = run({ fbq: (...args) => calls.push(args) });
+  return { calls: () => JSON.parse(JSON.stringify(calls)), pixel: page.window.ppPixel, click: page.click };
 }
 
 test('cada acción manda un solo evento de Meta con parámetros fijos', () => {
@@ -66,12 +86,49 @@ test('solo los enlaces de WhatsApp cuentan como contacto', () => {
   assert.deepEqual(m.calls(), [['track', 'Contact']]);
 });
 
-test('todas las páginas con Píxel cargan medicion.js una sola vez', () => {
+test('en potenciarpymes.ar carga las herramientas declaradas por la página', () => {
+  const full = run({ host: 'potenciarpymes.ar' });
+  assert.deepEqual(full.scripts.map((src) => new URL(src).hostname), ['www.googletagmanager.com', 'connect.facebook.net', 'www.clarity.ms', 'www.googletagmanager.com']);
+  assert.deepEqual(full.notices, []);
+  assert.equal(full.window.fbq.queue.length, 2);
+  const onlyManager = run({ host: 'potenciarpymes.ar', tools: 'gtm' });
+  assert.equal(onlyManager.scripts.length, 1);
+  assert.equal(onlyManager.window.fbq, undefined);
+});
+
+test('fuera de potenciarpymes.ar no carga nada, ni pidiéndolo en otros dominios', () => {
+  for (const host of ['warm-khapse-af459b.netlify.app', 'deploy-preview-7--warm-khapse-af459b.netlify.app', 'potenciarpymes.ar.ejemplo.com',
+    'otro-potenciar-pymes.vercel.app', 'potenciarpymes-x-otro-equipo.vercel.app', 'potenciarpymes-abc123-potenciar-pymes.vercel.app', 'localhost']) {
+    const page = run({ host, search: host.includes('vercel.app') && host.startsWith('potenciarpymes-abc') || host === 'localhost' ? '' : '?medir=1' });
+    assert.deepEqual(page.scripts, [], host);
+    assert.equal(page.window.fbq, undefined, host);
+    assert.equal(typeof page.window.ppPixel, 'function', host);
+  }
+});
+
+test('la prueba se habilita con medir=1, dura en la pestaña y se apaga con medir=0', () => {
+  const host = 'potenciarpymes-abc123-potenciar-pymes.vercel.app';
+  const storage = new Map();
+  const first = run({ host, search: '?medir=1', storage });
+  assert.equal(first.scripts.length, 4);
+  assert.deepEqual(first.notices, ['Medición de prueba activa']);
+  assert.equal(run({ host, storage }).scripts.length, 4);
+  assert.equal(run({ host, search: '?medir=0', storage }).scripts.length, 0);
+  assert.equal(run({ host, storage }).scripts.length, 0);
+  assert.equal(run({ host, search: '?medir=1', blockedStorage: true }).scripts.length, 4);
+});
+
+test('ninguna página carga medición por su cuenta', () => {
+  let measured = 0;
   for (const page of pages) {
     const html = read(page);
-    const expected = html.includes("fbq('init'") ? 1 : 0;
-    assert.equal(html.split('src="/medicion.js"').length - 1, expected, page);
+    assert.doesNotMatch(html, /gtm\.js|gtag\/js\?id=|fbevents\.js|clarity\.ms\/tag|ns\.html\?id=|facebook\.com\/tr\?|fbq\('init'/, page);
+    const tags = html.match(/<script src="\/medicion\.js" defer data-medicion="[a-z ]+"><\/script>/g) || [];
+    assert.equal(tags.length, html.split('/medicion.js').length - 1, page);
+    assert.ok(tags.length <= 1, page);
+    measured += tags.length;
   }
+  assert.equal(measured, 41);
 });
 
 test('el test y el chequeo cuentan recién cuando el envío salió bien', () => {
