@@ -35,6 +35,21 @@ test('cada acción manda un solo evento de Meta con parámetros fijos', () => {
   ]);
 });
 
+test('cada formulario de contacto cuenta con su propio nombre y solo si el envío sale bien', () => {
+  const m = load();
+  m.pixel('contacto_portada');
+  m.pixel('contacto_web_profesional');
+  assert.deepEqual(m.calls(), [
+    ['track', 'Lead', { content_name: 'contacto_portada' }],
+    ['track', 'Lead', { content_name: 'contacto_web_profesional' }],
+  ]);
+  for (const [file, action] of [['index.html', 'contacto_portada'], ['web-profesional.html', 'contacto_web_profesional']]) {
+    const html = read(file);
+    assert.equal(html.split(`ppPixel('${action}')`).length - 1, 1, file);
+    assert.ok(html.includes(`submitContact(data).then(function(receipt){if(window.ppPixel)window.ppPixel('${action}');`), file);
+  }
+});
+
 test('una acción desconocida no manda nada', () => {
   const m = load();
   m.pixel('cualquiera');

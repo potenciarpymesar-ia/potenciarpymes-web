@@ -7,6 +7,8 @@
     test_iniciado: ['trackCustom', 'TestIniciado'],
     test_completado: ['track', 'Lead', { content_name: 'test_4_preguntas' }],
     chequeo_web_pedido: ['track', 'Lead', { content_name: 'chequeo_web' }],
+    contacto_portada: ['track', 'Lead', { content_name: 'contacto_portada' }],
+    contacto_web_profesional: ['track', 'Lead', { content_name: 'contacto_web_profesional' }],
     clic_whatsapp: ['track', 'Contact']
   };
 
