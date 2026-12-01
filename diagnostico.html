@@ -786,7 +786,7 @@ async function showResult() {
   } catch (error) {
     var invalidWhatsapp = error.code === 'invalid_whatsapp';
     status.textContent = invalidWhatsapp ? 'Revisá el número de WhatsApp: incluí el código de área (por ejemplo, 11 2345 6789).' : 'No pude confirmar el envío. Tus respuestas siguen acá: podés reintentar o escribirme por WhatsApp.';
-    fallback.href = 'https://wa.me/5491150161326?text=' + encodeURIComponent('Hola, quise completar el test pero el envío falló. Mi nombre es ' + nombre + '.');
+    fallback.href = 'https://wa.me/5491150161326?text=' + encodeURIComponent('Hola, quise completar el test pero el envío falló.');
     fallback.hidden = invalidWhatsapp;
     ppTrack('diagnostico_error', { flow:'diagnostico_inicial', stage:'contact_delivery' });
     return;
@@ -809,7 +809,8 @@ async function showResult() {
   status.textContent = 'Listo, recibí tus datos.';
   document.getElementById('diagnosticSavedStatus').textContent = 'Te voy a escribir por WhatsApp para conversar sobre tu orientación.';
 
-  var message = 'Hola, soy ' + nombre + '. Hice el test y mi primer tema es: ' + gaps[0].title + '. Quiero conversar sobre por dónde empezar.';
+  // Sin nombre ni teléfono: las herramientas de medición leen este enlace.
+  var message = 'Hola, hice el test y mi primer tema es: ' + gaps[0].title + '. Quiero conversar sobre por dónde empezar.';
   document.getElementById('res-result-whatsapp').href = 'https://wa.me/5491150161326?text=' + encodeURIComponent(message);
   if (answers.q1.includes('tiendanube') || answers.q1.includes('redes')) {
     document.getElementById('res-web-check').textContent = 'Ahora revisá tu web con el chequeo gratis →';

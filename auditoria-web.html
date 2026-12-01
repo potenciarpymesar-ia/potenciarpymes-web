@@ -1727,7 +1727,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
       window.ppTrack('audit_error', { flow: 'chequeo_web', stage: 'contact' });
       var invalidWhatsapp = error.code === 'invalid_whatsapp';
       revealError.textContent = invalidWhatsapp ? 'Revisá el número de WhatsApp: incluí el código de área (por ejemplo, 11 2345 6789).' : 'No pude confirmar el envío. Tus datos y la web ingresada siguen acá: podés reintentar.';
-      fallback.href = 'https://wa.me/5491150161326?text=' + encodeURIComponent('Hola, quise ver el chequeo de mi web pero el envío falló. Mi nombre es ' + nombre + '.');
+      fallback.href = 'https://wa.me/5491150161326?text=' + encodeURIComponent('Hola, quise ver el chequeo de mi web pero el envío falló.');
       fallback.hidden = invalidWhatsapp;
       revealError.classList.add('visible');
       revealBtn.focus();
