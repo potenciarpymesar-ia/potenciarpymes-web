@@ -142,12 +142,14 @@ test('terminos.html existe, está en el sitemap y en llms.txt', () => {
   assert.match(read('llms.txt'), /20-27768640-7/);
 });
 
-test('la home deja preparado el lugar para la verificación de dominio de Meta', () => {
+test('la home incluye una metaetiqueta activa de verificación de dominio de Meta', () => {
   const home = read('index.html');
-  const head = home.slice(0, home.indexOf('</head>'));
-  assert.match(head, /<!--[\s\S]*?facebook-domain-verification[\s\S]*?-->/);
-  assert.ok(!/<meta\s+name="facebook-domain-verification"/i.test(head.replace(/<!--[\s\S]*?-->/g, '')),
-    'la etiqueta real se agrega cuando Meta entregue el código');
+  const head = home.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  assert.ok(head, 'falta el head de la home');
+  const markup = head[1].replace(/<!--[\s\S]*?-->/g, '');
+  const tags = markup.match(/<meta\s+name="facebook-domain-verification"[^>]*>/gi) || [];
+  assert.equal(tags.length, 1);
+  assert.match(tags[0], /^<meta\s+name="facebook-domain-verification"\s+content="[a-z0-9]+"\s*\/?>$/i);
 });
 
 test('los datos estructurados de la organización incluyen nombre legal, CUIT y ciudad, sin dirección postal', () => {
