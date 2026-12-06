@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const home = read('index.html');
-const person = { '@type': 'Person', '@id': 'https://potenciarpymes.ar/#jonathan', name: 'Jonathan' };
+const person = { '@type': 'Person', '@id': 'https://potenciarpymes.ar/#jonathan', name: 'Jonathan Frenquel' };
 function nodes(value) {
   if (!value || typeof value !== 'object') return [];
   return Array.isArray(value) ? value.flatMap(nodes) : [value, ...Object.values(value).flatMap(nodes)];
@@ -150,6 +150,9 @@ test('home identifies one founder Person and links him to the organization', () 
   assert.equal(people.length, 1);
   assert.deepEqual(people[0], {
     ...person,
+    givenName: 'Jonathan',
+    familyName: 'Frenquel',
+    sameAs: ['https://www.linkedin.com/in/jfrenquel/'],
     jobTitle: 'Fundador y consultor de Potenciar Pymes',
     description: 'Ordena y mejora tiendas Tiendanube, publicaciones de Mercado Libre y redes sociales de pymes argentinas. Trabaja en SEO y GEO, procesos y sistemas a medida.',
     image: {

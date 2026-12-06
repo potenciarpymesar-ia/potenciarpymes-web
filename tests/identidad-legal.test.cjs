@@ -85,7 +85,7 @@ test('eliminacion-de-datos.html existe y está enlazada desde sitemap, llms y Tu
   assert.ok(fs.existsSync(path.join(root, 'eliminacion-de-datos.html')));
   assert.ok(identityPages.includes('eliminacion-de-datos.html'));
   assert.ok(publicFiles().includes('eliminacion-de-datos.html'), 'la página nueva debe quedar cubierta por el control de domicilio fiscal');
-  assert.match(read('sitemap.xml'), /<loc>https:\/\/potenciarpymes\.ar\/eliminacion-de-datos<\/loc>\s*<lastmod>2026-11-17<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.6<\/priority>/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/potenciarpymes\.ar\/eliminacion-de-datos<\/loc>\s*<lastmod>2026-12-04<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.6<\/priority>/);
   assert.match(read('llms.txt'), /https:\/\/potenciarpymes\.ar\/eliminacion-de-datos/);
   const rights = read('privacidad.html').match(/<h2>Tus derechos<\/h2>([\s\S]*?)<\/div>/)?.[1];
   assert.match(rights || '', /href="\/eliminacion-de-datos"/);

@@ -43,7 +43,7 @@ test('fichas: sitemap y llms incluyen el recurso con la fecha y campos del blog'
   const entries = [...read('sitemap.xml').matchAll(/<url>([\s\S]*?)<\/url>/g)]
     .filter(([, entry]) => entry.includes(`<loc>${url}</loc>`));
   assert.equal(entries.length, 1);
-  assert.match(entries[0][1], /<lastmod>2026-11-23<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.6<\/priority>/);
+  assert.match(entries[0][1], /<lastmod>2026-12-04<\/lastmod>\s*<changefreq>monthly<\/changefreq>\s*<priority>0\.6<\/priority>/);
   assert.ok(read('llms.txt').includes(url));
 });
 
@@ -63,7 +63,7 @@ test('fichas: JSON-LD válido con BlogPosting, BreadcrumbList y FAQPage coherent
   assert.equal(article.url, url);
   assert.equal(article.headline, visible(html.match(/<h1>(.*?)<\/h1>/)[1]));
   assert.equal(article.description, html.match(/<meta name="description" content="([^"]+)"/)[1]);
-  assert.equal(article.dateModified, '2026-11-23');
+  assert.equal(article.dateModified, '2026-12-04');
   const breadcrumb = blocks.find((block) => block['@type'] === 'BreadcrumbList');
   assert.equal(breadcrumb.itemListElement.at(-1).item, url);
   const faq = blocks.find((block) => block['@type'] === 'FAQPage');

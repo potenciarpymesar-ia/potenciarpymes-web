@@ -5,3 +5,8 @@ Thumbs.db
 .worktrees/
 
 node_modules/
+
+# Disposable local browser profiles and test run output (Tanda 15A).
+qa/.chrome-visibilidad*/
+qa/visibilidad-ia-*.log
+qa/visibilidad-ia-key.txt

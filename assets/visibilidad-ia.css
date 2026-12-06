@@ -1,0 +1,68 @@
+/* Shared static content: readable without JavaScript and able to shrink on mobile. */
+.ia-answer, .ia-updated {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ia-updated {
+  margin-block: 1rem;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+.ia-faq {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 56px) 20px;
+  overflow-wrap: anywhere;
+}
+.ia-faq h2 {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: normal;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+}
+.ia-faq-item {
+  min-width: 0;
+  max-width: 100%;
+  padding-block: 1rem;
+  border-top: 1px solid currentColor;
+}
+.ia-faq-item h3 {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+  margin-bottom: .6rem;
+}
+.ia-faq-item p { font-size: 1rem; line-height: 1.7; max-width: 70ch; }
+footer .discovery-links {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 100%;
+  gap: 8px 20px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 24px;
+  font-size: .8rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+footer .discovery-links a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+footer .discovery-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
