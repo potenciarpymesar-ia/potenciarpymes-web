@@ -49,7 +49,8 @@ test('home explains how Jonathan works between cases and the starting options, w
 
 test('the home tells one story: one photo of Jonathan, the diagnostic and what it delivers together, no Power BI', () => {
   const photos = [...home.matchAll(/<img\b[^>]*src="[^"]*jonathan[^"]*"/g)];
-  assert.equal(photos.length, 1, 'Jonathan appears once, in the hero');
+  // Hero «Opción 1» (diciembre de 2026): el dueño pidió el hero sin retrato; la foto sigue publicada para el JSON-LD.
+  assert.equal(photos.length, 0, 'the approved hero has no portrait of Jonathan');
   assert.ok(home.indexOf('class="diagnostic"') < home.indexOf('class="statement"'));
   assert.ok(home.indexOf('class="statement"') < home.indexOf('class="professional-launch"'));
   assert.ok(home.indexOf('class="professional-launch"') < home.indexOf('id="contacto"'));

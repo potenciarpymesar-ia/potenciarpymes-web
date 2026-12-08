@@ -37,7 +37,7 @@ components:
 
 **Creative North Star: "Editorial de marca"**
 
-Identidad editorial contemporánea: titulares con carácter, contraste fuerte, aire y un acento lima reconocible. El contenido de negocio, la foto del fundador y los canales que se conectan sostienen la comunicación; los efectos acompañan su lectura.
+Identidad editorial contemporánea: titulares con carácter, contraste fuerte, aire y un acento lima reconocible. El contenido de negocio y los cinco frentes de trabajo sostienen la comunicación; los efectos acompañan su lectura.
 
 Este documento registra la identidad vigente del código y las decisiones confirmadas por el usuario. No propone un rediseño. Los valores compartidos se mantienen en design-tokens.json; este registro no reemplaza su proceso de generación. Los ajustes específicos del hero están en home-hero.css y home-hero.js.
 
@@ -58,7 +58,7 @@ LIME dirige la atención a acciones y palabras clave. Su variante hover pertenec
 
 INK sostiene los fondos oscuros; PAPER aporta contraste en texto y superficies claras. INK SOFT separa superficies sin introducir otra identidad cromática.
 
-El gris cálido #1B1C1C del fondo del hero acompaña el tono de la foto del fundador; es un tono de apoyo local, no un color principal. Los colores de WhatsApp, Instagram y Facebook, cuando aparecen, identifican redes y no sustituyen la paleta institucional.
+El hero de la portada usa el lienzo PAPER con tinta INK; el lima solo marca el frente activo, la acción principal y el resaltado «NO PARA TODO.». #E5E2D9 (papel un tono más oscuro) separa el esquema y el frente elegido. Los colores de WhatsApp, Instagram y Facebook, cuando aparecen, identifican redes y no sustituyen la paleta institucional.
 
 ## Typography
 
@@ -68,21 +68,21 @@ El gris cálido #1B1C1C del fondo del hero acompaña el tono de la foto del fund
 
 Conservar la familia y la expresividad de los titulares aprobados. No volver a Barlow o Barlow Condensed: eran referencias antiguas del documento de producto.
 
-El hero usa peso 650, variación de ancho 85 y líneas fijadas en cuatro grupos. El tamaño de escritorio es clamp(68px, 7vw, 108px); el móvil tiene su propia escala responsive en home-hero.css. No aplicar estos valores a todas las páginas: el sistema compartido y las páginas existentes tienen sus propias jerarquías.
+El titular del hero usa Bricolage Grotesque 700, clamp(2.8rem, 5.4vw, 5.15rem), en tres líneas. «te necesita.» y la nota marginal usan la itálica serif del sistema (Georgia): es el único acento serif y no descarga otra fuente. No aplicar estos valores a todas las páginas: el sistema compartido y las páginas existentes tienen sus propias jerarquías.
 
 ## Layout
 
-El sitio usa contenedores y secciones de ancho completo. El máximo compartido es 1440px; el contenido del hero actual tiene máximo 1320px. El hero de escritorio pone el texto a la izquierda y la foto del fundador a la derecha, con una franja inferior que nombra los cinco canales conectados (Anuncios, Web, Tienda, WhatsApp, Medición).
+El sitio usa contenedores y secciones de ancho completo. El máximo compartido es 1440px; el hero usa 1360px. En escritorio, el texto va a la izquierda y a la derecha el tablero split-flap con el esquema SVG; abajo, una franja con los cinco frentes (01 Tiendanube, 02 Mercado Libre, 03 Redes, 04 SEO y GEO, 05 Procesos).
 
-En móvil, el orden es titular, bajada/CTA, foto y canales. El orden DOM coincide con la secuencia visual. El breakpoint específico del hero es 767px; otros componentes conservan sus breakpoints existentes. No unificar breakpoints sin revisar cada superficie.
+Hasta 960px todo pasa a una columna: titular, bajada y acciones, tablero, esquema y frentes. En la portada el menú va sólido en INK porque el hero es claro. El orden DOM coincide con la secuencia visual.
 
 ## Elevation & Depth
 
-La página se organiza principalmente por contraste y capas tonales. La foto del hero se funde con el fondo mediante una máscara sobre la propia imagen; no se agregan sombras ni brillos decorativos.
+La página se organiza principalmente por contraste y capas tonales. En el hero, la acción principal, el resaltado del titular y el núcleo del esquema llevan una sombra dura de 4px en INK (estilo impreso); no hay sombras difusas ni brillos.
 
 ## Shapes
 
-Controles principales rectos, bordes finos y composiciones amplias. La foto del hero es rectangular y a sangre; la franja de canales es plana, sin tarjetas.
+Controles principales rectos, bordes finos de 1,5px en INK y composiciones amplias. Las fichas del tablero son rectángulos con una línea al medio.
 
 ## Components
 
@@ -96,7 +96,7 @@ Logo oficial, enlaces claros y acceso al diagnóstico. En móvil se conserva el 
 
 ### Hero
 
-Titular aprobado, bajada en primera persona, foto del fundador (copia retocada jonathan-estudio-hero.webp, sin el logo de la lámpara) y franja de cinco canales. El titular se revela como una cortina, las letras reaccionan al cursor y los canales se resaltan de a uno; todo comparte el control de pausa y respeta «reducir movimiento». El texto de los canales está siempre en HTML. No hay fondo animado ni React en esta sección.
+Opción 1 refinada (diciembre de 2026): lienzo PAPER, sin retrato del fundador. Titular aprobado, nota marginal, bajada en primera persona, dos acciones (test de 4 preguntas y chequeo web), tablero split-flap de 13 fichas, esquema SVG decorativo y cinco botones de frentes. Un solo ciclo GSAP sincroniza tablero, nodos, cables y botones (3,6 s por frente); elegir un frente lo muestra al instante y el ciclo sigue desde ahí. El titular se revela como una cortina y sus letras reaccionan al cursor. Todo comparte el botón de pausa, se detiene fuera de pantalla o con la pestaña oculta y respeta «reducir movimiento». El tablero y el esquema son decorativos (aria-hidden): la información y el estado accesible están en los botones (aria-pressed). El texto completo está en el HTML; sin script se ve quieto y legible.
 
 ### Fields
 
