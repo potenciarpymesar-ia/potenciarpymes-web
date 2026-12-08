@@ -59,6 +59,16 @@ test('los términos cubren servicios, pagos, cancelación, consumidor y jurisdic
   ]);
 });
 
+test('privacidad diferencia el contacto opcional del test de los otros formularios', () => {
+  mustInclude('privacidad.html', [
+    'en el test son opcionales',
+    'la orientación se arma en tu navegador',
+    'las recibo junto con tus datos solo si enviás el formulario opcional',
+    'ves la orientación sin dejar nombre ni WhatsApp',
+    'en el chequeo web y los otros formularios de contacto, nombre y WhatsApp siguen siendo obligatorios',
+  ]);
+});
+
 test('la página de eliminación de datos explica pasos, plazo y qué se conserva', () => {
   mustInclude('eliminacion-de-datos.html', [
     'info@potenciarpymes.ar',

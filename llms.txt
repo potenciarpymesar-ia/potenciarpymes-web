@@ -38,7 +38,7 @@ Sitio oficial: https://potenciarpymes.ar
 ## Por dónde empezar
 
 Dos opciones gratuitas e independientes:
-- Test gratis de 4 preguntas: cuestionario de cuatro preguntas; orientación basada en respuestas declaradas, con o sin web. No inspecciona canales. https://potenciarpymes.ar/diagnostico
+- Test gratis de 4 preguntas: cuestionario de cuatro preguntas; orientación basada en respuestas declaradas, con o sin web. Se muestra al responder las cuatro preguntas, sin dejar datos. Después, dejarme nombre y WhatsApp para conversarla es opcional. No inspecciona canales. https://potenciarpymes.ar/diagnostico
 - Chequeo web gratis: URL y señales públicas observables de SEO, medición y contacto; sin acceso a cuentas. https://potenciarpymes.ar/auditoria-web
 
 Servicio pago:

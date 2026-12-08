@@ -7,6 +7,7 @@
 
   var EVENTS = {
     test_iniciado: ['trackCustom', 'TestIniciado'],
+    test_resultado: ['trackCustom', 'TestCompletado'],
     test_completado: ['track', 'Lead', { content_name: 'test_4_preguntas' }],
     chequeo_web_pedido: ['track', 'Lead', { content_name: 'chequeo_web' }],
     contacto_portada: ['track', 'Lead', { content_name: 'contacto_portada' }],

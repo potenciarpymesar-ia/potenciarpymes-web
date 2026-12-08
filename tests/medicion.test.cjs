@@ -46,10 +46,12 @@ function load() {
 test('cada acción manda un solo evento de Meta con parámetros fijos', () => {
   const m = load();
   m.pixel('test_iniciado');
+  m.pixel('test_resultado', { nombre: 'no debe salir' });
   m.pixel('test_completado', { nombre: 'no debe salir' });
   m.pixel('chequeo_web_pedido');
   assert.deepEqual(m.calls(), [
     ['trackCustom', 'TestIniciado'],
+    ['trackCustom', 'TestCompletado'],
     ['track', 'Lead', { content_name: 'test_4_preguntas' }],
     ['track', 'Lead', { content_name: 'chequeo_web' }],
   ]);
@@ -131,12 +133,15 @@ test('ninguna página carga medición por su cuenta', () => {
   assert.equal(measured, 41);
 });
 
-test('el test y el chequeo cuentan recién cuando el envío salió bien', () => {
+test('el contacto del test y el chequeo cuentan recién cuando el envío salió bien', () => {
   const quiz = read('diagnostico.html');
   const receipt = quiz.indexOf('diagnosticStored = true;');
   assert.ok(receipt > 0);
   assert.ok(quiz.indexOf("ppPixel('test_completado')") > receipt);
-  assert.ok(quiz.indexOf("ppTrack('diagnostico_completado'") > receipt);
+  const show = quiz.indexOf('function showResult()');
+  assert.ok(show > 0);
+  assert.ok(quiz.indexOf("ppTrack('diagnostico_completado'") > show);
+  assert.ok(quiz.indexOf("ppPixel('test_resultado')") > show);
   const audit = read('auditoria-web.html');
   const sent = audit.indexOf('submitContact({ token: token');
   assert.ok(sent > 0);

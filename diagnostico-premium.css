@@ -37,6 +37,11 @@ body::before{opacity:.62;background:radial-gradient(ellipse 42% 36% at 18% 58%,r
 @media(max-width:900px){.page{grid-template-columns:1fr;gap:1.2rem;padding-top:7.5rem}.diag-intro{grid-column:1;grid-row:auto;position:static;margin-bottom:3rem}.diag-intro h2{font-size:clamp(4rem,14vw,7rem)}.diag-intro::after{position:absolute;right:1rem;top:4rem;z-index:-1;margin:0;font-size:38vw;opacity:.5}.diag-kicker,.progress-wrap,.card{grid-column:1}.card{min-height:0}}
 @media(max-width:520px){.nav{height:68px}.nav-back{font-size:.61rem}.page{padding-top:6.5rem;padding-bottom:3rem}.diag-intro{margin-bottom:2rem}.diag-intro h2{font-size:clamp(3.7rem,16vw,5.5rem)}.question-h{font-size:clamp(2.5rem,11vw,4rem)}.card{padding:1.5rem 1.25rem}.actions{flex-direction:column-reverse}.btn-next,.btn-back{width:100%}.score-wrap{align-items:flex-start}.score-circle{width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}.step{animation:none}}
+.result-contact{margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(17,17,15,.2);min-width:0}
+.result-contact h3{font-family:var(--ff-d);font-size:1.6rem;line-height:1.2}
+.result-contact .result-note{text-align:left}
+.contact-actions{align-items:stretch;flex-direction:row;gap:.75rem}
+.contact-actions .btn-next,.contact-actions .wa-btn{flex:1 1 0;width:auto;min-width:0;margin:0;padding:.85rem 1rem;line-height:1.5;text-align:center;overflow-wrap:anywhere}
 /* Celular: la primera pregunta entra en la pantalla inicial (375x812). */
 .diag-aviso{display:none}
 @media(max-width:520px){
@@ -52,3 +57,6 @@ body::before{opacity:.62;background:radial-gradient(ellipse 42% 36% at 18% 58%,r
   .option{min-height:52px;padding-block:.65rem}
   #step1 .actions{margin-top:1rem}
 }
+/* Resultado: aire antes del titulo y sin el aviso inicial una vez que se ve la orientacion. */
+.result-header>.result-note{margin-bottom:1.2rem}
+.diag-aviso:has(~ #progressWrap[style*="display: none"]){display:none}

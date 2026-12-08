@@ -16,11 +16,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Test gratis de 4 preguntas para tu negocio | Potenciar Pymes</title>
-<meta name="description" content="Respondé cuatro preguntas sobre tus canales, captación y medición. Recibí una orientación inicial según tus respuestas, tengas web o no.">
+<meta name="description" content="Respondé cuatro preguntas y mirá tu orientación sin dejar datos, con o sin web. Después, si querés conversarla, podés dejarme nombre y WhatsApp.">
   <meta name="twitter:title" content="Test gratis de 4 preguntas para tu negocio | Potenciar Pymes">
-  <meta name="twitter:description" content="Respondé cuatro preguntas sobre tus canales, captación y medición. Recibí una orientación inicial según tus respuestas, tengas web o no.">
+  <meta name="twitter:description" content="Respondé cuatro preguntas y mirá tu orientación sin dejar datos, con o sin web. Después, si querés conversarla, podés dejarme nombre y WhatsApp.">
 <meta property="og:title" content="Test gratis de 4 preguntas para tu negocio | Potenciar Pymes">
-<meta property="og:description" content="Respondé cuatro preguntas sobre tus canales, captación y medición. Recibí una orientación inicial según tus respuestas, tengas web o no.">
+<meta property="og:description" content="Respondé cuatro preguntas y mirá tu orientación sin dejar datos, con o sin web. Después, si querés conversarla, podés dejarme nombre y WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://potenciarpymes.ar/diagnostico">
 
@@ -216,7 +216,7 @@ body::before{
 }
 .btn-back:hover{color:var(--text-2);border-color:oklch(100% 0 0 / .2)}
 
-/* CONTACT STEP */
+/* CONTACTO OPCIONAL */
 .contact-form{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
 .field label{
   display:block;font-size:.78rem;color:var(--text-3);
@@ -344,7 +344,7 @@ body::before{
   "name": "Test gratis de 4 preguntas para tu negocio",
   "url": "https://potenciarpymes.ar/diagnostico",
   "inLanguage": "es-AR",
-  "description": "Respondé cuatro preguntas sobre tus canales, captación y medición. Recibí una orientación inicial según tus respuestas, tengas web o no.",
+  "description": "Respondé cuatro preguntas y mirá tu orientación sin dejar datos, con o sin web. Después, si querés conversarla, podés dejarme nombre y WhatsApp.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "Potenciar Pymes",
@@ -432,19 +432,19 @@ footer > p:has(> a[href^="/recursos/"]) > a {
     <h2 id="diag-intro-title">Una primera orientación para tu <em>negocio.</em></h2>
     <p class="ia-answer">En Potenciar Pymes ofrezco un test gratis de cuatro preguntas para pymes argentinas que necesitan una primera orientación sobre su presencia digital. Respondé sobre cómo vendés, atraés clientes y medís resultados. La orientación se basa en tus respuestas, sirve con o sin web y no incluye revisar tus canales.</p>
     <p class="ia-updated">Última actualización: diciembre de 2026</p>
-    <p>Respondé cuatro preguntas sobre cómo vendés, atraés clientes y medís resultados.</p><p class="diag-disclosure">Gratis. La orientación se basa en tus respuestas; no incluye una revisión de tus canales. Sirve con o sin web.</p><p class="diag-disclosure">Al terminar las preguntas te pido nombre y WhatsApp para identificar tus respuestas y poder contactarte. La orientación se muestra en esta página.</p>
+    <p>Respondé cuatro preguntas sobre cómo vendés, atraés clientes y medís resultados.</p><p class="diag-disclosure">Gratis. La orientación se basa en tus respuestas; no incluye una revisión de tus canales. Sirve con o sin web.</p><p class="diag-disclosure">Al terminar las preguntas ves la orientación en esta página, sin dejar datos. Después, si querés conversarla, podés dejarme nombre y WhatsApp para que te contacte. Es opcional.</p>
   </section>
   <p class="diag-kicker">4 preguntas · gratis · orientación al final</p>
 
-  <p class="diag-aviso">Gratis. Al final te pido nombre y WhatsApp para contactarte; la orientación se muestra acá.</p>
+  <p class="diag-aviso">Gratis. Mirá tu orientación sin dejar datos. Después, si querés, dejame nombre y WhatsApp para conversarla.</p>
 
   <!-- PROGRESS -->
   <div class="progress-wrap" id="progressWrap">
     <div class="progress-meta">
       <span id="progressLabel">Pregunta 1 de 4</span>
-      <span id="progressPct">20%</span>
+      <span id="progressPct">25%</span>
     </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:25%"></div></div>
   </div>
 
   <!-- CARD -->
@@ -514,38 +514,14 @@ footer > p:has(> a[href^="/recursos/"]) > a {
       </div>
       <div class="actions">
         <button class="btn-back" onclick="goTo(3)">← Anterior</button>
-        <button class="btn-next" id="next4" onclick="goTo(5)" disabled>Ver mi orientación →</button>
+        <button class="btn-next" id="next4" onclick="showResult()" disabled>Ver mi orientación →</button>
       </div>
-    </div>
-
-    <!-- STEP 5: CONTACTO -->
-    <div class="step" id="step5" style="display:none">
-      <p class="step-label">Último paso</p>
-      <h2 class="question-h">Tus datos para ver la orientación.</h2>
-      <p class="question-sub">Nombre y WhatsApp son obligatorios. Los uso para identificar tus respuestas y poder conversar sobre ellas; el resultado se muestra acá.</p>
-      <div class="contact-form">
-        <div class="field">
-          <label for="inp-nombre">Nombre</label>
-          <input type="text" id="inp-nombre" maxlength="100" placeholder="Tu nombre" autocomplete="given-name" oninput="checkContact()" data-clarity-mask="true">
-        </div>
-        <div class="field">
-          <label for="inp-wa">WhatsApp</label>
-          <input type="tel" id="inp-wa" maxlength="30" placeholder="+54 9 11..." autocomplete="tel" oninput="checkContact()" data-clarity-mask="true">
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn-back" onclick="goTo(4)">← Anterior</button>
-        <button class="btn-next" id="next5" onclick="showResult()" disabled>Ver mi orientación →</button>
-      </div>
-      <p class="result-note">Al enviar, aceptás que use tus datos para contactarte, según mi <a href="/privacidad">política de privacidad</a>.</p>
-      <p class="result-note" id="diagnosticContactStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p class="result-note"><a id="diagnosticFailureWhatsApp" target="_blank" rel="noopener" hidden>Escribime por WhatsApp</a></p>
     </div>
 
     <!-- RESULT -->
     <div class="result" id="resultStep">
       <div class="result-header">
-        <p class="result-name" id="res-nombre" data-clarity-mask="true"></p><p class="result-note">Orientación inicial basada en tus respuestas declaradas. No inspecciono ni verifico tus canales.</p>
+        <p class="result-note">Orientación inicial basada en tus respuestas declaradas. No inspecciono ni verifico tus canales.</p>
         <h2 class="result-h" id="res-titulo"></h2>
         <div class="score-wrap">
           <div>
@@ -560,8 +536,6 @@ footer > p:has(> a[href^="/recursos/"]) > a {
         <div class="gap-list" id="res-gaps"></div>
       </div>
 
-      <p class="result-note" id="diagnosticSavedStatus" role="status" aria-live="polite" aria-atomic="true"></p>
-      <a class="wa-btn" id="res-result-whatsapp" target="_blank" rel="noopener">Hablar por WhatsApp sobre mi resultado</a>
       <div class="plan-rec" id="res-plan">
         <p class="plan-rec-label">Siguiente paso opcional / servicio pago</p>
         <p class="plan-rec-name">Diagnóstico Digital Completo</p>
@@ -571,6 +545,29 @@ footer > p:has(> a[href^="/recursos/"]) > a {
       <p class="result-note"><a href="/diagnostico-digital" id="res-wa">Ver el Diagnóstico Digital Completo</a></p>
       <p class="result-note">Este test es gratis. El alcance y el valor del servicio completo se acuerdan antes de comenzar.</p>
       <p class="result-note"><a href="/auditoria-web" id="res-web-check">¿Preferís revisar tu web? REVISAR MI WEB →</a></p>
+
+      <section class="result-contact" aria-labelledby="diagnosticContactTitle">
+        <h3 id="diagnosticContactTitle">¿Querés que la conversemos?</h3>
+        <p class="result-note" id="diagnosticContactNotice">Es opcional. Si querés que te escriba por WhatsApp para conversar sobre tu orientación, dejame tu nombre y número. Al enviar, aceptás que los use para contactarte, según mi <a href="/privacidad">política de privacidad</a>.</p>
+        <form id="diagnosticContactForm" aria-describedby="diagnosticContactNotice">
+          <div class="contact-form">
+            <div class="field">
+              <label for="inp-nombre">Nombre</label>
+              <input type="text" id="inp-nombre" maxlength="100" placeholder="Tu nombre" autocomplete="given-name" oninput="checkContact()" data-clarity-mask="true" required>
+            </div>
+            <div class="field">
+              <label for="inp-wa">WhatsApp</label>
+              <input type="tel" id="inp-wa" maxlength="30" placeholder="+54 9 11..." autocomplete="tel" oninput="checkContact()" data-clarity-mask="true" required>
+            </div>
+          </div>
+        </form>
+        <div class="actions contact-actions">
+          <button type="submit" form="diagnosticContactForm" class="btn-next" id="diagnosticContactSubmit" disabled>Quiero conversarla</button>
+          <a class="wa-btn" id="res-result-whatsapp" target="_blank" rel="noopener">Hablar por WhatsApp sobre mi resultado</a>
+        </div>
+        <p class="result-note" id="diagnosticContactStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p class="result-note"><a id="diagnosticFailureWhatsApp" target="_blank" rel="noopener" hidden>Escribime por WhatsApp</a></p>
+      </section>
     </div>
 
   </div><!-- /card -->
@@ -579,7 +576,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
   <h2 id="ia-faq-title">Preguntas frecuentes</h2>
   <div class="ia-faq-item"><h3>¿El test es gratis para pymes argentinas?</h3><p>Sí. Es un test gratis de cuatro preguntas. La orientación se basa en tus respuestas, sirve con o sin web y se muestra en esta página.</p></div>
   <div class="ia-faq-item"><h3>¿El test revisa mis canales digitales?</h3><p>No. La orientación se basa en tus respuestas; no incluye una revisión de tus canales. El Diagnóstico Digital Completo es un servicio pago con revisión humana, prioridades y un plan de acción según el alcance acordado.</p></div>
-  <div class="ia-faq-item"><h3>¿Por qué pedís nombre y WhatsApp?</h3><p>Al terminar las preguntas te pido nombre y WhatsApp para identificar tus respuestas y poder contactarte. La orientación se muestra en esta página.</p></div>
+  <div class="ia-faq-item"><h3>¿Por qué pedís nombre y WhatsApp?</h3><p>Al terminar las preguntas ves la orientación en esta página, sin dejar datos. Después, si querés conversarla, podés dejarme nombre y WhatsApp para que te contacte. Es opcional.</p></div>
 </section>
 </main>
 <footer class="legal-footer"><p class="footer-legal">FRENQUEL JONATHAN · CUIT 20-27768640-7 · Ciudad Autónoma de Buenos Aires, Argentina · <a href="mailto:info@potenciarpymes.ar">info@potenciarpymes.ar</a> · <a href="https://wa.me/5491150161326">WhatsApp +54 9 11 5016-1326</a></p><p><a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/eliminacion-de-datos">Eliminación de datos</a></p>
@@ -607,6 +604,8 @@ function ppTrack(eventName, params){
 var currentStep = 1;
 var diagnosticSubmitting = false;
 var diagnosticStored = false;
+var diagnosticResultShown = false;
+var diagnosticContactStarted = false;
 var submitDiagnosticContact = window.ppCreateContactSubmitter('/api/diagnostic-lead');
 var diagnosisStarted = false;
 function trackDiagnosisStart(){if(!diagnosisStarted){diagnosisStarted=true;ppTrack('diagnostico_iniciado', { flow:'diagnostico_inicial' });if(window.ppPixel)window.ppPixel('test_iniciado');}}
@@ -671,13 +670,12 @@ document.querySelectorAll('#opts1 .option, #opts2 .option').forEach(function(opt
 function checkContact() {
   var n = document.getElementById('inp-nombre').value.trim();
   var w = document.getElementById('inp-wa').value.trim();
-  document.getElementById('next5').disabled = diagnosticSubmitting || !(n.length > 1 && w.length > 6);
+  document.getElementById('diagnosticContactSubmit').disabled = diagnosticSubmitting || diagnosticStored || !(n.length > 1 && w.length > 6);
 }
 
 function goTo(step) {
-  if (diagnosticSubmitting) return;
-  if(step > currentStep){ppTrack(step === 5 ? 'start_diagnosis_contact' : 'diagnosis_step_completed', { flow:'diagnostico_inicial', step:currentStep });}
-  if(step === 5 && currentStep === 4){ppTrack('diagnostico_answers_completed', { flow:'diagnostico_inicial' });}
+  if (diagnosticSubmitting || diagnosticResultShown || step < 1 || step > 4) return;
+  if(step > currentStep){ppTrack('diagnosis_step_completed', { flow:'diagnostico_inicial', step:currentStep });}
   document.getElementById('step' + currentStep).style.display = 'none';
   currentStep = step;
   var el = document.getElementById('step' + step);
@@ -694,15 +692,11 @@ function goTo(step) {
 }
 
 function updateProgress(step) {
-  var total = 5;
+  var total = 4;
   var pct = Math.round((step / total) * 100);
   document.getElementById('progressFill').style.width = pct + '%';
   document.getElementById('progressPct').textContent = pct + '%';
-  if (step <= 4) {
-    document.getElementById('progressLabel').textContent = 'Pregunta ' + step + ' de 4';
-  } else {
-    document.getElementById('progressLabel').textContent = 'Último paso';
-  }
+  document.getElementById('progressLabel').textContent = 'Pregunta ' + step + ' de 4';
 }
 
 /* Orientación declarativa: estas respuestas no permiten puntuar la calidad del negocio. */
@@ -744,10 +738,10 @@ async function saveDiagnosticLead(nombre, whatsapp, gaps, nivel) {
   return submitDiagnosticContact(payload);
 }
 
-async function showResult() {
-  if (diagnosticSubmitting || diagnosticStored) return;
+async function sendDiagnosticContact() {
+  if (!diagnosticResultShown || diagnosticSubmitting || diagnosticStored) return;
   checkContact();
-  if (document.getElementById('next5').disabled) return;
+  if (document.getElementById('diagnosticContactSubmit').disabled) return;
   var nombre = document.getElementById('inp-nombre').value.trim();
   var whatsapp = document.getElementById('inp-wa').value.trim();
   var gaps = getGaps();
@@ -759,7 +753,7 @@ async function showResult() {
   var fallback = document.getElementById('diagnosticFailureWhatsApp');
   fallback.hidden = true;
   status.textContent = 'Enviando tu solicitud…';
-  document.getElementById('next5').textContent = 'Enviando…';
+  document.getElementById('diagnosticContactSubmit').textContent = 'Enviando…';
   ppTrack('diagnostico_contact_submitted', { flow:'diagnostico_inicial' });
   try {
     var receipt = await saveDiagnosticLead(nombre, whatsapp, gaps, nivel);
@@ -773,7 +767,7 @@ async function showResult() {
   } finally {
     diagnosticSubmitting = false;
     status.setAttribute('aria-busy', 'false');
-    document.getElementById('next5').textContent = 'Ver mi orientación →';
+    document.getElementById('diagnosticContactSubmit').textContent = 'Quiero conversarla';
     checkContact();
   }
   diagnosticStored = true;
@@ -784,11 +778,20 @@ async function showResult() {
   }
   ppTrack('generate_lead', leadEvent);
   ppTrack(receipt.stored === true ? 'diagnostico_contact_saved' : 'diagnostico_contact_sent', { flow:'diagnostico_inicial' });
-  ppTrack('diagnostico_completado', { flow:'diagnostico_inicial' });
   if(window.ppPixel)window.ppPixel('test_completado');
-  ppTrack('diagnosis_completed', { flow:'diagnostico_inicial' });
-  status.textContent = 'Listo, recibí tus datos.';
-  document.getElementById('diagnosticSavedStatus').textContent = 'Te voy a escribir por WhatsApp para conversar sobre tu orientación.';
+  status.textContent = 'Listo, recibí tus datos. Te voy a escribir por WhatsApp';
+  document.getElementById('diagnosticContactForm').hidden = true;
+  document.getElementById('diagnosticContactSubmit').hidden = true;
+  checkContact();
+}
+
+function showResult() {
+  if (diagnosticResultShown || !answers.q1.length || !answers.q2.length || !answers.q3 || !answers.q5) return;
+  var gaps = getGaps();
+  var nivel = getNivel();
+  diagnosticResultShown = true;
+  ppTrack('diagnosis_step_completed', { flow:'diagnostico_inicial', step:4 });
+  ppTrack('diagnostico_answers_completed', { flow:'diagnostico_inicial' });
 
   // Sin nombre ni teléfono: las herramientas de medición leen este enlace.
   var message = 'Hola, hice el test y mi primer tema es: ' + gaps[0].title + '. Quiero conversar sobre por dónde empezar.';
@@ -798,11 +801,10 @@ async function showResult() {
   }
 
   // Hide all steps, progress
-  document.getElementById('step5').style.display = 'none';
+  document.getElementById('step' + currentStep).style.display = 'none';
   document.getElementById('progressWrap').style.display = 'none';
 
   // Fill result
-  document.getElementById('res-nombre').textContent = 'Resultado para ' + nombre;
   document.getElementById('res-nivel').textContent = nivel.label;
   document.getElementById('res-sublabel').textContent = nivel.sub;
 
@@ -824,8 +826,20 @@ async function showResult() {
   resultHeading.tabIndex = -1;
   resultHeading.focus({preventScroll:true});
   ppTrack('diagnostico_result_shown', { flow:'diagnostico_inicial' });
+  ppTrack('diagnostico_completado', { flow:'diagnostico_inicial' });
+  ppTrack('diagnosis_completed', { flow:'diagnostico_inicial' });
+  if(window.ppPixel)window.ppPixel('test_resultado');
   window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
+document.getElementById('diagnosticContactForm').addEventListener('submit', function(event){
+  event.preventDefault();
+  sendDiagnosticContact();
+});
+document.getElementById('diagnosticContactForm').addEventListener('input', function(){
+  if (diagnosticContactStarted || diagnosticStored) return;
+  diagnosticContactStarted = true;
+  ppTrack('start_diagnosis_contact', { flow:'diagnostico_inicial' });
+});
 document.getElementById('res-result-whatsapp').addEventListener('click', function(){
   ppTrack('click_whatsapp', { location:'diagnostico_resultado' });
 });
@@ -833,6 +847,6 @@ document.getElementById('res-wa').addEventListener('click', function(){ window.d
 </script>
 <script src="/design-system.js" defer></script>
 <div class="consumer-notice" style="box-sizing:border-box;width:100%;padding:20px 24px;background:#11110F;color:#aaa;font-size:12px;line-height:1.6;text-align:center;letter-spacing:normal;"><p style="margin:0;color:inherit;font:inherit;">Dirección General de Defensa y Protección al Consumidor<br>Para consultas y/o denuncias <a href="https://buenosaires.gob.ar/defensaconsumidor/como-denunciar" style="color:inherit;text-decoration:underline;font:inherit;">Ingrese aquí</a></p></div>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿El test es gratis para pymes argentinas?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es un test gratis de cuatro preguntas. La orientación se basa en tus respuestas, sirve con o sin web y se muestra en esta página."}},{"@type":"Question","name":"¿El test revisa mis canales digitales?","acceptedAnswer":{"@type":"Answer","text":"No. La orientación se basa en tus respuestas; no incluye una revisión de tus canales. El Diagnóstico Digital Completo es un servicio pago con revisión humana, prioridades y un plan de acción según el alcance acordado."}},{"@type":"Question","name":"¿Por qué pedís nombre y WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Al terminar las preguntas te pido nombre y WhatsApp para identificar tus respuestas y poder contactarte. La orientación se muestra en esta página."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿El test es gratis para pymes argentinas?","acceptedAnswer":{"@type":"Answer","text":"Sí. Es un test gratis de cuatro preguntas. La orientación se basa en tus respuestas, sirve con o sin web y se muestra en esta página."}},{"@type":"Question","name":"¿El test revisa mis canales digitales?","acceptedAnswer":{"@type":"Answer","text":"No. La orientación se basa en tus respuestas; no incluye una revisión de tus canales. El Diagnóstico Digital Completo es un servicio pago con revisión humana, prioridades y un plan de acción según el alcance acordado."}},{"@type":"Question","name":"¿Por qué pedís nombre y WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Al terminar las preguntas ves la orientación en esta página, sin dejar datos. Después, si querés conversarla, podés dejarme nombre y WhatsApp para que te contacte. Es opcional."}}]}</script>
 </body>
 </html>
