@@ -24,7 +24,6 @@
 .hero--editorial-option-1 .hero-margin-note svg{width:52px;height:20px;flex:none}
 
 #main>.hero--editorial-option-1 .hero-title{font-family:var(--display);font-size:clamp(2.8rem,5.4vw,5.15rem)!important;font-weight:700;font-variation-settings:normal;line-height:.98!important;letter-spacing:-.045em!important;max-width:none;color:var(--hero-ink);text-wrap:initial;outline-offset:8px}
-#main>.hero--editorial-option-1 .hero-title:focus-visible{outline:2px solid var(--hero-ink)}
 .hero--editorial-option-1 .hero-reveal-line{display:block;padding-bottom:.06em}
 .hero--editorial-option-1 .hero-reveal-line>span{display:inline-block}
 /* color explícito: la regla vieja «.hero h1 em» lo pintaba lima, invisible sobre papel. */

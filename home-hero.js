@@ -11,6 +11,7 @@
   // Estados: running | paused | still. El texto siempre está en el HTML.
   window.ppInitHomeHero = function (root, environment) {
     if (!root) return null;
+    if (root.ppHero) root.ppHero.destroy();   // una sola instancia por hero: nunca listeners duplicados
     var env = environment || window;
     var gsap = env.gsap;
     var doc = env.document || document;
@@ -34,7 +35,8 @@
     var total = Math.max(channels.length, 1);
 
     // Titular: separa letras sin perder <em> ni <mark>; cada palabra queda entera para que no se corte.
-    if (title && doc.createTreeWalker) {
+    // Solo con mouse: en pantallas táctiles el efecto no existe y el titular queda tal cual vino en el HTML.
+    if (title && doc.createTreeWalker && pointerMedia && pointerMedia.matches) {
       inners.forEach(function (inner) {
         var walker = doc.createTreeWalker(inner, 4), texts = [], node;
         while ((node = walker.nextNode())) texts.push(node);
@@ -69,17 +71,11 @@
         glyph.style.transform = 'translate3d(' + ((dx / Math.max(distance, 1)) * influence * 5).toFixed(2) + 'px,' + (-influence * 9).toFixed(2) + 'px,0) rotate(' + (dx / 145 * influence * 4).toFixed(2) + 'deg)';
       });
     }
-    function focusType() {
-      if (root.dataset.motion !== 'running') return;
-      glyphs.forEach(function (glyph, index) { glyph.style.transform = 'translateY(' + (index % 3 === 0 ? -3 : 0) + 'px)'; });
-    }
     function leaveType() { resetType(); titleBox = null; }
     if (glyphs.length) {
       title.addEventListener('pointerenter', measureType);
       title.addEventListener('pointermove', moveType);
       title.addEventListener('pointerleave', leaveType);
-      title.addEventListener('focus', focusType);
-      title.addEventListener('blur', leaveType);
       env.addEventListener('resize', leaveType);
       env.addEventListener('scroll', leaveType, { passive:true });
     }
@@ -228,17 +224,16 @@
     }
     setActive(0, false);
     build();
-    return {
+    var api = {
       choose: choose,
       destroy: function () {
+        if (root.ppHero === api) root.ppHero = null;
         clear();
         leaveType();
         if (glyphs.length) {
           title.removeEventListener('pointerenter', measureType);
           title.removeEventListener('pointermove', moveType);
           title.removeEventListener('pointerleave', leaveType);
-          title.removeEventListener('focus', focusType);
-          title.removeEventListener('blur', leaveType);
           env.removeEventListener('resize', leaveType);
           env.removeEventListener('scroll', leaveType);
         }
@@ -253,6 +248,8 @@
         root.dataset.motion = 'still';
       }
     };
+    root.ppHero = api;
+    return api;
   };
 
   window.ppInitHomeHero(document.querySelector('[data-cinematic-hero]'));

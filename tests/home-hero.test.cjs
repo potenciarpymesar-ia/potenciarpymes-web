@@ -108,7 +108,7 @@ test('choosing a front shows it at once and the same cycle continues from there'
 test('the hero is option 1: paper canvas, approved headline, board, decorative scheme and five front buttons',()=>{
   const html=read('index.html');
   const hero=html.match(/<section class="hero hero--editorial-option-1"[\s\S]*?<\/section>/)[0];
-  assert.match(hero,/<h1 id="hero-title" class="hero-title" tabindex="0" aria-label="Tu negocio te necesita\. Pero no para todo\.">/);
+  assert.match(hero,/<h1 id="hero-title" class="hero-title" aria-label="Tu negocio te necesita\. Pero no para todo\.">/);
   assert.match(hero,/<span>TU NEGOCIO<\/span>[\s\S]*<em class="hero-serif">te necesita\.<\/em>[\s\S]*<span>PERO <mark class="hero-hiliter">NO PARA TODO\.<\/mark><\/span>/);
   assert.ok(!/<img\b/.test(hero),'no founder portrait in the hero');
   const fronts=[...hero.matchAll(/<button type="button" class="hero-channel-btn" data-channel-index="(\d)" aria-pressed="(true|false)" aria-describedby="heroCh\1"><span class="hero-ch-num">0\d<\/span> <b>([^<]+)<\/b><\/button><p id="heroCh\d">([^<]+)<\/p>/g)];
@@ -122,7 +122,7 @@ test('the hero is option 1: paper canvas, approved headline, board, decorative s
   assert.match(hero,/href="\/auditoria-web"/);
   assert.match(hero,/<div class="splitflap-panel" aria-hidden="true">/);
   assert.match(hero,/<figure class="hero-illustration-box" aria-hidden="true">/);
-  assert.ok(!/role="button"|tabindex="0" role|aria-live/.test(hero.replace(/<h1[^>]*>/,'')),'decorative parts are not extra tab stops or live regions');
+  assert.ok(!/role="button"|tabindex|aria-live/.test(hero),'no extra tab stops or live regions in the hero');
   assert.match(hero,/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
   assert.match(hero,/<button class="hero-motion-toggle" data-hero-motion type="button" aria-pressed="false" hidden>/);
   assert.equal((html.match(/id="hero"/g)||[]).length,1);
