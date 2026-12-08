@@ -109,7 +109,11 @@ test('the hero is option 1: paper canvas, approved headline, board, decorative s
   const html=read('index.html');
   const hero=html.match(/<section class="hero hero--editorial-option-1"[\s\S]*?<\/section>/)[0];
   assert.match(hero,/<h1 id="hero-title" class="hero-title" aria-label="Tu negocio te necesita\. Pero no para todo\.">/);
-  assert.match(hero,/<span>TU NEGOCIO<\/span>[\s\S]*<em class="hero-serif">te necesita\.<\/em>[\s\S]*<span>PERO <mark class="hero-hiliter">NO PARA TODO\.<\/mark><\/span>/);
+  assert.match(hero,/<span>TU NEGOCIO <em class="hero-serif">te necesita\.<\/em><\/span>[\s\S]*<span>PERO <mark class="hero-hiliter">NO PARA TODO\.<\/mark><\/span>/);
+  const lists=[...hero.matchAll(/<ul class="hero-marquee-list"([^>]*)>([\s\S]*?)<\/ul>/g)];
+  assert.equal(lists.length,2,'marquee has one readable list and one decorative copy');
+  assert.equal(lists[0][2],lists[1][2]);assert.match(lists[1][1],/aria-hidden="true"/);assert.doesNotMatch(lists[0][1],/aria-hidden/);
+  assert.ok(!/anuncios|garant|resultados/i.test(lists[0][2]),'marquee lists services, not promises');
   assert.ok(!/<img\b/.test(hero),'no founder portrait in the hero');
   const fronts=[...hero.matchAll(/<button type="button" class="hero-channel-btn" data-channel-index="(\d)" aria-pressed="(true|false)" aria-describedby="heroCh\1"><span class="hero-ch-num">0\d<\/span> <b>([^<]+)<\/b><\/button><p id="heroCh\d">([^<]+)<\/p>/g)];
   assert.deepEqual(fronts.map(m=>m[3]),['Tiendanube','Mercado Libre','Redes','SEO y GEO','Procesos']);

@@ -68,11 +68,11 @@ El hero de la portada usa el lienzo PAPER con tinta INK; el lima solo marca el f
 
 Conservar la familia y la expresividad de los titulares aprobados. No volver a Barlow o Barlow Condensed: eran referencias antiguas del documento de producto.
 
-El titular del hero usa Bricolage Grotesque 700, clamp(2.8rem, 5.4vw, 5.15rem), en tres líneas. «te necesita.» y la nota marginal usan la itálica serif del sistema (Georgia): es el único acento serif y no descarga otra fuente. No aplicar estos valores a todas las páginas: el sistema compartido y las páginas existentes tienen sus propias jerarquías.
+El titular del hero usa Bricolage Grotesque 700 angosta (wdth 82), clamp(2.8rem, 8.2vw, 8.4rem), a todo el ancho en dos líneas (cuatro en celular). Su respaldo es Arial con size-adjust 66 % («Hero Display Fallback»): ocupa el mismo ancho mientras carga la fuente y el titular no cambia de líneas. «te necesita.» y la nota marginal usan la itálica serif del sistema (Georgia): es el único acento serif y no descarga otra fuente. No aplicar estos valores a todas las páginas: el sistema compartido y las páginas existentes tienen sus propias jerarquías.
 
 ## Layout
 
-El sitio usa contenedores y secciones de ancho completo. El máximo compartido es 1440px; el hero usa 1360px. En escritorio, el texto va a la izquierda y a la derecha el tablero split-flap con el esquema SVG; abajo, una franja con los cinco frentes (01 Tiendanube, 02 Mercado Libre, 03 Redes, 04 SEO y GEO, 05 Procesos).
+El sitio usa contenedores y secciones de ancho completo. El máximo compartido es 1440px; el hero usa 1360px. Arriba, el titular a todo el ancho con la nota marginal. Debajo, en escritorio, la bajada, las acciones y el tablero split-flap a la izquierda y el esquema SVG a la derecha; después, una franja con los cinco frentes (01 Tiendanube, 02 Mercado Libre, 03 Redes, 04 SEO y GEO, 05 Procesos) y una cinta de servicios en INK que se desplaza despacio.
 
 Hasta 960px todo pasa a una columna: titular, bajada y acciones, tablero, esquema y frentes. En la portada el menú va sólido en INK porque el hero es claro. El orden DOM coincide con la secuencia visual.
 
@@ -96,7 +96,7 @@ Logo oficial, enlaces claros y acceso al diagnóstico. En móvil se conserva el 
 
 ### Hero
 
-Opción 1 refinada (diciembre de 2026): lienzo PAPER, sin retrato del fundador. Titular aprobado, nota marginal, bajada en primera persona, dos acciones (test de 4 preguntas y chequeo web), tablero split-flap de 13 fichas, esquema SVG decorativo y cinco botones de frentes. Un solo ciclo GSAP sincroniza tablero, nodos, cables y botones (3,6 s por frente); elegir un frente lo muestra al instante y el ciclo sigue desde ahí. El titular se revela como una cortina y sus letras reaccionan al cursor. Todo comparte el botón de pausa, se detiene fuera de pantalla o con la pestaña oculta y respeta «reducir movimiento». El tablero y el esquema son decorativos (aria-hidden): la información y el estado accesible están en los botones (aria-pressed). El texto completo está en el HTML; sin script se ve quieto y legible.
+Opción 1 refinada (diciembre de 2026): lienzo PAPER, sin retrato del fundador. Titular aprobado en dos líneas, nota marginal, bajada en primera persona, dos acciones (test de 4 preguntas y chequeo web) con efecto de botón impreso que se hunde al hacer clic, tablero split-flap de 13 fichas con pestañas 01–05, esquema SVG decorativo con íconos y núcleo en forma de ventana, cinco botones de frentes y cinta de servicios (la segunda copia de la lista es aria-hidden). Un solo ciclo GSAP sincroniza tablero, nodos, cables y botones (3,6 s por frente); elegir un frente lo muestra al instante y el ciclo sigue desde ahí. El titular se revela como una cortina, «NO PARA TODO.» se pinta como un marcador (técnica Hi-Liter de text-effects, MIT) y, solo con mouse, sus letras reaccionan al cursor. Con el menú de escritorio (desde 961px) los enlaces no se parten en dos filas. Todo comparte el botón de pausa, se detiene fuera de pantalla o con la pestaña oculta y respeta «reducir movimiento». El tablero y el esquema son decorativos (aria-hidden): la información y el estado accesible están en los botones (aria-pressed). El texto completo está en el HTML; sin script se ve quieto y legible.
 
 ### Fields
 

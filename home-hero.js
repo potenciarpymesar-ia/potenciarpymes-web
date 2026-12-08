@@ -26,7 +26,10 @@
     var captions = all('.hero-channel p');
     var nodes = all('.scene-node');
     var wires = all('.scene-wire');
+    var tabs = all('.splitflap-tab');
     var code = root.querySelector('#heroChannelCode');
+    var mark = root.querySelector('.hero-hiliter');
+    var marquee = root.querySelector('.hero-marquee-track');
     var summary = root.querySelector('#heroChannelSummary');
     var flapWord = root.querySelector('#heroSplitFlapText');
     var title = root.querySelector('#hero-title');
@@ -123,6 +126,7 @@
       channelButtons.forEach(function (control, i) { control.setAttribute('aria-pressed', String(i === active)); });
       nodes.forEach(function (node) { node.classList.toggle('is-active', Number(node.getAttribute('data-channel-index')) === active); });
       wires.forEach(function (wire) { wire.classList.toggle('is-active', Number(wire.getAttribute('data-wire')) === active); });
+      tabs.forEach(function (tab, i) { tab.classList.toggle('is-active', i === active); });
       if (code) code.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
       if (summary && captions[active]) summary.textContent = captions[active].textContent;
       flipBoard(NAMES[active] || '', animate && root.dataset.motion === 'running');
@@ -175,7 +179,10 @@
       animations = []; story = null;
       stopFlap();
       root.classList.remove('has-hero-motion');
-      if (gsap) gsap.set(lines.concat(inners, cells), { clearProps:'transform,overflow' });
+      if (gsap) {
+        gsap.set(lines.concat(inners, cells, marquee ? [marquee] : []), { clearProps:'transform,overflow' });
+        if (mark) gsap.set(mark, { clearProps:'backgroundSize' });
+      }
     }
 
     // La entrada esconde el título para revelarlo: solo vale si todavía no se vio.
@@ -199,6 +206,8 @@
           entrance.set(lines, { overflow:'hidden' }, 0)
             .from(inners, { yPercent:105, duration:0.8, stagger:0.09, clearProps:'transform' }, 0)
             .set(lines, { clearProps:'overflow' }, '>');
+          // El resaltado se pinta como un marcador, una sola vez (técnica «Hi-Liter» de Text Effects, MIT).
+          if (mark) entrance.fromTo(mark, { backgroundSize:'0% 100%' }, { backgroundSize:'100% 100%', duration:0.6, ease:'power2.inOut', clearProps:'backgroundSize' }, 0.5);
         }
         // Los cinco frentes pasan de a uno, en bucle, mientras el hero está visible.
         story = gsap.timeline({ paused:true, repeat:-1 });
@@ -206,6 +215,8 @@
         story.to({}, { duration: total * STEP });
         story.seek(active * STEP + 0.01, true);
         animations = entrance ? [entrance, story] : [story];
+        // Cinta de servicios: dos copias iguales, se corre media pista y vuelve a empezar sin salto.
+        if (marquee && gsap.to) animations.push(gsap.to(marquee, { xPercent:-50, duration:34, ease:'none', repeat:-1, paused:true }));
       } else {
         setActive(active, false);
       }
