@@ -28,9 +28,10 @@ test('ningún recurso de Google, Meta o Clarity se carga directamente desde HTML
   }
 });
 
-test('las fuentes solo abren conexiones en el dominio de producción', () => {
+test('las fuentes solo abren conexiones en producción y en las vistas previas propias', () => {
   const source = read('fuentes.js');
   const urls = ['https://fonts.googleapis.com/css2?family=Manrope&display=swap'];
+  const withFonts = ['potenciarpymes.ar', 'www.potenciarpymes.ar', 'potenciarpymes-abc-potenciar-pymes.vercel.app'];
   for (const host of ['potenciarpymes.ar', 'www.potenciarpymes.ar', 'localhost', '127.0.0.1',
     'potenciarpymes-abc-potenciar-pymes.vercel.app', 'potenciarpymes.ar.ejemplo.com', 'ejemplo.invalid']) {
     const links = [];
@@ -43,8 +44,8 @@ test('las fuentes solo abren conexiones en el dominio de producción', () => {
       },
     });
     assert.deepEqual(links.filter((link) => link.rel === 'stylesheet').map((link) => link.href),
-      host === 'potenciarpymes.ar' || host === 'www.potenciarpymes.ar' ? urls : [], host);
-    if (!host.endsWith('potenciarpymes.ar')) assert.equal(links.length, 0, host);
+      withFonts.includes(host) ? urls : [], host);
+    if (!withFonts.includes(host)) assert.equal(links.length, 0, host);
   }
 });
 

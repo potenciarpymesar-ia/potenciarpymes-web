@@ -60,3 +60,5 @@ body::before{opacity:.62;background:radial-gradient(ellipse 42% 36% at 18% 58%,r
 /* Resultado: aire antes del titulo y sin el aviso inicial una vez que se ve la orientacion. */
 .result-header>.result-note{margin-bottom:1.2rem}
 .diag-aviso:has(~ #progressWrap[style*="display: none"]){display:none}
+/* La introduccion ya no queda fija: con las preguntas frecuentes debajo, se encimaban. */
+.diag-intro{position:static}
