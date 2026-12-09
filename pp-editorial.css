@@ -107,7 +107,9 @@ body.pp-paper-page #nav .nav-links a{padding:0;border:0;background:none;box-shad
 body.pp-paper-page #nav .nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;border:1px solid var(--pp-lime);background:var(--pp-lime);color:var(--pp-ink);box-shadow:none;font-size:.73rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
 body.pp-paper-page #nav .nav-cta-short{display:none}
 body.pp-paper-page.pp-nav-space{padding-top:84px}
-body.pp-paper-page .pp-nav-toggle{display:none}
+@media (min-width:901px){body.pp-paper-page .pp-nav-toggle{display:none}}
+@media (max-width:900px){body.pp-paper-page #nav .pp-nav-toggle{display:inline-flex;align-items:center;color:var(--pp-paper);background:transparent;border:1px solid var(--pp-paper)}}
+body.pp-paper-page #nav{--pp-focus:var(--pp-lime)}
 body.pp-paper-page .pp-skip-link{position:absolute;left:12px;top:-100px;z-index:200;padding:10px 14px;background:var(--pp-lime);color:var(--pp-ink);font-weight:700}
 body.pp-paper-page .pp-skip-link:focus{top:12px}
 @media (hover:hover){body.pp-paper-page #nav .nav-links a:hover{opacity:1}}

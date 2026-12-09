@@ -52,3 +52,23 @@ for (const page of PAPER_PAGES) {
     }
   });
 }
+
+test('toda página que carga design-system.js carga también design-system.css (si no, el menú celular queda siempre abierto)', () => {
+  for (const page of PAPER_PAGES) {
+    const html = read(page);
+    if (/src="\/design-system\.js"/.test(html)) {
+      assert.match(html, /<link\b[^>]*href="\/design-system\.css"/, `${page}: falta design-system.css`);
+    }
+  }
+});
+
+test('pp-editorial.css: el botón Menú sigue visible hasta 900px y el foco del menú se ve sobre la barra tinta', () => {
+  const css = read('pp-editorial.css');
+  assert.doesNotMatch(css, /^body\.pp-paper-page \.pp-nav-toggle\{display:none\}/m, 'el botón no puede ocultarse sin media query');
+  assert.match(css, /@media \(min-width:901px\)\{body\.pp-paper-page \.pp-nav-toggle\{display:none\}\}/);
+  assert.match(css, /body\.pp-paper-page #nav[^{]*\{[^}]*--pp-focus:var\(--pp-lime\)/);
+});
+
+test('auditoria-web.html reserva el espacio del menú fijo', () => {
+  assert.match(read('auditoria-web.html'), /<body\b[^>]*class="[^"]*\bpp-nav-space\b/);
+});
