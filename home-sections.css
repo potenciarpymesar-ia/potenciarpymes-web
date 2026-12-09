@@ -110,3 +110,36 @@
   #main>section.insight-sequence .readout-row::before{top:-7.75px;left:0}
   #main>section.insight-sequence .readout-note{grid-column:1 / -1}
 }
+
+/* ── Los 5 frentes (#frentes) ───────────────────────────────────────────────
+   Grilla numerada 01–05 con filetes finos (referencia Espacio CR), sobre .pp-numgrid del sistema.
+   Cada celda entera es el enlace a su página; al pasar el mouse o con foco se pone lima con texto en tinta.
+   1 columna en celular, 2 en tablet (la quinta ocupa la fila entera) y 5 desde 961px. */
+#main>section.fronts .fronts-head{padding-bottom:clamp(40px,5vw,72px)}
+#main>section.fronts .fronts-grid{grid-template-columns:minmax(0,1fr);border-color:var(--pps-line)}
+#main>section.fronts .fronts-grid>li{display:flex;min-width:0;margin:0;padding:0}
+#main>section.fronts a.pp-numgrid-item{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,3.25rem) minmax(0,1fr);grid-template-areas:"num name" "num line";column-gap:16px;row-gap:8px;align-items:baseline;padding:24px 56px 26px 18px;border-color:var(--pps-line);background:var(--pp-paper);color:var(--pp-ink);text-decoration:none;transition:background-color var(--pp-motion-normal) var(--pp-ease-standard)}
+#main>section.fronts .pp-numgrid-num{grid-area:num;font-size:clamp(2rem,4vw,3.5rem);line-height:.85;letter-spacing:-.04em}
+#main>section.fronts .fronts-name{grid-area:name;margin:0;font-family:var(--pps-display);font-size:clamp(1.375rem,1.9vw,1.875rem);font-weight:700;font-variation-settings:'wdth' 82;line-height:1.05;letter-spacing:-.015em;color:var(--pp-ink);overflow-wrap:break-word}
+#main>section.fronts a.pp-numgrid-item p{grid-area:line;max-width:34ch;margin:0;font-size:.9375rem;line-height:1.55;color:var(--pps-ink-soft)}
+#main>section.fronts .fronts-go{position:absolute;top:22px;right:18px;font-size:1.25rem;line-height:1;color:var(--pp-ink);transition:transform var(--pp-motion-fast) var(--pp-ease-standard)}
+#main>section.fronts a.pp-numgrid-item:hover,#main>section.fronts a.pp-numgrid-item:focus-visible{background:var(--pp-lime);color:var(--pp-ink)}
+#main>section.fronts a.pp-numgrid-item:is(:hover,:focus-visible) p{color:var(--pp-ink)}
+#main>section.fronts a.pp-numgrid-item:is(:hover,:focus-visible) .fronts-go{transform:translate(3px,-3px)}
+#main>section.fronts a.pp-numgrid-item:focus-visible{outline:3px solid var(--pp-ink);outline-offset:-3px}
+@media(min-width:641px) and (max-width:960px){
+  #main>section.fronts .fronts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main>section.fronts .fronts-grid>li:last-child{grid-column:1 / -1}
+  #main>section.fronts a.pp-numgrid-item{grid-template-columns:minmax(0,1fr);grid-template-areas:"num" "name" "line";row-gap:12px;align-content:start;padding:28px 56px 32px 24px}
+  #main>section.fronts .pp-numgrid-num{margin-bottom:20px}
+}
+@media(min-width:961px){
+  #main>section.fronts .fronts-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #main>section.fronts a.pp-numgrid-item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"num" "name" "line";row-gap:14px;align-items:start;align-content:start;padding:clamp(20px,1.8vw,28px) clamp(16px,1.6vw,24px) clamp(24px,2vw,32px)}
+  #main>section.fronts .pp-numgrid-num{margin-bottom:clamp(64px,8vw,128px)}
+  #main>section.fronts .fronts-go{top:clamp(20px,1.8vw,28px);right:clamp(16px,1.6vw,24px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main>section.fronts :is(a.pp-numgrid-item,.fronts-go){transition:none}
+  #main>section.fronts a.pp-numgrid-item:is(:hover,:focus-visible) .fronts-go{transform:none}
+}

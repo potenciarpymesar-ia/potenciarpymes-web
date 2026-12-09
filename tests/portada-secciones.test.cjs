@@ -12,6 +12,7 @@ const section = selector => home.match(new RegExp(`<section\\b[^>]*${selector}[^
 // Secciones de la portada debajo del hero, en el orden del DOM, con el texto de su h2 (no cambia).
 const headings = [
   ['id="problemas"', 'insight-title', 'Mucho movimiento. Poca claridad.'],
+  ['id="frentes"', 'fronts-title', 'Cinco frentes, un sistema.'],
   ['id="casos"', 'proof-title', 'Problemas distintos. Sistemas con dirección.'],
   ['id="quien"', 'founder-title', 'Vos te dedicás a tu negocio. Yo me ocupo del resto.'],
   ['id="diagnostico"', 'diagnostic-title', 'Por dónde empezar.'],
@@ -41,7 +42,7 @@ test('cada h2 de sección usa pp-section-title, conserva su texto y su id, y lle
   }
   // «Vos te dedicás…» lo fija confianza.test.cjs: queda sin acento.
   assert.doesNotMatch(section('id="quien"').match(/<h2[\s\S]*?<\/h2>/)[0], /<(em|mark)>/);
-  for (const selector of ['id="problemas"', 'id="casos"', 'id="diagnostico"', 'id="contacto"', 'class="ia-faq"']) {
+  for (const selector of ['id="problemas"', 'id="frentes"', 'id="casos"', 'id="diagnostico"', 'id="contacto"', 'class="ia-faq"']) {
     assert.match(section(selector).match(/<h2[\s\S]*?<\/h2>/)[0], /<(em|mark)>/, `${selector}: lleva una palabra destacada`);
   }
 });
@@ -98,4 +99,63 @@ test('sin JavaScript, lo que entra al aparecer queda visible', () => {
   assert.match(noscript, /\.reveal/);
   assert.match(noscript, /\.insight-line/);
   assert.match(noscript, /opacity:1/);
+});
+
+// ── Los 5 frentes (#frentes) ───────────────────────────────────────────────
+const fronts = [
+  ['/tiendanube', 'tiendanube.html', '01', 'Tiendanube'],
+  ['/mercado-libre', 'mercado-libre.html', '02', 'Mercado Libre'],
+  ['/contenido-ia', 'contenido-ia.html', '03', 'Redes'],
+  ['/seo-geo', 'seo-geo.html', '04', 'SEO y GEO'],
+  ['/automatizaciones', 'automatizaciones.html', '05', 'Procesos'],
+];
+const frontsBlock = () => section('id="frentes"');
+const frontCells = () => [...(frontsBlock() || '').matchAll(/<a class="pp-numgrid-item" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+const mediaBodies = (css, query) => [...css.matchAll(new RegExp(`@media\\s*${query.replace(/[()]/g, '\\$&')}\\s*\\{([\\s\\S]*?)\\n\\}`, 'g'))].map(([, body]) => body).join('\n');
+
+test('frentes: sección propia entre #problemas y #casos, sin imágenes', () => {
+  const block = frontsBlock();
+  assert.ok(block, 'falta la sección #frentes');
+  assert.match(block, /^<section class="fronts" id="frentes" aria-labelledby="fronts-title">/);
+  const at = home.indexOf('id="frentes"');
+  assert.ok(home.indexOf('id="problemas"') < at && at < home.indexOf('id="casos"'), '#frentes va entre #problemas y #casos');
+  assert.doesNotMatch(block, /<img\b/i);
+  assert.match(block, /<!-- TEXTO A APROBAR -->\s*<h2 id="fronts-title" class="pp-section-title">Cinco frentes, <em>un<\/em> sistema\.<\/h2>/);
+});
+
+test('frentes: cinco celdas enlazadas, numeradas 01–05, en el orden de las páginas', () => {
+  const cells = frontCells();
+  assert.equal(cells.length, 5, 'exactamente 5 a.pp-numgrid-item');
+  assert.equal((frontsBlock().match(/class="pp-numgrid-item"/g) || []).length, 5);
+  assert.match(frontsBlock(), /<ul class="pp-numgrid fronts-grid"/);
+  cells.forEach(([, href, body], i) => {
+    const [expected, , num, name] = fronts[i];
+    assert.equal(href, expected);
+    assert.match(body, new RegExp(`<span class="pp-numgrid-num"[^>]*>${num}</span>`), `${expected}: número ${num}`);
+    assert.match(body, new RegExp(`<h3 class="fronts-name">${name}</h3>`), `${expected}: nombre ${name}`);
+  });
+});
+
+test('frentes: la línea de cada celda sale de la meta descripción de su página, en una sola frase', () => {
+  frontCells().forEach(([, href, body], i) => {
+    const [, file] = fronts[i];
+    const meta = read(file).match(/<meta name="description" content="([^"]+)"/)[1];
+    const line = body.match(/<!-- TEXTO A APROBAR -->\s*<p>([^<]+)<\/p>/);
+    assert.ok(line, `${href}: la línea lleva <!-- TEXTO A APROBAR --> antes`);
+    assert.match(line[1], /^[^.]+\.$/, `${href}: una sola frase`);
+    assert.ok(meta.toLowerCase().includes(line[1].toLowerCase()), `${href}: «${line[1]}» no sale de la meta descripción`);
+  });
+});
+
+test('frentes: 5 columnas desde 961px, 2 en tablet, 1 en celular; lima al pasar o con foco', () => {
+  const css = read('home-sections.css');
+  assert.match(css, /#main>section\.fronts \.fronts-grid\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(mediaBodies(css, '(min-width:641px) and (max-width:960px)'), /\.fronts-grid\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(mediaBodies(css, '(min-width:961px)'), /\.fronts-grid\{[^}]*grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  const hover = css.match(/#main>section\.fronts a\.pp-numgrid-item:hover,#main>section\.fronts a\.pp-numgrid-item:focus-visible\{([^}]*)\}/);
+  assert.ok(hover, 'falta la regla de hover y foco');
+  assert.match(hover[1], /background:var\(--pp-lime\)/);
+  assert.match(hover[1], /color:var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.fronts a\.pp-numgrid-item:focus-visible\{[^}]*outline:3px solid var\(--pp-ink\)/);
+  assert.match(mediaBodies(css, '(prefers-reduced-motion:reduce)'), /\.fronts[^{]*\{[^}]*transition:none/);
 });
