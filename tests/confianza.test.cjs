@@ -25,7 +25,7 @@ function pages(dir = '') {
 }
 const articles = pages().filter(file => schemas(read(file)).some(node => ['Article', 'BlogPosting'].includes(node['@type'])));
 
-test('home explains how Jonathan works between cases and the starting options, without repeating his photo', () => {
+test('home explains how Jonathan works between cases and the starting options, with his portrait', () => {
   const section = home.match(/<section\b[^>]*\bid="quien"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section, 'Missing #quien');
   assert.ok(home.indexOf('id="casos"') < home.indexOf('id="quien"'));
@@ -35,7 +35,12 @@ test('home explains how Jonathan works between cases and the starting options, w
   assert.ok(section.includes(`<h2 id="${heading}"`));
   assert.match(section, /Vos te dedicás a tu negocio\. Yo me ocupo del resto\./);
   assert.match(section, /Cómo trabajo conmigo/);
-  assert.doesNotMatch(section, /<img\b/, 'the photo is already in the hero');
+  const imgs = [...section.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(imgs.length, 1, '#quien carries exactly one image: the portrait');
+  assert.match(imgs[0], /src="\/assets\/sobre-mi\/jonathan-retrato\.webp"/);
+  assert.match(imgs[0], /loading="lazy"/);
+  assert.match(imgs[0], /width="\d+"/);
+  assert.match(imgs[0], /height="\d+"/);
   for (const point of ['Primero entiendo tu negocio\.', 'Después me ocupo del trabajo\.', 'Sin promesas de ventas\.']) assert.match(section, new RegExp(point));
   assert.match(section, /matrícula N\.° 3209/);
   const whatsapp = [...section.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag).find(tag => tag.includes('wa.me'));
@@ -49,8 +54,8 @@ test('home explains how Jonathan works between cases and the starting options, w
 
 test('the home tells one story: one photo of Jonathan, the diagnostic and what it delivers together, no Power BI', () => {
   const photos = [...home.matchAll(/<img\b[^>]*src="[^"]*jonathan[^"]*"/g)];
-  // Hero «Opción 1» (diciembre de 2026): el dueño pidió el hero sin retrato; la foto sigue publicada para el JSON-LD.
-  assert.equal(photos.length, 0, 'the approved hero has no portrait of Jonathan');
+  // Decisión del 2026-12-08: el hero va sin retrato, pero Jonathan aprobó sumar su foto en «Cómo trabajo conmigo» (#quien). Es la única de la portada.
+  assert.equal(photos.length, 1, 'the home shows exactly one photo of Jonathan, in #quien');
   assert.ok(home.indexOf('class="diagnostic"') < home.indexOf('class="statement"'));
   assert.ok(home.indexOf('class="statement"') < home.indexOf('class="professional-launch"'));
   assert.ok(home.indexOf('class="professional-launch"') < home.indexOf('id="contacto"'));
