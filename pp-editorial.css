@@ -138,6 +138,48 @@ body.pp-paper-page footer.footer .discovery-links{flex:1 0 100%;display:flex;fle
   body.pp-paper-page footer.footer{flex-direction:column;margin-top:70px;padding:22px 18px 32px}
   body.pp-paper-page footer.footer .footer-links{gap:12px}
 }
+/* ── Fase B: prueba real (casos, credenciales, dato público) y lista numerada en las páginas que más venden ── */
+.pp-proof{margin:clamp(40px,6vw,80px) 0;color:var(--pp-ink)}
+.pp-proof .pp-eyebrow{margin:0 0 16px;font-size:.75rem;letter-spacing:.12em}
+.pp-proof .pp-section-title{max-width:24ch;margin:0 0 20px;font-size:clamp(2rem,4vw,3.25rem);font-weight:800;font-variation-settings:'wdth' 100;line-height:1.05;letter-spacing:-.025em;text-transform:none}
+.pp-proof .pp-section-title em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:-.01em}
+.pp-proof-intro{max-width:60ch;margin:0 0 28px;font-size:1rem;line-height:1.6;color:rgba(17,17,15,.78)}
+.pp-proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:32px;margin:0 0 32px;padding:0 6px 6px 0}
+.pp-proof .pp-case h3{margin:0;font-family:var(--pp-font-display);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--pp-ink)}
+.pp-proof .pp-case p{margin:0;font-size:.9375rem;line-height:1.6;color:var(--pp-ink)}
+.pp-proof .pp-case strong{display:block;margin-bottom:4px;font-size:.6875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pp-proof .pp-case a{color:var(--pp-ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.pp-case-visual--shot{padding:0;overflow:hidden}
+.pp-case-visual--shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pp-case-visual--ink{display:grid;align-content:end;min-width:0;background-color:var(--pp-ink);color:var(--pp-lime);font-size:1.125rem;font-weight:800;line-height:1.25}
+.pp-proof-credentials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:24px;margin:0;padding:0 4px 4px 0}
+.pp-proof .pp-credential{max-width:34rem;margin:0}
+.pp-proof .pp-credential img{height:auto;max-height:88px;max-width:42%}
+.pp-proof .pp-credential p{flex:1 1 7rem;min-width:0}
+.pp-proof .pp-credential strong,.pp-proof .pp-credential span{color:var(--pp-ink)}
+.pp-proof{min-width:0;max-width:100%}
+.pp-proof-credentials .pp-credential{max-width:none}
+.pp-includes+.pp-proof-intro{margin-top:24px}
+.pp-case-visual--ink{aspect-ratio:16/8}
+.pp-proof .pp-credential strong{display:block;font-size:1rem;font-weight:800}
+.pp-proof .pp-credential span{display:block;font-size:.875rem}
+.pp-datum{margin:0 0 28px;padding:20px 22px;max-width:46rem}
+.pp-datum figcaption{margin:0 0 10px;font-size:.6875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pp-datum p{margin:0;font-size:1rem;line-height:1.6;color:var(--pp-ink)}
+.pp-datum .pp-datum-note{margin-top:10px;font-size:.8125rem;color:rgba(17,17,15,.78)}
+.pp-includes{margin:20px 0 0}
+.pp-includes .pp-numgrid-item{background:var(--pp-paper)}
+body.pp-paper-page .svc-section.pp-proof{display:block;padding-block:clamp(2.6rem,6vw,5.2rem) 0}
+body.pp-paper-page .svc-section.pp-proof>p{max-width:60ch;margin:0 0 28px;font-size:1rem;line-height:1.6}
+body.pp-paper-page .svc-section.pp-proof>p.pp-eyebrow{margin:0 0 16px;font-size:.75rem;line-height:1.4;color:var(--pp-ink)}
+body.pp-paper-page .svc-section.pp-proof .pp-case p,body.pp-paper-page .svc-section.pp-proof .pp-datum p{max-width:none;margin:0;color:var(--pp-ink)}
+body.pp-paper-page .svc-section>ul.pp-numgrid{display:grid;gap:0;max-width:none;margin-top:0}
+body.pp-paper-page .svc-section>ul.pp-numgrid>li.pp-numgrid-item{padding:24px;border-bottom:1px solid rgba(17,17,15,.16);color:var(--pp-ink)}
+body.pp-paper-page .svc-section>ul.pp-numgrid>li.pp-numgrid-item:first-child{border-top:0}
+body.pp-paper-page .svc-section>ul.pp-numgrid>li.pp-numgrid-item::before{content:none}
+.pp-numgrid-text{font-size:1rem;line-height:1.5;color:var(--pp-ink)}
+.pp-includes .pp-numgrid-item p{margin:0;font-size:.9375rem;line-height:1.55;color:rgba(17,17,15,.78)}
+.pp-includes .pp-numgrid-item strong{font-size:1.0625rem;font-weight:800;line-height:1.3}
 /* ── Test de 4 preguntas (diagnostico.html): fondo y textos sueltos a tinta; la tarjeta pasa a caja blanca con borde y sombra dura ── */
 body.pp-paper-page.pp-diag-style .nav{background:linear-gradient(180deg,var(--pp-paper),transparent)}
 body.pp-paper-page.pp-diag-style .nav-logo,body.pp-paper-page.pp-diag-style .diag-intro .eyebrow,body.pp-paper-page.pp-diag-style .diag-kicker{color:var(--pp-ink)}
