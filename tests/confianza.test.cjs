@@ -148,9 +148,14 @@ test('credential text meets 4.5:1 contrast and its links inherit visible keyboar
   const background = luminance(color('--pp-paper'));
   assert.match(css, /section\.ecommerce-trust \.ecommerce-partner\{[^}]*color:var\(--pp-ink\)/);
   assert.match(css, /--pp-text-muted:#595A54/);
-  const signature = css.match(/\.signature::before\{color:(#[0-9A-Fa-f]{6})/)[1];
-  for (const foreground of [color('--pp-ink'), '#595A54', signature]) {
+  for (const foreground of [color('--pp-ink'), '#595A54']) {
     assert.ok((background + .05) / (luminance(foreground) + .05) >= 4.5, `${foreground} sobre papel`);
+  }
+  assert.match(css, /section\.client-signatures\{[^}]*background:var\(--pp-ink\)/);
+  assert.match(css, /\.signature::before\{color:var\(--pps-on-ink\)/);
+  const ink = luminance(color('--pp-ink'));
+  for (const foreground of [color('--pp-paper'), color('--pp-lime')]) {
+    assert.ok((luminance(foreground) + .05) / (ink + .05) >= 4.5, `${foreground} sobre tinta`);
   }
   assert.match(css, /section\.ecommerce-trust a\.ecommerce-partner:focus-visible\{outline:3px solid var\(--pp-ink\)/);
   assert.match(read('design-system.css'), /:focus-visible\{outline:3px solid var\(--pp-focus\);outline-offset:4px\}/);

@@ -16,8 +16,8 @@ const headings = [
   ['id="casos"', 'proof-title', 'Problemas distintos. Sistemas con dirección.'],
   ['id="quien"', 'founder-title', 'Vos te dedicás a tu negocio. Yo me ocupo del resto.'],
   ['id="diagnostico"', 'diagnostic-title', 'Por dónde empezar.'],
-  ['id="contacto"', 'contact-title', 'Hablemos de lo que tu negocio puede ser.'],
   ['class="ia-faq"', 'ia-faq-title', 'Preguntas frecuentes'],
+  ['id="contacto"', 'contact-title', 'Hablemos de lo que tu negocio puede ser.'],
 ];
 
 test('la portada enlaza home-sections.css después de home-hero.css', () => {
@@ -88,7 +88,7 @@ test('home-sections.css: todo bajo #main>, papel como base y texto lima solo sob
 
 // La excepción solo se define en superficies tinta y se consume dentro de ellas.
 function assertOnInk(css) {
-  const surfaces = ['#main>section.proof-cases .proof-visual', '#main>section.pp-stance', '#main>section.contact'];
+  const surfaces = ['#main>section.proof-cases .proof-visual', '#main>section.pp-stance', '#main>section.client-signatures', '#main>section.professional-launch'];
   for (const [, selectors, body] of css.matchAll(/([^{}@;]+)\{([^{}]*)\}/g)) {
     if (!/--pps-on-ink\b/.test(body)) continue;
     for (const selector of selectors.trim().split(/,(?![^()]*\))/)) {
@@ -105,7 +105,7 @@ test('la excepción de lima rechaza su uso o definición en una superficie de pa
   for (const body of ['color:var(--pps-on-ink)', '--pps-on-ink:var(--pp-lime);background:var(--pp-paper)']) {
     assert.throws(() => assertOnInk(`#main>section.diagnostic{${body}}`), /lima fuera de tinta/);
   }
-  assert.throws(() => assertOnInk('#main>section.contact{--pps-on-ink:var(--pp-lime);background:var(--pp-paper)}'), /fondo tinta/);
+  assert.throws(() => assertOnInk('#main>section.professional-launch{--pps-on-ink:var(--pp-lime);background:var(--pp-paper)}'), /fondo tinta/);
 });
 
 test('pulido: logos oficiales sin filtros y casos sin estados de foco inexistentes', () => {
@@ -233,7 +233,7 @@ test('casos: fila de 3 columnas desde 961px, tarjeta debajo, mosaico 16/10 y bor
   assert.match(mediaBodies(css, '(prefers-reduced-motion:reduce)'), /\.proof-case[^{]*\{[^}]*transition:none/);
 });
 
-test('marcas: van justo después de #casos y antes de #quien, en escala de grises sobre papel', () => {
+test('marcas: van justo después de #casos y antes de #quien, blancas con label y separadores lima sobre tinta', () => {
   const casos = home.indexOf('id="casos"');
   const marcas = home.indexOf('<section class="client-signatures"');
   const quien = home.indexOf('id="quien"');
@@ -242,8 +242,11 @@ test('marcas: van justo después de #casos y antes de #quien, en escala de grise
   assert.match(home.slice(casos, marcas), /<\/section>\s*$/, 'sin nada entre el cierre de #casos y las marcas');
   assert.match(home.slice(marcas, quien), /<\/section>\s*<section class="founder"/, 'sin nada entre las marcas y #quien');
   const css = read('home-sections.css');
-  assert.match(css, /#main>section\.client-signatures\{[^}]*background:var\(--pp-paper\)/);
-  assert.match(css, /#main>section\.client-signatures[^{]*\.signature::after[^{]*\{[^}]*color:var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.client-signatures\{[^}]*background:var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.client-signatures \.client-signatures-inner\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(css, /#main>section\.client-signatures \.signature::after\{[^}]*color:var\(--pp-paper\)/);
+  assert.match(css, /#main>section\.client-signatures \.signature::before\{[^}]*color:var\(--pps-on-ink\)/);
+  assert.match(css, /#main>section\.client-signatures \.client-signatures-inner>p\{[^}]*color:var\(--pps-on-ink\)/);
 });
 
 // ── Lo que no hago, por dónde empezar, profesionales, FAQ, contacto y pie ──
@@ -289,20 +292,24 @@ test('por dónde empezar: tres tarjetas con sus enlaces y clases de medición; e
   assert.match(cards[2][2], /<a class="button button-outline track-complete" href="\/diagnostico-digital">/);
   assert.match(home, /<\/section>\s*<section class="statement">/, 'el bloque «Qué recibís» sigue justo después de #diagnostico');
   const css = read('home-sections.css');
-  assert.match(css, /#main>section\.diagnostic \.diagnostic-level\{[^}]*border:1\.5px solid var\(--pp-ink\)[^}]*background:var\(--pp-paper\)[^}]*box-shadow:4px 4px 0 var\(--pp-ink\)/, 'tarjetas en papel con sombra dura');
-  assert.match(css, /#main>section\.diagnostic \.diagnostic-level:first-child\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)/, 'el test gratis va en lima con texto en tinta');
+  assert.match(css, /#main>section\.diagnostic \.diagnostic-level\{[^}]*border:1px solid var\(--pp-ink\)[^}]*background:var\(--pp-paper\)[^}]*box-shadow:6px 6px 0 var\(--pp-ink\)/, 'tarjetas en papel con sombra dura');
+  assert.match(css, /#main>section\.diagnostic \.diagnostic-level:first-child\{[^}]*background:var\(--pp-paper\)[^}]*color:var\(--pp-ink\)/, 'el test gratis también va en papel');
+  assert.match(css, /#main>section\.diagnostic \.diagnostic-level:first-child \.button\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)[^}]*box-shadow:4px 4px 0 var\(--pp-ink\)/, 'solo el botón principal va en lima con sombra dura');
+  assert.match(css, /#main>section\.diagnostic \.level-kicker\{[^}]*border:1px solid var\(--pp-ink\)/, 'chip con borde');
   assert.match(mediaBodies(css, '(min-width:961px)'), /\.diagnostic-levels\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(mediaBodies(css, '(min-width:961px)'), /section\.statement \.wrap\{[^}]*width:calc\(/, 'el bloque «Qué recibís» queda debajo de la tarjeta paga');
   assert.match(css, /#main>section\.statement::after\{[^}]*display:none/, 'sin la marca de agua vieja');
 });
 
-test('profesionales: sigue en lima, con el título y el antetítulo del sistema nuevo', () => {
+test('profesionales: fondo tinta, título papel, antetítulo lima y botón lima', () => {
   const block = home.match(/<section class="professional-launch"[\s\S]*?<\/section>/)[0];
   assert.match(block, /<p class="eyebrow pp-eyebrow">Para profesionales y servicios<\/p>/);
   assert.match(block, /<h2 id="professional-title" class="pp-section-title">Tu experiencia merece una presencia <span>profesional\.<\/span><\/h2>/);
   assert.match(block, /<a class="button" href="\/web-profesional">/);
   const css = read('home-sections.css');
-  assert.match(css, /#main>section\.professional-launch\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.professional-launch\{[^}]*background:var\(--pp-ink\)[^}]*color:var\(--pp-paper\)/);
+  assert.match(css, /#main>section\.professional-launch \.pp-eyebrow\{[^}]*color:var\(--pps-on-ink\)/);
+  assert.match(css, /#main>section\.professional-launch \.button\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)/);
   assert.match(css, /#main>section\.professional-launch \.pp-section-title span\{[^}]*font-family:Georgia/);
 });
 
@@ -341,16 +348,29 @@ test('contacto: WhatsApp es la acción principal y todos sus enlaces conservan t
   assert.match(css, /#main>section\.contact \.contact-links \.track-whatsapp\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)/);
 });
 
-test('contacto y pie: fondo tinta, campos con borde claro, foco lima y mensajes legibles', () => {
+test('contacto y pie: papel, formulario con sombra, campos papel-alt, foco tinta y mensajes AA', () => {
   const css = read('home-sections.css');
-  assert.match(css, /#main>section\.contact\{[^}]*--pps-on-ink:var\(--pp-lime\)[^}]*background:var\(--pp-ink\)/);
-  assert.match(css, /#main>section\.contact \.field :is\(input,select\)\{[^}]*border:1\.5px solid rgba\(240,238,232,\.\d+\)/);
-  assert.match(css, /#main>section\.contact \.field :is\(input,select\):focus-visible\{[^}]*outline:3px solid var\(--pp-lime\)/);
-  assert.match(css, /#main>section\.contact :is\(a,button\):focus-visible\{[^}]*outline:3px solid var\(--pp-lime\)/);
-  assert.match(css, /#main>section\.contact \.form-status\[data-state="error"\]\{[^}]*color:var\(--pp-danger\)/);
-  assert.match(css, /#main>section\.contact \.form-status\[data-state="success"\]\{[^}]*color:var\(--pps-on-ink\)/);
+  assert.match(css, /#main>section\.contact\{[^}]*background(?:-color)?:var\(--pp-paper\)/);
+  assert.match(css, /#main>section\.contact \.contact-form\{[^}]*border:1px solid var\(--pp-ink\)[^}]*background:var\(--pp-paper\)[^}]*box-shadow:6px 6px 0 var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.contact \.field :is\(input,select\)\{[^}]*border:1px solid var\(--pp-ink\)[^}]*background:var\(--pp-paper-alt\)/);
+  assert.match(css, /#main>section\.contact \.field :is\(input,select\):focus-visible\{[^}]*outline:3px solid var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.contact :is\(a,button\):focus-visible\{[^}]*outline:3px solid var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.contact \.form-status\[data-state="error"\]\{[^}]*color:#9B2525/);
+  assert.match(css, /#main>section\.contact \.form-status\[data-state="success"\]\{[^}]*color:#286035/);
+  assert.match(css, /#main>section\.contact \.form-submit\{[^}]*width:100%[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)/);
   assert.match(css, /#main>section\.contact \.form-whatsapp-fallback:not\(\[hidden\]\)\{/, 'el respaldo de WhatsApp sigue oculto hasta que el script lo muestra');
-  assert.match(css, /#main>section\.contact \.footer\{[^}]*border-top:1px solid rgba\(240,238,232,/);
+  assert.match(css, /#main>section\.contact \.footer\{[^}]*border-top:1px solid var\(--pps-line\)/);
+});
+
+test('base Gemini: papel cuadriculado de 84px y títulos normales, sin el respaldo condensado del hero', () => {
+  const css = read('home-sections.css');
+  assert.match(css, /#main>section:not\(\.hero[^)]*\)\{[^}]*background-image:linear-gradient\([^}]*linear-gradient\(90deg[^}]*background-size:84px 84px/);
+  assert.doesNotMatch(css, /Hero Display Fallback|font-variation-settings:'wdth' 82/);
+  assert.match(css, /#main>section \.pp-section-title\{[^}]*font-size:clamp\(2rem,4vw,3\.25rem\)[^}]*font-variation-settings:'wdth' 100[^}]*line-height:1\.05/);
+  assert.match(css, /#main>section \.pp-section-title :is\(em,mark\)\{[^}]*font-family:Georgia[^}]*background:none/);
+  assert.match(css, /#main>section\.proof-cases \.proof-brand\{[^}]*font-size:clamp\(1\.75rem,2\.3vw,2rem\)/);
+  assert.match(css, /#main>section \.pp-eyebrow\{[^}]*color:#595A54/);
+  assert.match(css, /#main>section\.founder \.founder-points>div\{[^}]*border-bottom:1px solid var\(--pps-line\)/);
 });
 
 test('acciones de estas secciones: efectos de mouse solo con hover real y sin movimiento si se pide reducirlo', () => {
