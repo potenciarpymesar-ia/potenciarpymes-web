@@ -158,7 +158,7 @@ test('frentes: sección propia entre #problemas y #casos, sin imágenes', () => 
   const at = home.indexOf('id="frentes"');
   assert.ok(home.indexOf('id="problemas"') < at && at < home.indexOf('id="casos"'), '#frentes va entre #problemas y #casos');
   assert.doesNotMatch(block, /<img\b/i);
-  assert.match(block, /<!-- TEXTO A APROBAR -->\s*<h2 id="fronts-title" class="pp-section-title">Cinco frentes, <em>un<\/em> sistema\.<\/h2>/);
+  assert.match(block, /<h2 id="fronts-title" class="pp-section-title">Cinco frentes, <em>un<\/em> sistema\.<\/h2>/);
 });
 
 test('frentes: cinco celdas enlazadas, numeradas 01–05, en el orden de las páginas', () => {
@@ -178,8 +178,8 @@ test('frentes: la línea de cada celda sale de la meta descripción de su págin
   frontCells().forEach(([, href, body], i) => {
     const [, file] = fronts[i];
     const meta = read(file).match(/<meta name="description" content="([^"]+)"/)[1];
-    const line = body.match(/<!-- TEXTO A APROBAR -->\s*<p>([^<]+)<\/p>/);
-    assert.ok(line, `${href}: la línea lleva <!-- TEXTO A APROBAR --> antes`);
+    const line = body.match(/<p>([^<]+)<\/p>/);
+    assert.ok(line, `${href}: la celda lleva su línea`);
     assert.match(line[1], /^[^.]+\.$/, `${href}: una sola frase`);
     assert.ok(meta.toLowerCase().includes(line[1].toLowerCase()), `${href}: «${line[1]}» no sale de la meta descripción`);
   });
@@ -257,14 +257,14 @@ const contactBlock = () => home.match(/<section class="contact" id="contacto"[\s
 // Cuerpo de las reglas cuyo selector incluye `needle`, fuera y dentro de @media.
 const rulesFor = (css, needle) => [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}@;]+)\{([^{}]*)\}/g)].filter(([, selector]) => selector.includes(needle)).map(([, , body]) => body).join('\n');
 
-test('postura: franja «Lo que no hago» entre #quien y #diagnostico, a aprobar, con las 4 frases del spec', () => {
+test('postura: franja «Lo que no hago» entre #quien y #diagnostico, con las 4 frases del spec', () => {
   const at = home.indexOf('<section class="pp-stance"');
   assert.ok(at > -1, 'falta la franja .pp-stance');
   assert.equal((home.match(/class="pp-stance"/g) || []).length, 1);
   assert.ok(home.indexOf('id="quien"') < at && at < home.indexOf('id="diagnostico"'), 'la franja va entre #quien y #diagnostico');
   const block = home.slice(at).match(/^<section class="pp-stance" aria-label="Lo que no hago">([\s\S]*?)<\/section>/);
   assert.ok(block, 'la franja es <section class="pp-stance" aria-label="Lo que no hago">');
-  assert.match(home.slice(0, at), /<\/section>\s*<!-- TEXTO A APROBAR -->\s*$/, 'TEXTO A APROBAR justo antes, y nada más entre #quien y la franja');
+  assert.match(home.slice(0, at), /<\/section>\s*$/, 'nada más entre #quien y la franja');
   assert.match(home.slice(at), /^<section class="pp-stance"[\s\S]*?<\/section>\s*<section class="diagnostic" id="diagnostico"/, 'la franja va justo antes de #diagnostico');
   const items = [...block[1].matchAll(/<li>([^<]+)<\/li>/g)].map(([, item]) => item);
   assert.match(block[1], /^\s*<ul class="pp-stance-list">/);
