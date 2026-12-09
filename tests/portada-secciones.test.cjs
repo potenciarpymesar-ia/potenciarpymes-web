@@ -159,3 +159,53 @@ test('frentes: 5 columnas desde 961px, 2 en tablet, 1 en celular; lima al pasar 
   assert.match(css, /#main>section\.fronts a\.pp-numgrid-item:focus-visible\{[^}]*outline:3px solid var\(--pp-ink\)/);
   assert.match(mediaBodies(css, '(prefers-reduced-motion:reduce)'), /\.fronts[^{]*\{[^}]*transition:none/);
 });
+
+// ── Casos (#casos) y marcas ────────────────────────────────────────────────
+const caseCards = () => [...(section('id="casos"') || '').matchAll(/<article class="proof-case">([\s\S]*?)<\/article>/g)].map(([, card]) => card);
+
+test('casos: cada caso lleva un mosaico decorativo, sin imagen ni cifras, con su rubro y sus canales', () => {
+  const cards = caseCards();
+  assert.equal(cards.length, 4);
+  const visuals = [...section('id="casos"').matchAll(/<div class="proof-visual"([^>]*)>([\s\S]*?)<\/div>/g)];
+  assert.equal(visuals.length, 4, 'exactamente 4 .proof-visual');
+  for (const [whole, attrs] of visuals) {
+    assert.match(attrs, /^ aria-hidden="true"$/, 'el mosaico es decorativo');
+    assert.doesNotMatch(whole, /<img\b/i);
+    assert.doesNotMatch(whole, /\d{2,}|\$/, 'el mosaico no lleva cifras (el número sale de un contador CSS)');
+  }
+  cards.forEach((card, i) => {
+    const visual = card.match(/<div class="proof-visual" aria-hidden="true">([\s\S]*?)<\/div>/);
+    assert.ok(visual, `caso ${i + 1}: el mosaico va dentro de su artículo`);
+    const rubro = card.match(/<span class="proof-number">\d+ \/ ([^·<]+)/)[1].trim().toLowerCase();
+    const channels = card.match(/<div><strong>[^<]+<\/strong><span>([^<]+)<\/span><\/div>/)[1].split(' · ');
+    const shown = text(visual[1].replace(/></g, '> <')).toLowerCase();
+    assert.ok(shown.includes(rubro), `caso ${i + 1}: el mosaico muestra el rubro «${rubro}»`);
+    for (const channel of channels) assert.ok(shown.includes(channel.toLowerCase()), `caso ${i + 1}: el mosaico muestra «${channel}»`);
+  });
+});
+
+test('casos: fila de 3 columnas desde 961px, tarjeta debajo, mosaico 16/10 y borde lima al pasar o con foco', () => {
+  const css = read('home-sections.css');
+  assert.match(css, /#main>section\.proof-cases \.proof-visual\{[^}]*aspect-ratio:16\/10/, 'el mosaico reserva el lugar de la imagen futura');
+  assert.match(mediaBodies(css, '(min-width:961px)'), /\.proof-case\{[^}]*grid-template-columns:minmax\([^)]*\) minmax\([^)]*\) minmax\([^)]*\)[;}]/, '3 columnas desde 961px');
+  assert.match(css, /#main>section\.proof-cases \.proof-visual\{[^}]*background:var\(--pp-ink\)/);
+  assert.match(css, /#main>section\.proof-cases \.proof-visual\{[^}]*font-family:var\(--pps-display\)/);
+  assert.match(css, /#main>section\.proof-cases \.proof-visual::before\{[^}]*content:counter\(/, 'el número del mosaico sale de un contador');
+  assert.match(css, /#main>section\.proof-cases \.proof-case:focus-within::before\{[^}]*transform:none/, 'foco: borde lima');
+  assert.match(mediaBodies(css, '(hover:hover)'), /\.proof-case:hover::before\{[^}]*transform:none/, 'mouse: borde lima, solo con hover real');
+  assert.match(css, /#main>section\.proof-cases \.proof-case::before\{[^}]*background:var\(--pp-lime\)/);
+  assert.match(mediaBodies(css, '(prefers-reduced-motion:reduce)'), /\.proof-case[^{]*\{[^}]*transition:none/);
+});
+
+test('marcas: van justo después de #casos y antes de #quien, en escala de grises sobre papel', () => {
+  const casos = home.indexOf('id="casos"');
+  const marcas = home.indexOf('<section class="client-signatures"');
+  const quien = home.indexOf('id="quien"');
+  assert.equal((home.match(/class="client-signatures"/g) || []).length, 1);
+  assert.ok(casos < marcas && marcas < quien, 'client-signatures va entre #casos y #quien');
+  assert.match(home.slice(casos, marcas), /<\/section>\s*$/, 'sin nada entre el cierre de #casos y las marcas');
+  assert.match(home.slice(marcas, quien), /<\/section>\s*<section class="founder"/, 'sin nada entre las marcas y #quien');
+  const css = read('home-sections.css');
+  assert.match(css, /#main>section\.client-signatures\{[^}]*background:var\(--pp-paper\)/);
+  assert.match(css, /#main>section\.client-signatures[^{]*\.signature::after[^{]*\{[^}]*color:var\(--pp-ink\)/);
+});

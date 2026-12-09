@@ -14,13 +14,10 @@
   #main>section:not(.hero){--pps-pad:18px}
 }
 
-/* Colores que el estilo oscuro dejaba claros: sobre papel pasan a tinta. */
-#main>section.proof-cases :is(.proof-number,.proof-evidence strong){color:var(--pp-ink)}
+/* Colores que el estilo oscuro dejaba claros: sobre papel pasan a tinta.
+   Casos y marcas tienen su propio bloque más abajo. */
 #main>section.founder .founder-test:hover{color:var(--pp-ink);text-decoration-thickness:2px}
 #main>section:not(.hero,.contact,.professional-launch,.pp-stance) .button:not(.button-outline):hover{background:var(--pp-lime);color:var(--pp-ink)}
-#main>section.client-signatures{padding-block:0}
-#main>section.client-signatures .client-signatures-inner{max-width:none;padding-inline:0}
-#main>section.client-signatures .client-signatures-inner>p,#main>section.client-signatures .signature::before,#main>section.client-signatures .signature::after{color:var(--pp-ink)}
 
 /* ── Títulos y antetítulos ──────────────────────────────────────────────────
    Repiten .pp-section-title y .pp-eyebrow con #main porque el estilo viejo fija tamaño, peso y color por sección.
@@ -142,4 +139,76 @@
 @media(prefers-reduced-motion:reduce){
   #main>section.fronts :is(a.pp-numgrid-item,.fronts-go){transition:none}
   #main>section.fronts a.pp-numgrid-item:is(:hover,:focus-visible) .fronts-go{transform:none}
+}
+
+/* ── Casos reales (#casos) ──────────────────────────────────────────────────
+   Lista numerada 01–04 al estilo Kravonia. Desde 961px cada caso es una fila de 3 columnas
+   (número y marca | qué se trabajó y resultado | visual); en tablet y celular, una tarjeta.
+   .proof-visual es un mosaico tipográfico en tinta que ocupa el lugar exacto de la imagen futura
+   (16/10, sin salto al cambiarla). Su número sale de un contador CSS: el HTML no lleva cifras.
+   Al pasar el mouse o con foco dentro, la fila se marca con una barra lima a la izquierda.
+   Las reglas pisan el <style> viejo de index.html (que confianza.test.cjs fija y no se borra). */
+#main>section.proof-cases{counter-reset:pp-caso}
+#main>section.proof-cases .proof-wrap{max-width:none}
+#main>section.proof-cases .proof-head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end;margin:0;padding-bottom:clamp(40px,5vw,72px)}
+#main>section.proof-cases .proof-head>p{max-width:36ch;margin:0;font-size:clamp(1rem,1.3vw,1.1875rem);line-height:1.6;color:var(--pps-ink-soft)}
+#main>section.proof-cases .proof-case{counter-increment:pp-caso;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"visual" "num" "brand" "evidence";gap:16px;min-height:0;margin:0 0 20px;padding:20px 20px 28px;border:1.5px solid var(--pp-ink);background:var(--pp-paper);transition:none}
+#main>section.proof-cases .proof-case:last-of-type{margin-bottom:0}
+#main>section.proof-cases .proof-case::before{content:'';position:absolute;top:-1.5px;bottom:-1.5px;left:-1.5px;width:6px;background:var(--pp-lime);box-shadow:1.5px 0 0 var(--pp-ink);transform:scaleY(0);transform-origin:50% 0;transition:transform var(--pp-motion-normal) var(--pp-ease-standard)}
+#main>section.proof-cases .proof-case:focus-within::before{transform:none}
+#main>section.proof-cases .proof-number{grid-area:num;display:block;font-family:'Manrope',Arial,sans-serif;font-size:.75rem;font-weight:800;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:var(--pp-ink)}
+#main>section.proof-cases .proof-case>div:not([class]){grid-area:brand}
+#main>section.proof-cases .proof-brand{margin:0;font-family:var(--pps-display);font-size:clamp(2.5rem,4.4vw,4.25rem);font-weight:700;font-variation-settings:'wdth' 82;line-height:.9;letter-spacing:-.03em;color:var(--pp-ink);overflow-wrap:break-word}
+#main>section.proof-cases .proof-brand small{display:block;max-width:34ch;margin-top:16px;font-family:'Manrope',Arial,sans-serif;font-size:.75rem;font-weight:700;font-variation-settings:normal;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#595A54}
+#main>section.proof-cases .proof-evidence{grid-area:evidence;display:flex;flex-direction:column;justify-content:flex-start;gap:24px}
+#main>section.proof-cases .proof-evidence p{max-width:46ch;margin:0;font-size:1rem;line-height:1.6;color:var(--pps-ink-soft)}
+#main>section.proof-cases .proof-evidence strong{display:block;margin:0 0 8px;font-family:'Manrope',Arial,sans-serif;font-size:.75rem;font-weight:800;font-variation-settings:normal;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--pp-ink)}
+#main>section.proof-cases .proof-evidence p+p{font-family:var(--pps-display);font-size:clamp(1.25rem,1.6vw,1.5rem);font-weight:600;font-variation-settings:'wdth' 82;line-height:1.2;letter-spacing:-.01em;color:var(--pp-ink)}
+#main>section.proof-cases .proof-evidence p>span{display:block;margin-top:10px;font-family:'Manrope',Arial,sans-serif;font-size:.875rem;font-weight:600;font-variation-settings:normal;line-height:1.5;letter-spacing:normal;text-transform:none;color:#595A54}
+#main>section.proof-cases .proof-evidence>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-top:16px;border-top:1px solid var(--pps-line)}
+#main>section.proof-cases .proof-evidence>div strong{margin:0}
+#main>section.proof-cases .proof-evidence>div span{margin:0;font-size:.75rem;font-weight:700;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:var(--pps-ink-soft)}
+/* Mosaico: lima solo aquí, sobre tinta (la regla «nunca lima como texto» es para el papel). */
+#main>section.proof-cases .proof-visual{--pps-on-ink:var(--pp-lime);grid-area:visual;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;grid-template-areas:"num rubro" "channels channels";column-gap:16px;box-sizing:border-box;width:auto;aspect-ratio:16/10;margin:-20px -20px 8px;padding:clamp(18px,2vw,28px);overflow:hidden;background:var(--pp-ink);background-image:linear-gradient(rgba(240,238,232,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(240,238,232,.07) 1px,transparent 1px);background-size:12.5% 20%;color:var(--pps-on-ink);font-family:var(--pps-display);font-variation-settings:'wdth' 82}
+#main>section.proof-cases .proof-visual::before{content:counter(pp-caso,decimal-leading-zero);grid-area:num;align-self:start;font-size:clamp(4rem,7vw,7rem);font-weight:700;line-height:.8;letter-spacing:-.04em}
+#main>section.proof-cases .proof-visual-rubro{grid-area:rubro;align-self:start;max-width:15ch;font-size:.875rem;font-weight:700;line-height:1.2;letter-spacing:.08em;text-align:right;text-transform:uppercase}
+#main>section.proof-cases .proof-visual-channels{grid-area:channels;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .3em;font-size:clamp(1.25rem,1.9vw,1.75rem);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+#main>section.proof-cases .proof-visual-channels>span:not(:last-child)::after{content:'·';margin-left:.3em}
+@media(hover:hover){
+  #main>section.proof-cases .proof-case:hover::before{transform:none}
+}
+@media(min-width:641px) and (max-width:960px){
+  #main>section.proof-cases .proof-case{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"num visual" "brand visual" "evidence evidence";column-gap:28px;row-gap:16px;padding:28px 28px 32px}
+  #main>section.proof-cases .proof-visual{margin:0}
+  #main>section.proof-cases .proof-evidence{margin-top:12px}
+}
+@media(min-width:961px){
+  #main>section.proof-cases .proof-head{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,6vw,96px)}
+  #main>section.proof-cases .proof-case{grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"num evidence visual" "brand evidence visual";column-gap:clamp(28px,3.4vw,56px);row-gap:20px;align-items:start;margin:0;padding:clamp(36px,3.6vw,56px) 0;border:0;border-top:1px solid var(--pps-line);background:transparent}
+  #main>section.proof-cases .proof-case:last-of-type{border-bottom:1px solid var(--pps-line)}
+  #main>section.proof-cases .proof-case::before{top:-1px;bottom:0;left:calc(-1 * clamp(14px,1.6vw,24px));box-shadow:none;border:1.5px solid var(--pp-ink)}
+  #main>section.proof-cases .proof-visual{margin:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #main>section.proof-cases .proof-case::before{transition:none}
+}
+
+/* ── Marcas con las que trabajé (justo después de #casos) ───────────────────
+   Franja fina en papel: nombres en grises que pasan a tinta al pasar el mouse (la cinta se frena).
+   El marcado interior no cambia; la cinta la arma el script de index.html.
+   Sin JavaScript o con movimiento reducido no hay cinta: los nombres quedan en filas que se acomodan al ancho. */
+#main>section.client-signatures{padding-block:0;background:var(--pp-paper);border-top:1px solid var(--pps-line);border-bottom:1px solid var(--pps-line)}
+#main>section.client-signatures .client-signatures-inner{max-width:none;padding-inline:0}
+#main>section.client-signatures .client-signatures-inner>p{font-family:'Manrope',Arial,sans-serif;font-size:.75rem;font-weight:800;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--pp-ink);border-color:var(--pps-line)}
+#main>section.client-signatures .signature::before{color:#85857D}
+#main>section.client-signatures .signature::after{font-family:var(--pps-display);font-weight:700;font-variation-settings:'wdth' 82;letter-spacing:-.02em;color:#595A54;transition:color var(--pp-motion-normal) var(--pp-ease-standard)}
+#main>section.client-signatures .signature-grid:not(:has(.signature-track)){display:flex;flex-wrap:wrap;align-items:center;padding-block:12px;mask-image:none;-webkit-mask-image:none}
+#main>section.client-signatures .signature-grid:not(:has(.signature-track)) .signature{height:52px;padding:0 28px 0 0}
+#main>section.client-signatures .signature-grid:not(:has(.signature-track)) .signature::before{margin-right:14px}
+#main>section.client-signatures .client-signatures-inner>.pp-motion-control{grid-column:1 / -1;justify-self:end;margin-block:0 12px;color:var(--pp-ink)}
+@media(hover:hover){
+  #main>section.client-signatures .signature-grid:hover .signature::after{color:var(--pp-ink)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main>section.client-signatures .signature::after{transition:none}
 }
