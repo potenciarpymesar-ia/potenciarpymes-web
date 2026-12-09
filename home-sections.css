@@ -493,3 +493,7 @@
 #main>section.proof-cases .proof-case:nth-of-type(2) .proof-visual::before{justify-self:start;padding:8px 10px;background:var(--pp-ink);font-size:clamp(1.5rem,2vw,2rem);line-height:1}
 #main>section.proof-cases .proof-case:nth-of-type(2) .proof-visual .proof-visual-rubro{max-width:none;padding:6px 8px;background:var(--pp-ink);font-size:.6875rem}
 #main>section.proof-cases .proof-case:nth-of-type(2) .proof-visual .proof-visual-channels{justify-self:start;padding:8px 12px;background:var(--pp-ink);font-size:clamp(.9375rem,1.2vw,1.125rem)}
+#main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual{border:1px solid var(--pp-ink);padding:12px;background-color:#F7F7F7;background-image:url(/assets/casos/conectia-logo.png);background-size:auto 66%;background-position:center 38%;background-repeat:no-repeat}
+#main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual::before{justify-self:start;padding:8px 10px;background:var(--pp-ink);font-size:clamp(1.5rem,2vw,2rem);line-height:1}
+#main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual .proof-visual-rubro{max-width:none;padding:6px 8px;background:var(--pp-ink);font-size:.6875rem}
+#main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual .proof-visual-channels{justify-self:start;padding:8px 12px;background:var(--pp-ink);font-size:clamp(.9375rem,1.2vw,1.125rem)}
