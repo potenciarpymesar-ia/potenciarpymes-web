@@ -13,7 +13,15 @@ const SERVICE_AND_LEGAL = [
   'google-shopping', 'identidad-visual', 'inpi', 'mercado-libre', 'meta-ads', 'privacidad', 'seo-geo',
   'terminos', 'tiendanube', 'whatsapp-business',
 ].map((name) => `${name}.html`);
-const PAPER_PAGES = [...SERVICE_AND_LEGAL];
+const GUIDES_BLOG_RESOURCES = [
+  'automatizaciones-sin-codigo.html', 'blog.html', 'como-usar-claude-en-tu-pyme.html', 'conectar-tus-canales.html',
+  'diagnostico-10-puntos.html', 'diagnostico-digital.html', 'metricas-que-importan.html', 'seo-local-pymes.html',
+  'whatsapp-business-setup.html', 'soluciones.html', 'recursos.html',
+  'blog/aumentar-ventas-tiendanube.html', 'blog/fichas-de-producto-tiendanube.html', 'blog/ga4-ecommerce-pymes.html',
+  'blog/proteger-tu-marca-argentina.html', 'blog/tiendanube-guia-completa.html', 'blog/tiendanube-vs-mercado-libre.html',
+  'recursos/auditoria-tienda-claude.html', 'recursos/guia-catalogo-mercado-libre.html', 'recursos/prompts-claude-whatsapp.html',
+];
+const PAPER_PAGES = [...SERVICE_AND_LEGAL, ...GUIDES_BLOG_RESOURCES];
 
 const headOf = (html) => html.slice(0, html.indexOf('</head>'));
 
@@ -36,6 +44,16 @@ for (const page of PAPER_PAGES) {
     assert.match(fonts[1], /Manrope/);
   });
 }
+
+test('las guías, el blog y los recursos no dejan colores oscuros escritos a mano en su <style>', () => {
+  const darkNeutral = /oklch\(\s*(?:[0-9]|1[0-9])(?:\.\d+)?%\s+0\s+0(?:\s*\/[^)]*)?\)/;
+  for (const page of GUIDES_BLOG_RESOURCES) {
+    const own = [...read(page).matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(([, css]) => css).filter((css) => css.length > 1000).join('\n');
+    const withoutRoot = own.replace(/:root\s*\{[^}]*\}/g, '');
+    assert.doesNotMatch(withoutRoot, darkNeutral, `${page}: gris oscuro escrito a mano fuera de :root`);
+    assert.doesNotMatch(withoutRoot, /oklch\(\s*100%\s+0\s+0\s*\/[^)]*\)/, `${page}: blanco translúcido (invisible sobre papel)`);
+  }
+});
 
 test('service-premium.css ya no redefine una página oscura', () => {
   const css = read('service-premium.css');

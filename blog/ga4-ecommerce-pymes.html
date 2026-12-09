@@ -43,9 +43,9 @@
     .container { max-width: 740px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
 
     header {
-      background: linear-gradient(135deg, oklch(8% 0 0) 0%, oklch(6% 0 0) 100%);
+      background: linear-gradient(135deg, var(--paper-0) 0%, var(--paper-0) 100%);
       padding: 3rem clamp(1rem, 5vw, 3rem);
-      border-bottom: 1px solid oklch(100% 0 0 / .06);
+      border-bottom: 1px solid rgba(17,17,15,.16);
       margin-bottom: 3rem;
     }
     .kicker {
@@ -79,9 +79,9 @@
       grid-template-columns: 32px 1fr;
       gap: 1rem;
       padding: 1.1rem 0;
-      border-top: 1px solid oklch(100% 0 0 / .08);
+      border-top: 1px solid rgba(17,17,15,.16);
     }
-    .metric-row:last-of-type { border-bottom: 1px solid oklch(100% 0 0 / .08); }
+    .metric-row:last-of-type { border-bottom: 1px solid rgba(17,17,15,.16); }
     .metric-row .num { font-family: var(--ff-display); font-size: 1.2rem; font-weight: 800; color: var(--accent); }
     .metric-row h3 { font-family: var(--ff-display); font-size: 1.05rem; font-weight: 700; margin-bottom: .25rem; }
     .metric-row p { color: var(--text-2); font-size: .9rem; }
@@ -91,15 +91,15 @@
       grid-template-columns: 32px 1fr;
       gap: 1rem;
       padding: 1rem 0;
-      border-top: 1px solid oklch(100% 0 0 / .06);
+      border-top: 1px solid rgba(17,17,15,.16);
     }
-    .ignore-row:last-of-type { border-bottom: 1px solid oklch(100% 0 0 / .06); }
+    .ignore-row:last-of-type { border-bottom: 1px solid rgba(17,17,15,.16); }
     .ignore-row .x { color: var(--text-3); font-size: 1.1rem; }
     .ignore-row h3 { font-family: var(--ff-display); font-size: 1rem; font-weight: 700; color: var(--text-2); margin-bottom: .2rem; }
     .ignore-row p { color: var(--text-3); font-size: .87rem; }
 
-    .faq-item { border-top: 1px solid oklch(100% 0 0 / .08); padding: 1.25rem 0; }
-    .faq-item:last-of-type { border-bottom: 1px solid oklch(100% 0 0 / .08); }
+    .faq-item { border-top: 1px solid rgba(17,17,15,.16); padding: 1.25rem 0; }
+    .faq-item:last-of-type { border-bottom: 1px solid rgba(17,17,15,.16); }
     .faq-item h3 { font-family: var(--ff-display); font-size: 1.1rem; margin: 0 0 .5rem; }
     .faq-item p { color: var(--text-2); font-size: .95rem; }
 
@@ -116,7 +116,7 @@
     }
 
     footer {
-      background: oklch(6% 0 0); border-top: 1px solid oklch(100% 0 0 / .06);
+      background: var(--paper-0); border-top: 1px solid rgba(17,17,15,.16);
       padding: 3rem clamp(1rem, 5vw, 3rem); text-align: center; color: var(--text-3); font-size: 0.9rem;
     }
     footer a { color: var(--accent); text-decoration: none; }
@@ -174,8 +174,11 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 </style>
 <style>.cta-medio{margin:2.5rem 0;padding:1.15rem 1.25rem;border-left:3px solid currentColor}.cta-medio p{margin:0 0 .4rem}.cta-medio a{display:inline-block;min-height:24px;padding-block:.35rem;color:inherit;font-weight:800;text-underline-offset:4px;overflow-wrap:anywhere}</style>
   <link rel="stylesheet" href="/assets/visibilidad-ia.css">
+<link rel="stylesheet" href="/design-tokens.css">
+<script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
+<link rel="stylesheet" href="/pp-editorial.css">
 </head>
-<body>
+<body class="pp-paper-page">
 
 <header>
   <div class="container">

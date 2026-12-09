@@ -24,7 +24,7 @@ test('pp-editorial.css: todo selector empieza con .pp- o body.pp-paper-page', ()
   assert.ok(all.length > 10, 'se leyeron las reglas');
   for (const [selector] of all) {
     for (const part of selector.split(',').map((s) => s.trim())) {
-      assert.match(part, /^(\.pp-|body\.pp-paper-page)/, `selector fuera de convención: ${part}`);
+      assert.match(part, /^(\.pp-|body\.pp-paper-page|:where\(body\.pp-paper-page\))/, `selector fuera de convención: ${part}`);
     }
   }
 });

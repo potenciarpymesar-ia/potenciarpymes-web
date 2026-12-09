@@ -4,6 +4,7 @@
 
 /* ── Remapeo a papel ─────────────────────────────────── */
 body.pp-paper-page{
+  color-scheme:light;
   --paper-0:var(--pp-paper);
   --paper-1:#FFFFFF;
   --paper-2:var(--pp-paper-alt);
@@ -13,6 +14,7 @@ body.pp-paper-page{
   --accent:var(--pp-ink);
   --accent-dim:var(--pp-ink);
   --accent-glow:transparent;
+  --secondary:var(--pp-ink);
   --ff-display:var(--pp-font-display);
   --ff-body:var(--pp-font-body);
   --radius:0;
@@ -62,6 +64,57 @@ body.pp-paper-page .nav-cta:active{transform:translate(4px,4px);box-shadow:0 0 0
 .pp-credential{display:flex;align-items:center;gap:20px;padding:16px 20px;border:1px solid var(--pp-ink);background:#FFFFFF;color:var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
 .pp-credential img{flex:none;width:auto;height:88px}
 .pp-credential p{margin:0;font-size:.9375rem;line-height:1.5}
+
+/* ── Plantilla «home» (soluciones, recursos, diagnóstico digital): su página era tinta con variables --ink/--paper.
+   En papel se invierten; el pie y el cierre conservan la paleta original como bloques tinta. ── */
+body.pp-paper-page.pp-home-style{--ink:var(--pp-paper);--paper:var(--pp-ink);--soft:var(--pp-paper-alt);--muted:rgba(17,17,15,.72);--line:rgba(17,17,15,.16)}
+body.pp-paper-page.pp-home-style footer{--ink:var(--pp-ink);--paper:var(--pp-paper);--soft:var(--pp-brand-ink-soft);--muted:rgba(240,238,232,.7);--line:rgba(240,238,232,.2);background:var(--pp-ink);color:var(--pp-paper)}
+body.pp-paper-page.pp-home-style .comparison article+article{--ink:var(--pp-ink);--paper:var(--pp-paper);--muted:rgba(17,17,15,.7);--line:rgba(17,17,15,.3)}
+body.pp-paper-page.pp-home-style .hero-proof,body.pp-paper-page.pp-home-style .signal-row b,body.pp-paper-page.pp-home-style .number{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .skip{color:var(--pp-ink);background:var(--pp-lime)}
+body.pp-paper-page.pp-home-style .closing,body.pp-paper-page.pp-home-style .section.light,body.pp-paper-page.pp-home-style .statement{--ink:var(--pp-ink);--paper:var(--pp-paper);--muted:rgba(17,17,15,.72);--line:rgba(17,17,15,.16)}
+body.pp-paper-page.pp-home-style .closing{border-top:1px solid rgba(17,17,15,.16)}
+body.pp-paper-page.pp-home-style .button,body.pp-paper-page.pp-home-style .nav a:last-child,body.pp-paper-page.pp-home-style .resource-cta{background:var(--pp-lime);color:var(--pp-ink);border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
+body.pp-paper-page.pp-home-style .button.ghost{background:var(--pp-paper);color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .comparison article+article .button{background:var(--pp-ink);color:var(--pp-lime)}
+body.pp-paper-page.pp-home-style .partner-note{color:var(--pp-ink);border-color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .solution-no,body.pp-paper-page.pp-home-style .area span,body.pp-paper-page.pp-home-style .step b,body.pp-paper-page.pp-home-style .experiment-details dt,body.pp-paper-page.pp-home-style .resource-experiment .eyebrow,body.pp-paper-page.pp-home-style .light .section-head .eyebrow{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .light .section-head h2 span{color:var(--pp-ink);background:linear-gradient(transparent 60%,var(--pp-lime) 60%)}
+body.pp-paper-page.pp-home-style .resource-arrow{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .resource-filter{border-color:rgba(17,17,15,.3);color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .resource-filter[aria-pressed="true"]{background:var(--pp-lime);border-color:var(--pp-ink);color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .resource-experiment{border-color:var(--pp-ink);background:#FFFFFF}
+body.pp-paper-page.pp-home-style .related-links a{border-bottom-color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .experiment-details dd{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .launch-solution{background:rgba(215,255,63,.3)}
+body.pp-paper-page.pp-home-style .nav a{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .nav .brand img,body.pp-paper-page.pp-home-style .brand img{filter:brightness(0)}
+body.pp-paper-page.pp-home-style .nav-cta{color:var(--pp-ink);background:var(--pp-lime);border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
+body.pp-paper-page.pp-home-style .eyebrow,body.pp-paper-page.pp-home-style .group-label,body.pp-paper-page.pp-home-style .arrow{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .hero h1 span,body.pp-paper-page.pp-home-style .hero h1 em,body.pp-paper-page.pp-home-style h2 span,body.pp-paper-page.pp-home-style h2 em{color:var(--pp-ink);font-style:normal;background:linear-gradient(transparent 60%,var(--pp-lime) 60%)}
+body.pp-paper-page.pp-home-style .closing h2 span,body.pp-paper-page.pp-home-style .closing h2 em{background:none}
+@media (hover:hover){body.pp-paper-page.pp-home-style .solution:hover,body.pp-paper-page.pp-home-style .resource:hover{color:var(--pp-ink);background:var(--pp-lime)}}
+
+/* ── Guía del catálogo de Mercado Libre: usa tokens --pp-* en oscuro; en papel se pasan a tinta sobre papel.
+   El checklist (.guide-master) queda como bloque tinta con los tokens claros. ── */
+body.pp-paper-page.catalog-guide{background-color:var(--pp-paper);color:var(--pp-ink);--pp-text:var(--pp-ink);--pp-text-muted:rgba(17,17,15,.72);--pp-text-subtle:rgba(17,17,15,.68);--pp-border:rgba(17,17,15,.28)}
+body.pp-paper-page.catalog-guide .guide-nav img{filter:brightness(0)}
+body.pp-paper-page.catalog-guide .guide-hero .guide-label{color:var(--pp-ink)}
+body.pp-paper-page.catalog-guide .guide-body{background:var(--pp-paper-alt);border-block:1px solid rgba(17,17,15,.16)}
+body.pp-paper-page.catalog-guide .guide-credential{border-left-color:var(--pp-ink)}
+body.pp-paper-page.catalog-guide .guide-master{--pp-text:var(--pp-paper);--pp-text-muted:rgba(240,238,232,.75);--pp-border:rgba(240,238,232,.3)}
+body.pp-paper-page.catalog-guide .guide-actions .pp-button--secondary{background:var(--pp-paper);border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
+body.pp-paper-page.catalog-guide .guide-actions .pp-button:not(.pp-button--secondary){border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
+
+:where(body.pp-paper-page) :where(a:not([class])){color:inherit}
+
+/* ── Guías de recursos con hoja propia (auditoría con Claude, prompts de WhatsApp) ── */
+body.pp-paper-page.claude-guide{--pp-surface-raised:#FFFFFF}
+body.pp-paper-page.claude-guide .claude-label,body.pp-paper-page.claude-guide .claude-stages dt,body.pp-paper-page.claude-guide .claude-observations span,body.pp-paper-page.claude-guide .wa-index span,body.pp-paper-page.claude-guide .wa-reply h3{color:var(--pp-ink)}
+body.pp-paper-page.claude-guide .claude-hero h1 em{color:var(--pp-ink);background:linear-gradient(transparent 60%,var(--pp-lime) 60%)}
+body.pp-paper-page.claude-guide .claude-observations li{background:#FFFFFF;border:1.5px solid var(--pp-ink);box-shadow:3px 3px 0 var(--pp-ink)}
+body.pp-paper-page.claude-guide img[src*="whatsapp-logo-white"]{filter:brightness(0)}
+@media (hover:hover){body.pp-paper-page.claude-guide .wa-index a:hover{color:var(--pp-ink);background:var(--pp-lime)}}
 
 /* ── Movimiento reducido ─────────────────────────────── */
 @media (prefers-reduced-motion:reduce){

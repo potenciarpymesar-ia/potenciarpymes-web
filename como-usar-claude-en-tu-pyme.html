@@ -72,9 +72,9 @@
     .container { max-width: 780px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
 
     header {
-      background: linear-gradient(135deg, oklch(8% 0 0) 0%, oklch(6% 0 0) 100%);
+      background: linear-gradient(135deg, var(--paper-0) 0%, var(--paper-0) 100%);
       padding: 3rem clamp(1rem, 5vw, 3rem);
-      border-bottom: 1px solid oklch(100% 0 0 / .06);
+      border-bottom: 1px solid rgba(17,17,15,.16);
       margin-bottom: 3rem;
     }
     .kicker {
@@ -94,7 +94,7 @@
 
     .tip {
       background: var(--paper-1);
-      border: 1px solid oklch(100% 0 0 / .08);
+      border: 1px solid rgba(17,17,15,.16);
       border-radius: 12px;
       padding: 1.5rem 1.75rem;
       margin-bottom: 1rem;
@@ -125,7 +125,7 @@
     }
     .connector {
       background: var(--paper-1);
-      border: 1px solid oklch(100% 0 0 / .08);
+      border: 1px solid rgba(17,17,15,.16);
       border-radius: 10px;
       padding: 1.25rem;
     }
@@ -137,9 +137,9 @@
       grid-template-columns: 40px 1fr;
       gap: 1rem;
       padding: 1.1rem 0;
-      border-top: 1px solid oklch(100% 0 0 / .08);
+      border-top: 1px solid rgba(17,17,15,.16);
     }
-    .step-row:last-of-type { border-bottom: 1px solid oklch(100% 0 0 / .08); }
+    .step-row:last-of-type { border-bottom: 1px solid rgba(17,17,15,.16); }
     .step-row .num { font-family: var(--ff-display); font-size: 1.3rem; font-weight: 800; color: var(--accent); }
     .step-row h3 { font-family: var(--ff-display); font-size: 1.05rem; font-weight: 700; margin-bottom: .25rem; }
     .step-row p { color: var(--text-2); font-size: .9rem; }
@@ -157,7 +157,7 @@
     }
 
     footer {
-      background: oklch(6% 0 0); border-top: 1px solid oklch(100% 0 0 / .06);
+      background: var(--paper-0); border-top: 1px solid rgba(17,17,15,.16);
       padding: 3rem clamp(1rem, 5vw, 3rem); text-align: center; color: var(--text-3); font-size: 0.9rem;
     }
     footer a { color: var(--accent); text-decoration: none; }
@@ -215,8 +215,10 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 }
 </style>
   <link rel="stylesheet" href="/assets/visibilidad-ia.css">
+<script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
+<link rel="stylesheet" href="/pp-editorial.css">
 </head>
-<body>
+<body class="pp-paper-page">
 
 <header>
   <div class="container">

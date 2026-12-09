@@ -48,9 +48,9 @@
     .container { max-width: 1400px; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
 
     header {
-      background: linear-gradient(135deg, oklch(8% 0 0) 0%, oklch(6% 0 0) 100%);
+      background: linear-gradient(135deg, var(--paper-0) 0%, var(--paper-0) 100%);
       padding: 3rem clamp(1rem, 5vw, 3rem);
-      border-bottom: 1px solid oklch(100% 0 0 / .06);
+      border-bottom: 1px solid rgba(17,17,15,.16);
       margin-bottom: 4rem;
     }
 
@@ -77,7 +77,7 @@
 
     .post-card {
       background: var(--paper-1);
-      border: 1px solid oklch(100% 0 0 / .08);
+      border: 1px solid rgba(17,17,15,.16);
       border-radius: 12px;
       overflow: hidden;
       transition: all .3s ease-out;
@@ -101,7 +101,7 @@
     .post-card:hover {
       border-color: var(--secondary);
       transform: translateY(-8px);
-      box-shadow: 0 12px 32px oklch(0% 0 0 / .2), 0 0 32px var(--secondary, oklch(60% 0.20 280 / 0.2));
+      box-shadow: 0 12px 32px rgba(17,17,15,.12), 0 0 32px var(--secondary, rgba(17,17,15,.08));
     }
 
     .post-card:hover::before {
@@ -135,7 +135,7 @@
     }
 
     .post-category {
-      background: oklch(100% 0 0 / .08);
+      background: rgba(17,17,15,.16);
       padding: 0.3rem 0.8rem;
       border-radius: 4px;
       color: var(--secondary);
@@ -162,7 +162,7 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 1rem;
-      border-top: 1px solid oklch(100% 0 0 / .08);
+      border-top: 1px solid rgba(17,17,15,.16);
       color: var(--text-3);
       font-size: 0.85rem;
     }
@@ -180,8 +180,8 @@
     }
 
     footer {
-      background: oklch(6% 0 0);
-      border-top: 1px solid oklch(100% 0 0 / .06);
+      background: var(--paper-0);
+      border-top: 1px solid rgba(17,17,15,.16);
       padding: 3rem clamp(1rem, 5vw, 3rem);
       text-align: center;
       color: var(--text-3);
@@ -251,8 +251,10 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 }
 </style>
   <link rel="stylesheet" href="/assets/visibilidad-ia.css">
+<script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
+<link rel="stylesheet" href="/pp-editorial.css">
 </head>
-<body>
+<body class="pp-paper-page">
 
 <header>
   <div class="container">

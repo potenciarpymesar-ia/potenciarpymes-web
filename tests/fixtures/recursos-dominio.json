@@ -22,7 +22,9 @@
     ]
   },
   "automatizaciones-sin-codigo.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -42,7 +44,9 @@
     ]
   },
   "blog.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -51,7 +55,9 @@
     ]
   },
   "como-usar-claude-en-tu-pyme.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -60,7 +66,9 @@
     ]
   },
   "conectar-tus-canales.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -86,7 +94,9 @@
     "tools": []
   },
   "diagnostico-10-puntos.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -217,7 +227,9 @@
     ]
   },
   "metricas-que-importan.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -259,7 +271,9 @@
     ]
   },
   "seo-local-pymes.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -312,7 +326,9 @@
     ]
   },
   "whatsapp-business-setup.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -332,7 +348,9 @@
     ]
   },
   "blog/aumentar-ventas-tiendanube.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -341,7 +359,9 @@
     ]
   },
   "blog/fichas-de-producto-tiendanube.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -350,7 +370,9 @@
     ]
   },
   "blog/ga4-ecommerce-pymes.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -359,7 +381,9 @@
     ]
   },
   "blog/proteger-tu-marca-argentina.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -368,7 +392,9 @@
     ]
   },
   "blog/tiendanube-guia-completa.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
@@ -377,7 +403,9 @@
     ]
   },
   "blog/tiendanube-vs-mercado-libre.html": {
-    "fonts": [],
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400;500;600;700&display=swap"
+    ],
     "tools": [
       "gtm",
       "pixel",
