@@ -94,7 +94,7 @@ test('eliminacion-de-datos.html existe y está enlazada desde sitemap, llms y Tu
 test('la página de eliminación explica el pedido, el alcance y el plazo sin pedir datos sensibles', () => {
   const html = read('eliminacion-de-datos.html');
   assert.ok(!/borrador/i.test(html), 'no debe quedar una marca de borrador');
-  assert.match(html, /<body data-service="eliminacion-de-datos">/);
+  assert.match(html, /<body\b[^>]*data-service="eliminacion-de-datos"/);
   const headings = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map(([, heading]) => heading);
   assert.deepEqual(headings, ['Qué podés pedir', 'Qué datos tenemos', 'Cómo pedirlo', 'Qué pasa después', 'Qué eliminamos', 'Qué podemos conservar', 'Datos en plataformas de terceros', 'Otros pedidos y reclamos', 'Contacto']);
   const text = visibleText(html);

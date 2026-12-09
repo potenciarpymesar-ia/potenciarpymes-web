@@ -9,7 +9,7 @@ body.pp-paper-page{
   --paper-2:var(--pp-paper-alt);
   --text-1:var(--pp-ink);
   --text-2:rgba(17,17,15,.72);
-  --text-3:rgba(17,17,15,.58);
+  --text-3:rgba(17,17,15,.68);
   --accent:var(--pp-ink);
   --accent-dim:var(--pp-ink);
   --accent-glow:transparent;
@@ -26,6 +26,14 @@ body.pp-paper-page{
   font-family:var(--pp-font-body);
 }
 body.pp-paper-page::before{animation:none;opacity:0;background:none}
+
+/* ── Logo del menú: el archivo es blanco, sobre papel se pinta en tinta ── */
+body.pp-paper-page .nav-logo img,body.pp-paper-page .nav-brand img{filter:brightness(0);mix-blend-mode:normal}
+
+/* ── Botón del menú (todas las páginas en papel) ─────── */
+body.pp-paper-page .nav-cta{border:1.5px solid var(--pp-ink);border-radius:0;background:var(--pp-lime);color:var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink);transition:transform var(--pp-motion-fast) var(--pp-ease-standard),box-shadow var(--pp-motion-fast) var(--pp-ease-standard),background-color var(--pp-motion-fast) var(--pp-ease-standard)}
+body.pp-paper-page .nav-cta:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--pp-ink)}
+@media (hover:hover){body.pp-paper-page .nav-cta:hover{transform:translate(-2px,-2px);background:var(--pp-lime-hover);color:var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink)}}
 
 /* ── Caja con borde y sombra dura ────────────────────── */
 .pp-box{border:1px solid var(--pp-ink);background:#FFFFFF;color:var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink)}
@@ -57,7 +65,7 @@ body.pp-paper-page::before{animation:none;opacity:0;background:none}
 
 /* ── Movimiento reducido ─────────────────────────────── */
 @media (prefers-reduced-motion:reduce){
-  .pp-btn-lime{transition:none;animation:none}
+  .pp-btn-lime,body.pp-paper-page .nav-cta{transition:none;animation:none}
   .pp-btn-lime:active{transform:none}
   body.pp-paper-page::before{animation:none}
 }

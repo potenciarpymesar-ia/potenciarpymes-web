@@ -33,7 +33,7 @@ test('.pp-paper-page reasigna las variables viejas a los tokens de marca', () =>
   const body = bodyOf('body.pp-paper-page');
   const expected = {
     '--paper-0': 'var(--pp-paper)', '--paper-1': '#FFFFFF', '--paper-2': 'var(--pp-paper-alt)',
-    '--text-1': 'var(--pp-ink)', '--text-2': 'rgba(17,17,15,.72)', '--text-3': 'rgba(17,17,15,.58)',
+    '--text-1': 'var(--pp-ink)', '--text-2': 'rgba(17,17,15,.72)', '--text-3': 'rgba(17,17,15,.68)',
     '--accent': 'var(--pp-ink)', '--accent-dim': 'var(--pp-ink)', '--accent-glow': 'transparent',
     '--ff-display': 'var(--pp-font-display)', '--ff-body': 'var(--pp-font-body)', '--radius': '0',
     '--pp-fill-accent': 'var(--pp-lime)',
@@ -43,6 +43,12 @@ test('.pp-paper-page reasigna las variables viejas a los tokens de marca', () =>
   }
   assert.match(body, /background-color:var\(--pp-paper\)/);
   assert.match(body, /rgba\(17,17,15,\.065\) 1px/, 'cuadrícula fina como la portada');
+});
+
+test('el logo blanco del menú se pinta en tinta sobre papel y sin mezcla de pantalla', () => {
+  const body = bodyOf('body.pp-paper-page .nav-logo img,body.pp-paper-page .nav-brand img');
+  assert.match(body, /filter:brightness\(0\)/);
+  assert.match(body, /mix-blend-mode:normal/);
 });
 
 test('.pp-box tiene borde de 1px y sombra dura de 6px', () => {
@@ -68,7 +74,7 @@ test('hover solo dentro de @media (hover:hover)', () => {
 test('movimiento reducido anula transición y animación del botón lima', () => {
   const block = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\n\}/);
   assert.ok(block, 'falta el bloque de movimiento reducido');
-  assert.match(block[0], /\.pp-btn-lime\{transition:none;animation:none\}/);
+  assert.match(block[0], /\.pp-btn-lime,body\.pp-paper-page \.nav-cta\{transition:none;animation:none\}/);
 });
 
 test('los colores hexadecimales salen solo de la paleta de marca', () => {
