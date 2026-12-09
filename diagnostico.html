@@ -26,7 +26,7 @@
 
 
 <link rel="canonical" href="https://potenciarpymes.ar/diagnostico">
-<script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap|https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
+<script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
 
 
 <style>
@@ -42,8 +42,8 @@ html,body{min-height:100%;overflow-x:clip}
   --text-1:oklch(97% 0 0);
   --text-2:oklch(72% 0.008 145);
   --text-3:oklch(60% 0.01 145);
-  --ff-d:'Barlow Condensed',system-ui,sans-serif;
-  --ff-b:'Barlow',system-ui,sans-serif;
+  --ff-d:'Bricolage Grotesque',system-ui,sans-serif;
+  --ff-b:'Manrope',system-ui,sans-serif;
   --radius:12px;
 }
 body{
@@ -68,9 +68,9 @@ body::before{
 /* NAV */
 .nav{
   position:sticky;top:0;z-index:100;
-  background:oklch(4% 0 0 / .9);
+  background:rgba(17,17,15,.12);
   backdrop-filter:blur(12px);
-  border-bottom:1px solid oklch(100% 0 0 / .06);
+  border-bottom:1px solid rgba(17,17,15,.16);
   padding:.9rem clamp(1.25rem,5vw,2.5rem);
   display:flex;align-items:center;justify-content:space-between;
 }
@@ -93,7 +93,7 @@ body::before{
 .card{
   width:100%;max-width:680px;
   background:var(--paper-1);
-  border:1px solid oklch(100% 0 0 / .08);
+  border:1px solid rgba(17,17,15,.16);
   border-radius:16px;
   padding:clamp(2rem,5vw,3rem);
 }
@@ -113,7 +113,7 @@ body::before{
   font-size:.78rem;color:var(--text-3);margin-bottom:.6rem;
 }
 .progress-track{
-  height:3px;background:oklch(100% 0 0 / .08);
+  height:3px;background:rgba(17,17,15,.16);
   border-radius:99px;overflow:hidden;
 }
 .progress-fill{
@@ -144,7 +144,7 @@ body::before{
 .option{
   display:flex;align-items:flex-start;gap:.85rem;
   background:var(--paper-2);
-  border:1.5px solid oklch(100% 0 0 / .09);
+  border:1.5px solid rgba(17,17,15,.16);
   border-radius:10px;
   padding:1rem 1.15rem;
   cursor:pointer;
@@ -159,7 +159,7 @@ body::before{
 }
 .option-check{
   width:20px;height:20px;border-radius:50%;flex-shrink:0;margin-top:.1em;
-  border:1.5px solid oklch(100% 0 0 / .2);
+  border:1.5px solid rgba(17,17,15,.16);
   background:transparent;
   display:flex;align-items:center;justify-content:center;
   transition:border-color .18s,background .18s;
@@ -211,10 +211,10 @@ body::before{
   background:transparent;color:var(--text-3);
   font-family:var(--ff-b);font-size:.9rem;
   padding:.85rem 1.25rem;border-radius:8px;
-  border:1px solid oklch(100% 0 0 / .1);
+  border:1px solid rgba(17,17,15,.16);
   cursor:pointer;transition:color .2s,border-color .2s;
 }
-.btn-back:hover{color:var(--text-2);border-color:oklch(100% 0 0 / .2)}
+.btn-back:hover{color:var(--text-2);border-color:rgba(17,17,15,.16)}
 
 /* CONTACTO OPCIONAL */
 .contact-form{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
@@ -224,7 +224,7 @@ body::before{
 }
 .field input{
   width:100%;background:var(--paper-2);
-  border:1.5px solid oklch(100% 0 0 / .1);
+  border:1.5px solid rgba(17,17,15,.16);
   border-radius:8px;color:var(--text-1);
   font-family:var(--ff-b);font-size:.98rem;
   padding:.75rem 1rem;outline:none;
@@ -276,7 +276,7 @@ body::before{
 .gap-item{
   display:flex;align-items:flex-start;gap:1rem;
   background:var(--paper-2);
-  border:1px solid oklch(100% 0 0 / .07);
+  border:1px solid rgba(17,17,15,.16);
   border-radius:10px;padding:1.1rem 1.25rem;
 }
 .gap-icon{font-size:1.3rem;flex-shrink:0;margin-top:.05em}
@@ -415,8 +415,9 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 }
 </style>
   <link rel="stylesheet" href="/assets/visibilidad-ia.css">
+<link rel="stylesheet" href="/pp-editorial.css">
 </head>
-<body>
+<body class="pp-paper-page pp-diag-style">
 
 
 <nav class="nav" aria-label="Navegación principal">

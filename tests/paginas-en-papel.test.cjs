@@ -21,7 +21,8 @@ const GUIDES_BLOG_RESOURCES = [
   'blog/proteger-tu-marca-argentina.html', 'blog/tiendanube-guia-completa.html', 'blog/tiendanube-vs-mercado-libre.html',
   'recursos/auditoria-tienda-claude.html', 'recursos/guia-catalogo-mercado-libre.html', 'recursos/prompts-claude-whatsapp.html',
 ];
-const PAPER_PAGES = [...SERVICE_AND_LEGAL, ...GUIDES_BLOG_RESOURCES];
+const DIAGNOSTICO_WEB_AUDITORIA = ['diagnostico.html', 'web-profesional.html', 'auditoria-web.html'];
+const PAPER_PAGES = [...SERVICE_AND_LEGAL, ...GUIDES_BLOG_RESOURCES, ...DIAGNOSTICO_WEB_AUDITORIA];
 
 const headOf = (html) => html.slice(0, html.indexOf('</head>'));
 
@@ -62,6 +63,6 @@ test('service-premium.css ya no redefine una página oscura', () => {
   assert.doesNotMatch(css, /\.svc-hero::after\{[^}]*radial-gradient/);
 });
 
-test('ninguna página pública pide Barlow (se completa al terminar la fase A)', { todo: true }, () => {
+test('ninguna página pública menciona Barlow', () => {
   for (const page of PUBLIC_PAGES) assert.doesNotMatch(read(page), /Barlow/, page);
 });

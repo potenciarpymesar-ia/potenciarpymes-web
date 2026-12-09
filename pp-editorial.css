@@ -16,6 +16,8 @@ body.pp-paper-page{
   --accent-glow:transparent;
   --secondary:var(--pp-ink);
   --ff-display:var(--pp-font-display);
+  --ff-d:var(--pp-font-display);
+  --ff-b:var(--pp-font-body);
   --ff-body:var(--pp-font-body);
   --radius:0;
   --pp-fill-accent:var(--pp-lime);
@@ -94,6 +96,32 @@ body.pp-paper-page.pp-home-style .eyebrow,body.pp-paper-page.pp-home-style .grou
 body.pp-paper-page.pp-home-style .hero h1 span,body.pp-paper-page.pp-home-style .hero h1 em,body.pp-paper-page.pp-home-style h2 span,body.pp-paper-page.pp-home-style h2 em{color:var(--pp-ink);font-style:normal;background:linear-gradient(transparent 60%,var(--pp-lime) 60%)}
 body.pp-paper-page.pp-home-style .closing h2 span,body.pp-paper-page.pp-home-style .closing h2 em{background:none}
 @media (hover:hover){body.pp-paper-page.pp-home-style .solution:hover,body.pp-paper-page.pp-home-style .resource:hover{color:var(--pp-ink);background:var(--pp-lime)}}
+
+/* ── Test de 4 preguntas (diagnostico.html): fondo y textos sueltos a tinta; la tarjeta pasa a caja blanca con borde y sombra dura ── */
+body.pp-paper-page.pp-diag-style .nav{background:linear-gradient(180deg,var(--pp-paper),transparent)}
+body.pp-paper-page.pp-diag-style .nav-logo,body.pp-paper-page.pp-diag-style .diag-intro .eyebrow,body.pp-paper-page.pp-diag-style .diag-kicker{color:var(--pp-ink)}
+body.pp-paper-page.pp-diag-style .nav-back,body.pp-paper-page.pp-diag-style .diag-intro p,body.pp-paper-page.pp-diag-style .diag-aviso,body.pp-paper-page.pp-diag-style .progress-meta{color:rgba(17,17,15,.72)}
+body.pp-paper-page.pp-diag-style .diag-intro h2 em{width:fit-content;color:var(--pp-ink);background:linear-gradient(transparent 62%,var(--pp-lime) 62%)}
+body.pp-paper-page.pp-diag-style .diag-intro::after{-webkit-text-stroke-color:rgba(17,17,15,.16)}
+body.pp-paper-page.pp-diag-style .progress-track{background:rgba(17,17,15,.15)}
+body.pp-paper-page.pp-diag-style .card{background:#FFFFFF;border:1.5px solid var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink)}
+body.pp-paper-page.pp-diag-style .btn-next{background:var(--pp-lime);color:var(--pp-ink);border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
+body.pp-paper-page.pp-diag-style .btn-next:disabled{background:var(--pp-paper-alt);box-shadow:none;opacity:.7}
+body.pp-paper-page.pp-diag-style .wa-btn{border:1.5px solid var(--pp-ink)}
+@media (hover:hover){body.pp-paper-page.pp-diag-style .nav-back:hover{color:var(--pp-ink)}body.pp-paper-page.pp-diag-style .btn-next:not(:disabled):hover{background:var(--pp-lime-hover,#B9DC35);color:var(--pp-ink)}}
+/* ── Web profesional: secciones que ya eran claras vuelven a sus variables; el hero y el socio se resuelven aparte ── */
+body.pp-paper-page.pp-home-style{--ink-soft:var(--pp-paper-alt)}
+body.pp-paper-page.pp-home-style .layers,body.pp-paper-page.pp-home-style .scope{--ink:var(--pp-ink);--paper:var(--pp-paper);--muted:rgba(17,17,15,.72);--line:rgba(17,17,15,.2)}
+body.pp-paper-page.pp-home-style .partner,body.pp-paper-page.pp-home-style .portfolio-card{--ink:var(--pp-ink);--paper:var(--pp-paper);--muted:rgba(240,238,232,.7);--line:rgba(240,238,232,.2);color:var(--pp-paper)}
+body.pp-paper-page.pp-home-style .portfolio{background:var(--pp-paper-alt)}
+body.pp-paper-page.pp-home-style .hero{background:var(--pp-paper)}
+body.pp-paper-page.pp-home-style .hero-shade{background:linear-gradient(0deg,var(--pp-paper) 0%,rgba(240,238,232,.72) 67%,rgba(240,238,232,.86) 100%)}
+body.pp-paper-page.pp-home-style .launch-word.one{-webkit-text-stroke-color:rgba(17,17,15,.58)}
+body.pp-paper-page.pp-home-style .launch-word.three{color:var(--pp-ink);background:linear-gradient(transparent 55%,var(--pp-lime) 55%)}
+body.pp-paper-page.pp-home-style .launch-poster small,body.pp-paper-page.pp-home-style .proof-no,body.pp-paper-page.pp-home-style .layer-no,body.pp-paper-page.pp-home-style .layer .optional,body.pp-paper-page.pp-home-style .step b{color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .portfolio-caption-type,body.pp-paper-page.pp-home-style .portfolio-case-link{color:var(--pp-ink);border-color:var(--pp-ink)}
+body.pp-paper-page.pp-home-style .partner .eyebrow{color:var(--pp-lime)}
+body.pp-paper-page.pp-home-style .form-submit{color:var(--pp-ink);border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
 
 /* ── Guía del catálogo de Mercado Libre: usa tokens --pp-* en oscuro; en papel se pasan a tinta sobre papel.
    El checklist (.guide-master) queda como bloque tinta con los tokens claros. ── */
