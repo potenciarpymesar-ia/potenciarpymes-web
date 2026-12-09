@@ -4,8 +4,7 @@
    Todo el texto está en el HTML: si el script o GSAP faltan, el hero se lee completo y quieto.
    Los !important del titular son necesarios: index.html y design-system.css ya fijan .hero h1 con !important. */
 
-/* Respaldo con el ancho de Bricolage angosta: Arial sin ajustar ocupa ~50 % más y el titular cambiaba de líneas al cargar la fuente (CLS). */
-@font-face{font-family:'Hero Display Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Arial');font-weight:700;size-adjust:66%}
+/* La fuente de respaldo «Hero Display Fallback» vive en design-system.css (se carga antes) y la comparten el hero y los títulos de sección. */
 
 #main>.hero--editorial-option-1{
   --hero-ink:var(--ink,#11110F);--hero-paper:var(--paper,#F0EEE8);--hero-paper-alt:#E5E2D9;--hero-lime:var(--lime,#D7FF3F);--hero-line:rgba(17,17,15,.16);

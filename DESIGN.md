@@ -98,6 +98,15 @@ Logo oficial, enlaces claros y acceso al diagnóstico. En móvil se conserva el 
 
 Opción 1 refinada (diciembre de 2026): lienzo PAPER, sin retrato del fundador. Titular aprobado en dos líneas, nota marginal, bajada en primera persona, dos acciones (test de 4 preguntas y chequeo web) con efecto de botón impreso que se hunde al hacer clic, tablero split-flap de 13 fichas con pestañas 01–05, esquema SVG decorativo con íconos y núcleo en forma de ventana, cinco botones de frentes y cinta de servicios (la segunda copia de la lista es aria-hidden). Un solo ciclo GSAP sincroniza tablero, nodos, cables y botones (3,6 s por frente); elegir un frente lo muestra al instante y el ciclo sigue desde ahí. El titular se revela como una cortina, «NO PARA TODO.» se pinta como un marcador (técnica Hi-Liter de text-effects, MIT) y, solo con mouse, sus letras reaccionan al cursor. Con el menú de escritorio (desde 961px) los enlaces no se parten en dos filas. Todo comparte el botón de pausa, se detiene fuera de pantalla o con la pestaña oculta y respeta «reducir movimiento». El tablero y el esquema son decorativos (aria-hidden): la información y el estado accesible están en los botones (aria-pressed). El texto completo está en el HTML; sin script se ve quieto y legible.
 
+### Componentes compartidos de la etapa 1
+
+Piezas pp- de design-system.css para las secciones de la portada. Tokens --pp-paper (#F0EEE8), --pp-paper-alt (#E5E2D9), --pp-ink (#11110F) y --pp-lime (#D7FF3F), generados desde design-tokens.json (grupo editorial). La lima solo marca: resaltado, acción principal y estado activo; nunca es texto sobre papel.
+
+- .pp-eyebrow: etiqueta en mayúsculas, Manrope 800 con tracking .09em.
+- .pp-section-title: Bricolage 700 con 'wdth' 82, respaldo 'Hero Display Fallback' (definido en design-system.css, lo comparte el hero) para que no cambie de líneas al cargar la fuente. em va en Georgia itálica y mark con resaltado lima.
+- .pp-numgrid + .pp-numgrid-item + .pp-numgrid-num: grilla con bordes de 1px en tinta al 16 %, número en Bricolage. Con enlaces, fondo papel oscuro en hover y foco visible de 3px; sin transición con «reducir movimiento».
+- .pp-stance + .pp-stance-list: franja en tinta con texto lima en Bricolage, mayúsculas y separadores «✦».
+
 ### Fields
 
 Conservar los campos y validación del formulario existente. El foco y las etiquetas deben seguir siendo perceptibles; este registro no cambia estilos ni comportamiento de formularios.

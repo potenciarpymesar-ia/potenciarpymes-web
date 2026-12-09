@@ -113,6 +113,10 @@
   --pp-motion-slow: 600ms;
   --pp-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --pp-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --pp-paper: #F0EEE8;
+  --pp-paper-alt: #E5E2D9;
+  --pp-ink: #11110F;
+  --pp-lime: #D7FF3F;
   color-scheme: dark;
   --pp-bg: #11110F;
   --pp-surface: #1A1A17;

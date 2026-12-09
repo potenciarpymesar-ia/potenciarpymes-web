@@ -9,6 +9,7 @@
     "lime": "#D7FF3F",
     "lime-hover": "#B9DC35"
   },
+  "editorial": { "paper": "#F0EEE8", "paper-alt": "#E5E2D9", "ink": "#11110F", "lime": "#D7FF3F" },
   "font": {
     "display": "'Bricolage Grotesque', Arial, sans-serif",
     "body": "'Manrope', Arial, sans-serif"

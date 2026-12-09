@@ -42,6 +42,7 @@ function generate(source) {
     ' */',
     ':root {',
     ...groups.map(group => declarations(source[group], `pp-${group}`)),
+    ...(source.editorial ? [declarations(source.editorial, 'pp')] : []),
     theme(source.defaultTheme),
     '}',
     ...Object.keys(source.themes).map(name => `[data-theme="${name}"] {\n${theme(name)}\n}`),
