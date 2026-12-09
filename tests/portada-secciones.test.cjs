@@ -189,7 +189,9 @@ test('frentes: 5 columnas desde 961px, 2 en tablet, 1 en celular; lima al pasar 
   const css = read('home-sections.css');
   assert.match(css, /#main>section\.fronts \.fronts-grid\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
   assert.match(mediaBodies(css, '(min-width:641px) and (max-width:960px)'), /\.fronts-grid\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(mediaBodies(css, '(min-width:961px)'), /\.fronts-grid\{[^}]*grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  // Desde 961px los frentes son una lista de servicios en filas grandes (estilo agencia).
+  assert.match(mediaBodies(css, '(min-width:961px)'), /\.fronts-grid\{[^}]*grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(mediaBodies(css, '(min-width:961px)'), /a\.pp-numgrid-item\{[^}]*grid-template-areas:"num name line"/);
   const hover = mediaBodies(css, '(hover:hover)');
   assert.match(hover, /section\.fronts a\.pp-numgrid-item:hover\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)/);
   assert.match(css, /section\.fronts a\.pp-numgrid-item:focus-visible\{[^}]*background:var\(--pp-lime\)/);
@@ -297,7 +299,7 @@ test('por dónde empezar: tres tarjetas con sus enlaces y clases de medición; e
   assert.match(css, /#main>section\.diagnostic \.diagnostic-level:first-child \.button\{[^}]*background:var\(--pp-lime\)[^}]*color:var\(--pp-ink\)[^}]*box-shadow:4px 4px 0 var\(--pp-ink\)/, 'solo el botón principal va en lima con sombra dura');
   assert.match(css, /#main>section\.diagnostic \.level-kicker\{[^}]*border:1px solid var\(--pp-ink\)/, 'chip con borde');
   assert.match(mediaBodies(css, '(min-width:961px)'), /\.diagnostic-levels\{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(mediaBodies(css, '(min-width:961px)'), /section\.statement \.wrap\{[^}]*width:calc\(/, 'el bloque «Qué recibís» queda debajo de la tarjeta paga');
+  assert.match(mediaBodies(css, '(min-width:961px)'), /section\.statement \.wrap\{[^}]*width:100%;display:grid/, 'el bloque «Qué recibís» ocupa todo el ancho debajo de las tarjetas');
   assert.match(css, /#main>section\.statement::after\{[^}]*display:none/, 'sin la marca de agua vieja');
 });
 
