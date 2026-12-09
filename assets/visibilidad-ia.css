@@ -66,3 +66,8 @@ footer .discovery-links a {
   text-underline-offset: .2em;
 }
 footer .discovery-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+/* Botón de arrepentimiento (Disposición 954/2025): a la vista en todos los pies. */
+footer a.pp-regret { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px; border: 1.5px solid currentColor; font-weight: 800; text-decoration: none; }
+.pp-regret-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
+/* "arrepentimiento" no entra en una línea de celular con el tamaño general. */
+@media (max-width: 767px) { body[data-service="arrepentimiento"] .svc-hero h1 { font-size: clamp(1.75rem, 9vw, 3rem) !important; } }

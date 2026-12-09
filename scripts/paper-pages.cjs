@@ -1,6 +1,6 @@
 // Lista de páginas que ya están en papel (las usan las pruebas y los scripts de migración).
 const SERVICE_AND_LEGAL = [
-  'analisis-mensual', 'automatizaciones', 'contenido-ia', 'eliminacion-de-datos', 'ga4', 'google-business',
+  'analisis-mensual', 'arrepentimiento', 'automatizaciones', 'contenido-ia', 'eliminacion-de-datos', 'ga4', 'google-business',
   'google-shopping', 'identidad-visual', 'inpi', 'mercado-libre', 'meta-ads', 'privacidad', 'seo-geo',
   'terminos', 'tiendanube', 'whatsapp-business',
 ].map((name) => `${name}.html`);

@@ -32,7 +32,7 @@ function run({ host = 'ejemplo.invalid', search = '', storage = new Map(), tools
     body: { appendChild: (el) => notices.push(el.textContent) },
   };
   vm.runInNewContext(read('medicion.js'), { window, document, URLSearchParams });
-  const click = (href) => listener({ target: { closest: () => (href ? { href } : null) } });
+  const click = (href, attrs = {}) => listener({ target: { closest: () => (href ? { href, hasAttribute: (n) => n in attrs, getAttribute: (n) => attrs[n] ?? null } : null) } });
   return { window, scripts, notices, storage, click };
 }
 
@@ -88,6 +88,13 @@ test('solo los enlaces de WhatsApp cuentan como contacto', () => {
   assert.deepEqual(m.calls(), [['track', 'Contact']]);
 });
 
+test('el botón del Diagnóstico suma su propio evento y el de arrepentimiento no cuenta como contacto', () => {
+  const m = load();
+  m.click('https://wa.me/5491150161326?text=Hola', { 'data-event': 'solicitud_diagnostico_completo' });
+  m.click('https://wa.me/5491150161326?text=Quiero%20arrepentirme', { 'data-no-contacto': '' });
+  assert.deepEqual(m.calls(), [['track', 'Contact'], ['trackCustom', 'ConsultaDiagnostico']]);
+});
+
 test('en potenciarpymes.ar carga las herramientas declaradas por la página', () => {
   const full = run({ host: 'potenciarpymes.ar' });
   assert.deepEqual(full.scripts.map((src) => new URL(src).hostname), ['www.googletagmanager.com', 'connect.facebook.net', 'www.clarity.ms', 'www.googletagmanager.com']);
@@ -130,7 +137,7 @@ test('ninguna página carga medición por su cuenta', () => {
     assert.ok(tags.length <= 1, page);
     measured += tags.length;
   }
-  assert.equal(measured, 41);
+  assert.equal(measured, 42);
 });
 
 test('el contacto del test y el chequeo cuentan recién cuando el envío salió bien', () => {

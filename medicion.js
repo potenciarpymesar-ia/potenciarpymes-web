@@ -12,7 +12,8 @@
     chequeo_web_pedido: ['track', 'Lead', { content_name: 'chequeo_web' }],
     contacto_portada: ['track', 'Lead', { content_name: 'contacto_portada' }],
     contacto_web_profesional: ['track', 'Lead', { content_name: 'contacto_web_profesional' }],
-    clic_whatsapp: ['track', 'Contact']
+    clic_whatsapp: ['track', 'Contact'],
+    consulta_diagnostico: ['trackCustom', 'ConsultaDiagnostico']
   };
 
   // Solo admite el nombre de la acción: los parámetros son fijos.
@@ -24,7 +25,9 @@
   // Fase de captura: cuenta el clic aunque otra parte de la página lo intercepte.
   document.addEventListener('click', function (event) {
     var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
-    if (link && /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(link.href)) window.ppPixel('clic_whatsapp');
+    if (!link || link.hasAttribute('data-no-contacto') || !/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(link.href)) return;
+    window.ppPixel('clic_whatsapp');
+    if (link.getAttribute('data-event') === 'solicitud_diagnostico_completo') window.ppPixel('consulta_diagnostico');
   }, true);
 
   var host = window.location.hostname;

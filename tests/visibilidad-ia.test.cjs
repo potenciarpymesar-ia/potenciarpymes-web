@@ -117,7 +117,7 @@ test('IndexNow usa la clave pública desplegable y todas las URL del sitemap sin
     assert.equal(payload.host, 'potenciarpymes.ar');
     assert.equal(payload.keyLocation, `https://potenciarpymes.ar/${key}.txt`);
     assert.deepEqual(payload.urlList, [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url));
-    assert.equal(payload.urlList.length, 41);
+    assert.equal(payload.urlList.length, 42);
     assert.ok(options.signal instanceof AbortSignal);
     return { ok: true, status: 202 };
   } });
