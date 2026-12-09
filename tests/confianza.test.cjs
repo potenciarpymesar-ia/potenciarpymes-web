@@ -101,17 +101,17 @@ test('home and files changed for trust contain no unconfirmed revenue claims', (
   for (const file of new Set(files)) for (const claim of forbidden) assert.ok(!read(file).includes(claim), `${file}: unconfirmed revenue claim`);
 });
 
-test('home credentials have three consistent cards, original accessible logos and no inline styles', () => {
+test('home credentials have two consistent cards, original accessible logos and no inline styles', () => {
   const block = home.match(/<div class="ecommerce-partners"[^>]*>([\s\S]*?)\n\s*<\/div>/)?.[1];
   assert.ok(block);
   assert.doesNotMatch(block, /\bstyle\s*=/i);
-  assert.equal((block.match(/class="ecommerce-partner"/g) || []).length, 3);
-  assert.equal((block.match(/class="ecommerce-partner-mark"/g) || []).length, 3);
+  assert.equal((block.match(/class="ecommerce-partner"/g) || []).length, 2);
+  assert.equal((block.match(/class="ecommerce-partner-mark"/g) || []).length, 2);
   assert.match(block, /href="\/tiendanube"/);
   assert.match(block, /href="\/mercado-libre"/);
   assert.match(block, /alt="Tiendanube Partners: Agencia certificada"/);
   assert.match(block, /alt="Mercado Libre"/);
-  assert.match(block, />EN<\/span>/);
+  assert.doesNotMatch(block, /Env[ií]o Nube/);
 });
 
 test('founder, credentials and case evidence can shrink inside a 375 px viewport', () => {
