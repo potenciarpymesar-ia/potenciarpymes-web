@@ -191,7 +191,14 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 <script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
 <link rel="stylesheet" href="/pp-editorial.css">
 </head>
-<body class="pp-paper-page">
+<body class="pp-paper-page pp-nav-space">
+<header class="nav" id="nav" data-home-mobile-nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="/" aria-label="Potenciar Pymes, inicio"><img src="/logo.png" alt="Potenciar Pymes" width="128" height="34"></a>
+      <nav class="nav-links" aria-label="Navegación principal"><a href="/soluciones">Qué hago</a><a href="/#diagnostico">Por dónde empezar</a><a href="/#casos">Casos</a><a href="/recursos">Recursos</a><a href="/#contacto">Contacto</a><a class="track-whatsapp" href="https://wa.me/5491150161326?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a></nav>
+      <a class="nav-cta track-diagnosis track-initial" href="/#diagnostico"><span class="nav-cta-long">Por dónde empezar</span><span class="nav-cta-short">Empezar</span><span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
 <header>
   <div class="container">
@@ -283,11 +290,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
   </div>
 </main>
 
-<footer>
-  <p>© 2026 Potenciar Pymes · <a href="/">Volver al inicio</a> · <a href="/recursos">Ver más recursos</a></p>
-  <p class="footer-legal">FRENQUEL JONATHAN · CUIT 20-27768640-7 · Ciudad Autónoma de Buenos Aires, Argentina · <a href="mailto:info@potenciarpymes.ar">info@potenciarpymes.ar</a> · <a href="https://wa.me/5491150161326">WhatsApp +54 9 11 5016-1326</a></p>
-  <p><a href="/privacidad">Privacidad</a> · <a href="/terminos">Términos</a> · <a href="/eliminacion-de-datos">Eliminación de datos</a></p>
-
+<footer class="footer"><span>© 2026 POTENCIAR PYMES · BUENOS AIRES<small class="footer-legal">FRENQUEL JONATHAN · CUIT 20-27768640-7 · Ciudad Autónoma de Buenos Aires, Argentina · <a href="mailto:info@potenciarpymes.ar">info@potenciarpymes.ar</a> · <a href="https://wa.me/5491150161326">WhatsApp +54 9 11 5016-1326</a></small></span><div class="footer-links"><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="https://instagram.com/potenciarpymes" target="_blank" rel="noopener">Instagram</a><a href="/eliminacion-de-datos">Eliminación de datos</a></div>
   <nav class="discovery-links" aria-label="Blog y guías prácticas">
     <a href="/blog">Blog</a>
     <a href="/diagnostico-10-puntos">Diagnóstico en 10 puntos</a>

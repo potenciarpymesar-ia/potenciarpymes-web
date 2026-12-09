@@ -97,6 +97,45 @@ body.pp-paper-page.pp-home-style .hero h1 span,body.pp-paper-page.pp-home-style 
 body.pp-paper-page.pp-home-style .closing h2 span,body.pp-paper-page.pp-home-style .closing h2 em{background:none}
 @media (hover:hover){body.pp-paper-page.pp-home-style .solution:hover,body.pp-paper-page.pp-home-style .resource:hover{color:var(--pp-ink);background:var(--pp-lime)}}
 
+/* ── Menú y pie de la portada en todas las páginas en papel: barra tinta con botón lima y pie con identidad legal ── */
+body.pp-paper-page #nav{position:fixed;inset:0 0 auto;z-index:100;height:auto;padding:0;border:0;background:var(--pp-ink);color:var(--pp-paper);backdrop-filter:none;transition:none}
+body.pp-paper-page #nav .nav-inner{height:84px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1440px;margin:0 auto;padding:0 34px}
+body.pp-paper-page #nav .nav-brand{display:block;letter-spacing:0}
+body.pp-paper-page #nav .nav-brand img{display:block;width:128px;height:auto;filter:none;mix-blend-mode:normal}
+body.pp-paper-page #nav .nav-links{display:flex;gap:26px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+body.pp-paper-page #nav .nav-links a{padding:0;border:0;background:none;box-shadow:none;transform:none;color:var(--pp-paper);opacity:.66;text-decoration:none;transition:opacity .2s}
+body.pp-paper-page #nav .nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;border:1px solid var(--pp-lime);background:var(--pp-lime);color:var(--pp-ink);box-shadow:none;font-size:.73rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;text-decoration:none}
+body.pp-paper-page #nav .nav-cta-short{display:none}
+body.pp-paper-page.pp-nav-space{padding-top:84px}
+body.pp-paper-page .pp-nav-toggle{display:none}
+body.pp-paper-page .pp-skip-link{position:absolute;left:12px;top:-100px;z-index:200;padding:10px 14px;background:var(--pp-lime);color:var(--pp-ink);font-weight:700}
+body.pp-paper-page .pp-skip-link:focus{top:12px}
+@media (hover:hover){body.pp-paper-page #nav .nav-links a:hover{opacity:1}}
+body.pp-paper-page footer.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;max-width:1440px;margin:110px auto 0;padding:22px 34px 40px;border-top:1px solid rgba(17,17,15,.2);background:transparent;color:rgba(17,17,15,.78);font-size:.68rem;letter-spacing:.04em;text-align:left}
+body.pp-paper-page footer.footer .footer-links{display:flex;flex-wrap:wrap;gap:18px}
+body.pp-paper-page footer.footer .footer-legal{display:block;max-width:36rem;margin-top:8px;font-size:.68rem;line-height:1.6;letter-spacing:0;text-transform:none;color:rgba(17,17,15,.72)}
+body.pp-paper-page footer.footer .footer-legal a{text-decoration:underline}
+body.pp-paper-page footer.footer a{color:inherit}
+body.pp-paper-page footer.footer .discovery-links{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;padding-top:20px;border-top:1px solid rgba(17,17,15,.2);font-size:.8125rem}
+@media (max-width:767px){
+  body.pp-paper-page #nav,body.pp-paper-page #nav.is-scrolled{background:var(--pp-ink);backdrop-filter:none;border-bottom:1px solid rgba(240,238,232,.2)}
+  body.pp-paper-page #nav .nav-inner{display:grid!important;grid-template-columns:minmax(80px,1fr) auto auto;gap:8px;height:68px!important;min-height:68px;padding:0 16px;flex-wrap:nowrap}
+  body.pp-paper-page #nav .nav-brand{grid-column:1;width:96px}
+  body.pp-paper-page #nav .nav-brand img{width:96px;height:auto}
+  body.pp-paper-page #nav .pp-nav-toggle{display:inline-flex;align-items:center;grid-column:2;grid-row:1;justify-self:end;min-height:44px;padding:8px 10px;font-size:12px;white-space:nowrap;color:var(--pp-paper);background:transparent;border:1px solid var(--pp-paper)}
+  body.pp-paper-page #nav .nav-inner>.nav-cta{grid-column:3;grid-row:1;width:88px;max-width:none;min-height:44px;margin:0;padding:10px 8px;white-space:nowrap;gap:6px;font-size:10px;letter-spacing:.04em}
+  body.pp-paper-page #nav .nav-cta-long{display:none}
+  body.pp-paper-page #nav .nav-cta-short{display:inline}
+  body.pp-paper-page #nav .pp-mobile-links{position:absolute;inset:100% 0 auto;order:initial;width:100%;max-height:calc(100dvh - 68px);overflow-y:auto;flex-direction:column;flex-wrap:nowrap;gap:0;padding:8px 20px 20px;background:var(--pp-ink);border-bottom:1px solid rgba(240,238,232,.2)}
+  body.pp-paper-page #nav .pp-mobile-links>a{display:flex;justify-content:space-between;min-height:52px;padding:12px 4px;font-size:14px;letter-spacing:.07em;opacity:1;border-bottom:1px solid rgba(240,238,232,.2)}
+  body.pp-paper-page #nav:not(:has(.pp-nav-ready)){position:static}
+  body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready){height:auto!important;padding-block:12px}
+  body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready) .nav-links{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding-top:8px;background:var(--pp-ink)}
+  body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready) .nav-links>a{display:flex;align-items:center;min-height:52px;padding:12px 4px;font-size:14px;opacity:1;border-bottom:1px solid rgba(240,238,232,.2)}
+  body.pp-paper-page.pp-nav-space{padding-top:68px}
+  body.pp-paper-page footer.footer{flex-direction:column;margin-top:70px;padding:22px 18px 32px}
+  body.pp-paper-page footer.footer .footer-links{gap:12px}
+}
 /* ── Test de 4 preguntas (diagnostico.html): fondo y textos sueltos a tinta; la tarjeta pasa a caja blanca con borde y sombra dura ── */
 body.pp-paper-page.pp-diag-style .nav{background:linear-gradient(180deg,var(--pp-paper),transparent)}
 body.pp-paper-page.pp-diag-style .nav-logo,body.pp-paper-page.pp-diag-style .diag-intro .eyebrow,body.pp-paper-page.pp-diag-style .diag-kicker{color:var(--pp-ink)}

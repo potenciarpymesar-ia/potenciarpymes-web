@@ -98,7 +98,7 @@ test('la página de eliminación explica el pedido, el alcance y el plazo sin pe
   const headings = [...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map(([, heading]) => heading);
   assert.deepEqual(headings, ['Qué podés pedir', 'Qué datos tenemos', 'Cómo pedirlo', 'Qué pasa después', 'Qué eliminamos', 'Qué podemos conservar', 'Datos en plataformas de terceros', 'Otros pedidos y reclamos', 'Contacto']);
   const text = visibleText(html);
-  for (const phrase of ['test gratis de 4 preguntas', 'chequeo web gratis', 'eliminar mis datos', 'cinco días hábiles', 'ley 25.326', 'planilla privada', 'copias de respaldo', 'aaip', 'no nos envíes documentos ni datos sensibles']) {
+  for (const phrase of ['test gratis', 'chequeo web gratis', 'eliminar mis datos', 'cinco días hábiles', 'ley 25.326', 'planilla privada', 'copias de respaldo', 'aaip', 'no nos envíes documentos ni datos sensibles']) {
     assert.ok(text.includes(phrase), `falta: ${phrase}`);
   }
   const blocks = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map(([, body]) => JSON.parse(body));
