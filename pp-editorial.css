@@ -154,12 +154,13 @@ body.pp-paper-page footer.footer .discovery-links{flex:1 0 100%;display:flex;fle
 .pp-case-visual--ink{display:grid;align-content:end;min-width:0;background-color:var(--pp-ink);color:var(--pp-lime);font-size:1.125rem;font-weight:800;line-height:1.25}
 .pp-proof-credentials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:24px;margin:0;padding:0 4px 4px 0}
 .pp-proof .pp-credential{max-width:34rem;margin:0}
-.pp-proof .pp-credential img{height:auto;max-height:88px;max-width:42%}
+.pp-proof .pp-credential img{height:88px;width:auto;max-width:42%;object-fit:contain}
 .pp-proof .pp-credential p{flex:1 1 7rem;min-width:0}
 .pp-proof .pp-credential strong,.pp-proof .pp-credential span{color:var(--pp-ink)}
 .pp-proof{min-width:0;max-width:100%}
 .pp-proof-credentials .pp-credential{max-width:none}
 .pp-includes+.pp-proof-intro{margin-top:24px}
+body.pp-paper-page .page>.pp-proof{grid-column:1/-1}
 .pp-case-visual--ink{aspect-ratio:16/8}
 .pp-proof .pp-credential strong{display:block;font-size:1rem;font-weight:800}
 .pp-proof .pp-credential span{display:block;font-size:.875rem}
