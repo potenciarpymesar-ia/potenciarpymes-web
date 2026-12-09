@@ -128,7 +128,9 @@
 }
 @media(max-width:767px){
   #main>.hero--editorial-option-1{padding:68px 0 0}
-  #nav[data-home-mobile-nav]:not(:has(.pp-nav-ready))+#main>.hero--editorial-option-1{padding-top:0}
+  @media (scripting:none){
+    #nav[data-home-mobile-nav]:not(:has(.pp-nav-ready))+#main>.hero--editorial-option-1{padding-top:0}
+  }
 }
 @media(max-width:640px){
   #main>.hero--editorial-option-1{--hero-pad:18px}

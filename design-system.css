@@ -85,6 +85,10 @@ body::before,.hero::after,.hero-kicker::before,.launch-word{animation:none!impor
   .service-nav-links{justify-content:flex-start}
   .nav-links .nav-cta{margin-left:0}
 }
+/* Mientras carga el código del menú, el celular lo muestra cerrado: así la página no salta. Sin JavaScript queda el menú desplegado. */
+@media (max-width:900px) and (scripting:enabled){
+  .nav-inner:not(.pp-nav-ready) .nav-links{display:none!important}
+}
 @media(max-width:560px){
   .nav-logo img,.nav-brand img{width:var(--pp-space-11);height:auto}
   .nav-brand{width:var(--pp-space-11)}

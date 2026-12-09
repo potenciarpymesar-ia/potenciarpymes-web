@@ -130,10 +130,12 @@ body.pp-paper-page footer.footer .discovery-links{flex:1 0 100%;display:flex;fle
   body.pp-paper-page #nav .nav-cta-short{display:inline}
   body.pp-paper-page #nav .pp-mobile-links{position:absolute;inset:100% 0 auto;order:initial;width:100%;max-height:calc(100dvh - 68px);overflow-y:auto;flex-direction:column;flex-wrap:nowrap;gap:0;padding:8px 20px 20px;background:var(--pp-ink);border-bottom:1px solid rgba(240,238,232,.2)}
   body.pp-paper-page #nav .pp-mobile-links>a{display:flex;justify-content:space-between;min-height:52px;padding:12px 4px;font-size:14px;letter-spacing:.07em;opacity:1;border-bottom:1px solid rgba(240,238,232,.2)}
-  body.pp-paper-page #nav:not(:has(.pp-nav-ready)){position:static}
-  body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready){height:auto!important;padding-block:12px}
-  body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready) .nav-links{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding-top:8px;background:var(--pp-ink)}
-  body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready) .nav-links>a{display:flex;align-items:center;min-height:52px;padding:12px 4px;font-size:14px;opacity:1;border-bottom:1px solid rgba(240,238,232,.2)}
+  @media (scripting:none){
+    body.pp-paper-page #nav:not(:has(.pp-nav-ready)){position:static}
+    body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready){height:auto!important;padding-block:12px}
+    body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready) .nav-links{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding-top:8px;background:var(--pp-ink)}
+    body.pp-paper-page #nav .nav-inner:not(.pp-nav-ready) .nav-links>a{display:flex;align-items:center;min-height:52px;padding:12px 4px;font-size:14px;opacity:1;border-bottom:1px solid rgba(240,238,232,.2)}
+  }
   body.pp-paper-page.pp-nav-space{padding-top:68px}
   body.pp-paper-page footer.footer{flex-direction:column;margin-top:70px;padding:22px 18px 32px}
   body.pp-paper-page footer.footer .footer-links{gap:12px}

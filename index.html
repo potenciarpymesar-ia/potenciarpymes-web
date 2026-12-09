@@ -61,7 +61,7 @@
 
   <link rel="canonical" href="https://potenciarpymes.ar/">
   <meta name="google-site-verification" content="E-8fH9BBD6EoRyRszMITTxyLDgp9bX6f3L2ouSsw6dY">
-  <script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
+  <script src="/fuentes.js" data-fuentes="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@48,82..100,400..800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></script>
 
 
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://potenciarpymes.ar/#organization","name":"Potenciar Pymes","legalName":"Frenquel Jonathan","taxID":"20-27768640-7","contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@potenciarpymes.ar","telephone":"+54 9 11 5016-1326","areaServed":"AR","availableLanguage":"es"},"email":"info@potenciarpymes.ar","address":{"@type":"PostalAddress","addressLocality":"Ciudad Autónoma de Buenos Aires","addressCountry":"AR"},"url":"https://potenciarpymes.ar/","description":"Potenciar Pymes es una consultoría digital privada de Buenos Aires para emprendedores, profesionales independientes y pymes argentinas. Ordeno y mejoro tiendas Tiendanube, publicaciones de Mercado Libre, presencia digital, medición y procesos. Cuento con las credenciales Mercado Libre Partner y Tiendanube Partner.","founder":{"@type":"Person","@id":"https://potenciarpymes.ar/#jonathan","name":"Jonathan Frenquel","jobTitle":"Fundador y consultor de Potenciar Pymes","description":"Ordena y mejora tiendas Tiendanube, publicaciones de Mercado Libre y redes sociales de pymes argentinas. Trabaja en SEO y GEO, procesos y sistemas a medida.","image":{"@type":"ImageObject","url":"https://potenciarpymes.ar/assets/sobre-mi/jonathan-estudio-hero.webp","width":1086,"height":1448},"knowsAbout":["Tiendanube","Mercado Libre","SEO","GEO","Redes sociales","Automatización de procesos"],"hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Mercado Libre Partner","recognizedBy":{"@type":"Organization","name":"Mercado Libre"}},{"@type":"EducationalOccupationalCredential","name":"Tiendanube Partner","recognizedBy":{"@type":"Organization","name":"Tiendanube"}}],"worksFor":{"@id":"https://potenciarpymes.ar/#organization"},"givenName":"Jonathan","familyName":"Frenquel","sameAs":["https://www.linkedin.com/in/jfrenquel/"]},"sameAs":["https://instagram.com/potenciarpymes","https://www.facebook.com/potenciarpymes","https://www.tiktok.com/@potenciarpymes","https://www.linkedin.com/company/potenciarpymes"]},{"@type":"ProfessionalService","name":"Potenciar Pymes","url":"https://potenciarpymes.ar/","areaServed":{"@type":"Country","name":"Argentina"},"serviceType":["Ecommerce","Automatización para pymes","SEO","GEO","Google Analytics 4","Mercado Libre","Tiendanube","Meta Ads","WhatsApp Business"],"sameAs":["https://instagram.com/potenciarpymes","https://www.facebook.com/potenciarpymes","https://www.tiktok.com/@potenciarpymes","https://www.linkedin.com/company/potenciarpymes"]}]}</script>
@@ -106,12 +106,16 @@
       #nav[data-home-mobile-nav] .nav-cta-short{display:inline}
       #nav[data-home-mobile-nav] .pp-mobile-links{position:absolute;inset:100% 0 auto;order:initial;width:100%;max-height:calc(100dvh - 68px);overflow-y:auto;flex-direction:column;flex-wrap:nowrap;gap:0;padding:8px 20px 20px;background:var(--ink);border-bottom:1px solid var(--line)}
       #nav[data-home-mobile-nav] .pp-mobile-links>a{display:flex;justify-content:space-between;min-height:52px;padding:12px 4px;font-size:14px;letter-spacing:.07em;opacity:1;border-bottom:1px solid var(--line)}
-      #nav[data-home-mobile-nav]:not(:has(.pp-nav-ready)){position:static}
-      #nav[data-home-mobile-nav] .nav-inner:not(.pp-nav-ready){height:auto!important;padding-block:12px}
-      #nav[data-home-mobile-nav] .nav-inner:not(.pp-nav-ready) .nav-links{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding-top:8px;background:var(--ink)}
-      #nav[data-home-mobile-nav] .nav-inner:not(.pp-nav-ready) .nav-links>a{display:flex;align-items:center;min-height:52px;padding:12px 4px;font-size:14px;opacity:1;border-bottom:1px solid var(--line)}
+      @media (scripting:none){
+        #nav[data-home-mobile-nav]:not(:has(.pp-nav-ready)){position:static}
+        #nav[data-home-mobile-nav] .nav-inner:not(.pp-nav-ready){height:auto!important;padding-block:12px}
+        #nav[data-home-mobile-nav] .nav-inner:not(.pp-nav-ready) .nav-links{grid-column:1/-1;grid-row:2;display:flex!important;flex-direction:column;flex-wrap:nowrap;gap:0;width:100%;padding-top:8px;background:var(--ink)}
+        #nav[data-home-mobile-nav] .nav-inner:not(.pp-nav-ready) .nav-links>a{display:flex;align-items:center;min-height:52px;padding:12px 4px;font-size:14px;opacity:1;border-bottom:1px solid var(--line)}
+      }
       #main>.hero{display:flex;flex-direction:column;align-items:stretch;gap:28px;min-height:0;padding:96px 20px 36px}
-      #nav[data-home-mobile-nav]:not(:has(.pp-nav-ready))+#main>.hero{padding-top:28px}
+      @media (scripting:none){
+        #nav[data-home-mobile-nav]:not(:has(.pp-nav-ready))+#main>.hero{padding-top:28px}
+      }
       #main>.hero>.hero-inner{order:0;margin:0}
       #main>.hero>picture{order:1;position:relative;z-index:2;display:block;width:100%;max-width:none;height:auto;aspect-ratio:5/4;margin:0;overflow:hidden}
       #main>.hero .hero-photo{position:relative;inset:auto;display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;transform:none!important;will-change:auto}
@@ -161,7 +165,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="nav" id="nav" data-home-mobile-nav>
     <div class="nav-inner">
-      <a class="nav-brand" href="/" aria-label="Potenciar Pymes, inicio"><img src="/logo.png" alt="Potenciar Pymes" width="128" height="34"></a>
+      <a class="nav-brand" href="/" aria-label="Potenciar Pymes, inicio"><img src="/assets/logo-nav.webp" alt="Potenciar Pymes" width="128" height="34"></a>
       <nav class="nav-links" aria-label="Navegación principal"><a href="/soluciones">Qué hago</a><a href="#diagnostico">Por dónde empezar</a><a href="#casos">Casos</a><a href="/recursos">Recursos</a><a href="#contacto">Contacto</a><a class="track-whatsapp" href="https://wa.me/5491150161326?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a></nav>
       <a class="nav-cta track-diagnosis track-initial" href="#diagnostico"><span class="nav-cta-long">Por dónde empezar</span><span class="nav-cta-short">Empezar</span><span aria-hidden="true">↗</span></a>
     </div>
