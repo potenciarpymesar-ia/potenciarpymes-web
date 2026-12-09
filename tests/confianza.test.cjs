@@ -144,10 +144,15 @@ test('credential text meets 4.5:1 contrast and its links inherit visible keyboar
       .map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4)
       .reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
   }
-  const background = luminance(color('--pp-brand-ink'));
-  for (const token of ['--pp-brand-paper', '--pp-text-muted']) assert.ok((luminance(color(token)) + .05) / (background + .05) >= 4.5, token);
-  assert.match(home, /\.ecommerce-partner\{[^}]*color:var\(--paper\)/);
-  assert.match(home, /\.ecommerce-partner-copy small\{color:var\(--pp-text-muted\)/);
+  const css = read('home-sections.css');
+  const background = luminance(color('--pp-paper'));
+  assert.match(css, /section\.ecommerce-trust \.ecommerce-partner\{[^}]*color:var\(--pp-ink\)/);
+  assert.match(css, /--pp-text-muted:#595A54/);
+  const signature = css.match(/\.signature::before\{color:(#[0-9A-Fa-f]{6})/)[1];
+  for (const foreground of [color('--pp-ink'), '#595A54', signature]) {
+    assert.ok((background + .05) / (luminance(foreground) + .05) >= 4.5, `${foreground} sobre papel`);
+  }
+  assert.match(css, /section\.ecommerce-trust a\.ecommerce-partner:focus-visible\{outline:3px solid var\(--pp-ink\)/);
   assert.match(read('design-system.css'), /:focus-visible\{outline:3px solid var\(--pp-focus\);outline-offset:4px\}/);
 });
 

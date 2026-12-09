@@ -66,6 +66,8 @@ El hero de la portada usa el lienzo PAPER con tinta INK; el lima solo marca el f
 
 **Body Font:** Manrope, con Arial/sans-serif como fallback.
 
+**Serif Accent:** Georgia itálica, como único acento serif local para palabras destacadas; no descarga otra fuente.
+
 Conservar la familia y la expresividad de los titulares aprobados. No volver a Barlow o Barlow Condensed: eran referencias antiguas del documento de producto.
 
 El titular del hero usa Bricolage Grotesque 700 angosta (wdth 82), clamp(2.8rem, 8.2vw, 8.4rem), a todo el ancho en dos líneas (cuatro en celular). Su respaldo es Arial con size-adjust 66 % («Hero Display Fallback»): ocupa el mismo ancho mientras carga la fuente y el titular no cambia de líneas. «te necesita.» y la nota marginal usan la itálica serif del sistema (Georgia): es el único acento serif y no descarga otra fuente. No aplicar estos valores a todas las páginas: el sistema compartido y las páginas existentes tienen sus propias jerarquías.
@@ -105,7 +107,7 @@ Piezas pp- de design-system.css para las secciones de la portada. Tokens --pp-pa
 - .pp-eyebrow: etiqueta en mayúsculas, Manrope 800 con tracking .09em.
 - .pp-section-title: Bricolage 700 con 'wdth' 82, respaldo 'Hero Display Fallback' (definido en design-system.css, lo comparte el hero) para que no cambie de líneas al cargar la fuente. em va en Georgia itálica y mark con resaltado lima.
 - .pp-numgrid + .pp-numgrid-item + .pp-numgrid-num: grilla con bordes de 1px en tinta al 16 %, número en Bricolage. Con enlaces, fondo papel oscuro en hover y foco visible de 3px; sin transición con «reducir movimiento».
-- .pp-stance + .pp-stance-list: franja en tinta con texto lima en Bricolage, mayúsculas y separadores «✦».
+- .pp-stance + .pp-stance-list: franja en tinta con texto lima en Bricolage, mayúsculas y separadores «✦». Cada frase lleva su propio «✦» delante (oculto a lectores de pantalla), así al cortar línea ninguno queda colgado al principio o al final.
 
 ### Fields
 

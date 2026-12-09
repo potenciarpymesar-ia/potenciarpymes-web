@@ -55,6 +55,28 @@ test('reduced motion at load and unavailable GSAP leave a still readable hero',(
   for(const options of [{reduced:true},{noGsap:true}]){const f=fixture(options);
     assert.equal(f.root.dataset.motion,'still');assert.equal(f.button.hidden,true);assert.equal(f.animations.length,0);}
 });
+
+test('reduced motion with a fine pointer preserves title text without hero-glyph spans',()=>{
+  const created=[];
+  const element=()=>({children:[],style:{},appendChild(child){this.children.push(child);},
+    addEventListener(){},removeEventListener(){},getBoundingClientRect(){return {left:0,top:0,width:100,height:30};}});
+  const inner=element(), title=element();
+  const text={textContent:'Tu negocio',parentNode:{replaceChild(fragment){inner.children=fragment.children;}}};
+  const document={hidden:false,querySelector:()=>null,addEventListener(){},removeEventListener(){},
+    createTreeWalker(){let pending=true;return {nextNode(){if(!pending)return null;pending=false;return text;}};},
+    createDocumentFragment:element,createTextNode:textContent=>({textContent}),
+    createElement(){const node=element();created.push(node);return node;}};
+  const root={dataset:{},classList:{add(){},remove(){}},
+    querySelector:s=>s==='#hero-title'?title:null,
+    querySelectorAll:s=>s==='.hero-reveal-line > span'?[inner]:[]};
+  const window={};vm.runInNewContext(read('home-hero.js'),{window,document});
+  const controller=window.ppInitHomeHero(root,{document,gsap:null,media:{matches:true,addEventListener(){},removeEventListener(){}},
+    pointerMedia:{matches:true},addEventListener(){},removeEventListener(){}});
+  assert.equal(created.filter(node=>node.className==='hero-glyph').length,0);
+  assert.equal(text.textContent,'Tu negocio');
+  assert.equal(root.dataset.motion,'still');
+  controller.destroy();
+});
 test('destroy releases observer and page handlers',()=>{
   const f=fixture();f.controller.destroy();assert.equal(f.observer.disconnected,true);
   assert.equal(f.events.click,undefined);assert.equal(f.docEvents.visibilitychange,undefined);assert.ok(f.animations.every(a=>a.killed));

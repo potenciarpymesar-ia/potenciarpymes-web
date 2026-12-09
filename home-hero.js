@@ -39,7 +39,7 @@
 
     // Titular: separa letras sin perder <em> ni <mark>; cada palabra queda entera para que no se corte.
     // Solo con mouse: en pantallas táctiles el efecto no existe y el titular queda tal cual vino en el HTML.
-    if (title && doc.createTreeWalker && pointerMedia && pointerMedia.matches) {
+    if (title && doc.createTreeWalker && pointerMedia && pointerMedia.matches && !media.matches) {
       inners.forEach(function (inner) {
         var walker = doc.createTreeWalker(inner, 4), texts = [], node;
         while ((node = walker.nextNode())) texts.push(node);
