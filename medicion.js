@@ -51,12 +51,8 @@
   var tag = document.currentScript;
   var tools = ((tag && tag.getAttribute('data-medicion')) || '').split(' ');
   var uses = function (name) { return tools.indexOf(name) !== -1; };
-  var load = function (src) {
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = src;
-    document.head.appendChild(script);
-  };
+  var pending = [];
+  var load = function (src) { pending.push(src); };
 
   window.dataLayer = window.dataLayer || [];
 
@@ -90,6 +86,26 @@
     load('https://www.googletagmanager.com/gtag/js?id=AW-18330840593');
     window.gtag('js', new Date());
     window.gtag('config', 'AW-18330840593');
+  }
+
+  // Los archivos de las herramientas bajan cuando la página ya terminó de cargar, para no
+  // frenarla en celular, y como mucho 3 segundos después. Los eventos quedan en cola.
+  var started = false;
+  function start() {
+    if (started) return;
+    started = true;
+    pending.forEach(function (src) {
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = src;
+      document.head.appendChild(script);
+    });
+  }
+  if (document.readyState === 'loading' || document.readyState === 'interactive') {
+    window.addEventListener('load', start);
+    window.setTimeout(start, 3000);
+  } else {
+    start();
   }
 
   if (testing) {
