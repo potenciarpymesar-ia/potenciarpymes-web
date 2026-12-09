@@ -94,7 +94,8 @@ Se agregan a `design-system.css`, con prefijo `pp-`, las piezas título de secci
 - **Textos nuevos:** los redacta Claude como provisionales, marcados en el HTML con un comentario `<!-- TEXTO A APROBAR -->`, y Jonathan los aprueba sobre la versión de prueba antes de publicar. No hay parada intermedia.
 - **Los 5 frentes:** enlazan a páginas que ya existen: `/tiendanube`, `/mercado-libre`, `/contenido-ia` (Redes), `/seo-geo` y `/automatizaciones` (Procesos). La línea de cada celda sale de la meta descripción de esa página, recortada, sin texto inventado. Antes de construir se verifica que cada ruta responda 200.
 - **Pruebas existentes:** se actualizan solo las que fijan el orden o las clases viejas de la portada, y cada cambio se informa. Nunca se aflojan pruebas de SEO, JSON-LD, medición, formulario ni seguridad.
-- **Preguntas frecuentes:** `<details>`/`<summary>` nativo, con el texto visible idéntico al JSON-LD.
+- **Preguntas frecuentes:** se mantiene el marcado actual (`div.ia-faq-item` con `h3` y `p`, siempre visible), que fija `tests/visibilidad-ia.test.cjs` y que conviene para GEO. Solo cambia el estilo. Se descarta el acordeón.
+- **Retrato en «Cómo trabajo conmigo»:** al aprobar este documento, Jonathan aprobó sumar su foto ahí. Se actualizan a propósito las pruebas de `confianza.test.cjs` que hoy exigen cero fotos en la portada.
 - **Contacto:** se puede cambiar el estilo visual. Se conservan los ids, los `name` de los campos, las clases `track-*`, el honeypot y el JS del formulario. La lógica del servidor no se toca.
 - **Línea base:** antes de publicar, Jonathan anota de GA4 las consultas de los 30 días previos (test, chequeo, formulario y WhatsApp). La comparación se hace a los 30 días de publicar, sabiendo que con poco tráfico es una señal y no una prueba.
 - **Tokens:** papel y tinta se agregan a la vez en `design-tokens.json` y en `design-tokens.css`, y se verifica que ninguna prueba los compare de forma rígida.
