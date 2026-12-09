@@ -98,7 +98,7 @@ body.pp-paper-page.pp-home-style .closing h2 span,body.pp-paper-page.pp-home-sty
 @media (hover:hover){body.pp-paper-page.pp-home-style .solution:hover,body.pp-paper-page.pp-home-style .resource:hover{color:var(--pp-ink);background:var(--pp-lime)}}
 
 /* ── Menú y pie de la portada en todas las páginas en papel: barra tinta con botón lima y pie con identidad legal ── */
-body.pp-paper-page #nav{position:fixed;inset:0 0 auto;z-index:100;height:auto;padding:0;border:0;background:var(--pp-ink);color:var(--pp-paper);backdrop-filter:none;transition:none}
+body.pp-paper-page #nav{position:fixed;inset:0 0 auto;z-index:100;display:block;width:auto;max-width:none;height:auto;margin:0;padding:0;border:0;background:var(--pp-ink);color:var(--pp-paper);backdrop-filter:none;transition:none}
 body.pp-paper-page #nav .nav-inner{height:84px;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1440px;margin:0 auto;padding:0 34px}
 body.pp-paper-page #nav .nav-brand{display:block;letter-spacing:0}
 body.pp-paper-page #nav .nav-brand img{display:block;width:128px;height:auto;filter:none;mix-blend-mode:normal}
