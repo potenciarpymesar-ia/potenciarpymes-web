@@ -476,3 +476,16 @@
 @media(hover:hover){
   #main>section.contact .form-submit:not(:disabled):hover{background:var(--pp-lime);color:var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink)}
 }
+
+/* ── Capturas reales en casos y profesionales ───────────────────────────────
+   Capturas de las webs públicas de clientes (con permiso de Jonathan). Van como fondo del
+   mosaico, que ya reserva el 16/10: sin salto de diseño. El número, el rubro y los canales
+   quedan en chips de tinta encima para que se lean. */
+#main>section.proof-cases .proof-case:nth-of-type(3) .proof-visual{background-image:url(/assets/casos/nutrepharma.jpg)}
+#main>section.proof-cases .proof-case:nth-of-type(4) .proof-visual{background-image:url(/assets/casos/hardtech.jpg)}
+#main>section.proof-cases .proof-case:nth-of-type(3) .proof-visual,#main>section.proof-cases .proof-case:nth-of-type(4) .proof-visual{border:1px solid var(--pp-ink);background-size:cover;background-position:center top;background-repeat:no-repeat;padding:12px}
+#main>section.proof-cases .proof-case:nth-of-type(3) .proof-visual::before,#main>section.proof-cases .proof-case:nth-of-type(4) .proof-visual::before{justify-self:start;padding:8px 10px;background:var(--pp-ink);font-size:clamp(1.5rem,2vw,2rem);line-height:1}
+#main>section.proof-cases .proof-case:nth-of-type(3) .proof-visual-rubro,#main>section.proof-cases .proof-case:nth-of-type(4) .proof-visual-rubro{max-width:none;padding:6px 8px;background:var(--pp-ink);font-size:.6875rem}
+#main>section.proof-cases .proof-case:nth-of-type(3) .proof-visual-channels,#main>section.proof-cases .proof-case:nth-of-type(4) .proof-visual-channels{justify-self:start;padding:8px 12px;background:var(--pp-ink);font-size:clamp(.9375rem,1.2vw,1.125rem)}
+#main>section.professional-launch .professional-shot{position:relative;display:flex;align-items:flex-end;box-sizing:border-box;width:100%;max-width:34rem;aspect-ratio:16/10;margin-top:clamp(32px,4vw,48px);border:1px solid rgba(240,238,232,.4);background:#E5E2D9 url(/assets/casos/marcasmuro.jpg) center top/cover no-repeat;box-shadow:6px 6px 0 var(--pp-lime)}
+#main>section.professional-launch .professional-shot span{margin:12px;padding:6px 10px;background:var(--pp-ink);font-size:.6875rem;font-weight:800;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--pps-on-ink)}
