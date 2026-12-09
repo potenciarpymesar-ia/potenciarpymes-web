@@ -10,3 +10,5 @@ node_modules/
 qa/.chrome-visibilidad*/
 qa/visibilidad-ia-*.log
 qa/visibilidad-ia-key.txt
+
+.superpowers/
