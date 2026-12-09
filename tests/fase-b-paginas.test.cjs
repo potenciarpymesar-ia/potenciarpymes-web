@@ -10,7 +10,7 @@ const proofOf = (html) => (html.match(/<section\b[^>]*class="[^"]*\bpp-proof\b[^
 const idx = (html, needle) => html.indexOf(needle);
 
 // Fase B: las cuatro páginas que más venden con el patrón de la portada (prueba real, lista numerada, credenciales).
-// Todo texto nuevo lleva <!-- TEXTO A APROBAR --> hasta que Jonathan lo apruebe.
+// Textos aprobados por Jonathan el 9/12/2026: ya no quedan marcas TEXTO A APROBAR. Mercado Libre conserva una nota PENDIENTE sobre Hardtech.
 const PAGES = ['tiendanube.html', 'diagnostico.html', 'mercado-libre.html', 'web-profesional.html'];
 const FORBIDDEN_CLAIMS = /(\d+\s?%|u\$s|\bUSD\b|\$\s?\d|garantiz|duplic|triplic|aument(amos|é|ó)|\bROI\b|resultados? (garantizados|asegurados))/i;
 
@@ -19,7 +19,7 @@ for (const page of PAGES) {
     const html = read(page);
     const proof = proofOf(html);
     assert.ok(proof, 'falta la sección .pp-proof');
-    assert.match(html, /<!-- TEXTO A APROBAR/, 'falta la marca TEXTO A APROBAR');
+    assert.doesNotMatch(html, /<!-- TEXTO A APROBAR/, 'quedó una marca TEXTO A APROBAR sin resolver');
     assert.doesNotMatch(text(proof), FORBIDDEN_CLAIMS);
     assert.match(proof, /<h2\b[^>]*class="[^"]*pp-section-title/);
   });
@@ -65,7 +65,7 @@ test('mercado-libre.html: dato público de Hardtech con fecha, sin verbos de log
   assert.doesNotMatch(around, /\b(logramos|conseguimos|llevamos|logré|conseguí|llevé|lograron|alcanzamos)\b/i);
   assert.match(body, /no son resultados de Potenciar Pymes/i);
   assert.match(proof, /mercado-libre-symbol\.png/);
-  assert.match(html, /<!-- TEXTO A APROBAR[^>]*Hardtech[^>]*-->/);
+  assert.match(html, /<!-- PENDIENTE[^>]*Hardtech[^>]*-->/);
   assert.ok(idx(html, 'pp-proof') < idx(html, 'Preguntas frecuentes'));
 });
 
