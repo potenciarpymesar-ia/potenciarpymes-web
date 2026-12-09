@@ -497,3 +497,9 @@
 #main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual::before{justify-self:start;padding:8px 10px;background:var(--pp-ink);font-size:clamp(1.5rem,2vw,2rem);line-height:1}
 #main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual .proof-visual-rubro{max-width:none;padding:6px 8px;background:var(--pp-ink);font-size:.6875rem}
 #main>section.proof-cases .proof-case:nth-of-type(1) .proof-visual .proof-visual-channels{justify-self:start;padding:8px 12px;background:var(--pp-ink);font-size:clamp(.9375rem,1.2vw,1.125rem)}
+
+/* Sello de Tiendanube Partners mas grande: trae el texto «Agencia certificada» y a 72px no se leia. */
+#main>section.ecommerce-trust a.ecommerce-partner[href="/tiendanube"] .ecommerce-partner-mark{height:88px}
+@media(min-width:961px){
+  #main>section.ecommerce-trust a.ecommerce-partner[href="/tiendanube"] .ecommerce-partner-mark{height:132px}
+}
