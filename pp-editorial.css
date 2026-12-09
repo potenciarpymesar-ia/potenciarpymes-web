@@ -1,0 +1,63 @@
+/* Piezas editoriales de la portada para el resto del sitio: papel, tinta y lima solo para marcar.
+   Se carga al final del <head>. Las páginas internas llevan <body class="pp-paper-page">: esa clase
+   reasigna las variables viejas (--paper-*, --text-*, --accent) a los tokens de marca. La portada no la usa. */
+
+/* ── Remapeo a papel ─────────────────────────────────── */
+body.pp-paper-page{
+  --paper-0:var(--pp-paper);
+  --paper-1:#FFFFFF;
+  --paper-2:var(--pp-paper-alt);
+  --text-1:var(--pp-ink);
+  --text-2:rgba(17,17,15,.72);
+  --text-3:rgba(17,17,15,.58);
+  --accent:var(--pp-ink);
+  --accent-dim:var(--pp-ink);
+  --accent-glow:transparent;
+  --ff-display:var(--pp-font-display);
+  --ff-body:var(--pp-font-body);
+  --radius:0;
+  --pp-fill-accent:var(--pp-lime);
+  --pp-focus:var(--pp-ink);
+  background-color:var(--pp-paper);
+  background-image:linear-gradient(rgba(17,17,15,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(17,17,15,.065) 1px,transparent 1px);
+  background-size:84px 84px;
+  background-position:center top;
+  color:var(--pp-ink);
+  font-family:var(--pp-font-body);
+}
+body.pp-paper-page::before{animation:none;opacity:0;background:none}
+
+/* ── Caja con borde y sombra dura ────────────────────── */
+.pp-box{border:1px solid var(--pp-ink);background:#FFFFFF;color:var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink)}
+
+/* ── Chip con borde ──────────────────────────────────── */
+.pp-chip{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid var(--pp-ink);background:var(--pp-paper);font-family:var(--pp-font-body);font-size:.6875rem;font-weight:800;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--pp-ink)}
+.pp-chip--lime{background:var(--pp-lime)}
+
+/* ── Botón lima con sombra dura ──────────────────────── */
+.pp-btn-lime{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border:1.5px solid var(--pp-ink);background:var(--pp-lime);color:var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink);font-family:var(--pp-font-body);font-size:.78rem;font-weight:800;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform var(--pp-motion-fast) var(--pp-ease-standard),box-shadow var(--pp-motion-fast) var(--pp-ease-standard),background-color var(--pp-motion-fast) var(--pp-ease-standard)}
+.pp-btn-lime:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--pp-ink)}
+.pp-btn-lime:focus-visible{outline:3px solid var(--pp-ink);outline-offset:4px}
+@media (hover:hover){.pp-btn-lime:hover{background:var(--pp-lime-hover);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pp-ink)}}
+
+/* ── Bloque tinta con eyebrow lima ───────────────────── */
+.pp-ink-block{--pp-on-ink:var(--pp-lime);background:var(--pp-ink);color:var(--pp-paper);padding:clamp(24px,4vw,48px)}
+.pp-ink-block .pp-eyebrow{color:var(--pp-lime)}
+.pp-ink-block a{color:var(--pp-paper)}
+
+/* ── Tarjeta de caso (fase B): mismo molde que .proof-case de la portada ── */
+.pp-case{position:relative;display:grid;gap:16px;padding:20px 20px 28px;border:1px solid var(--pp-ink);background:var(--pp-paper);color:var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink)}
+.pp-case-visual{box-sizing:border-box;aspect-ratio:16/10;margin:-20px -20px 8px;padding:12px;border-bottom:1px solid var(--pp-ink);background-color:#F7F7F7;background-size:cover;background-position:center top;background-repeat:no-repeat}
+.pp-case-meta{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ── Credencial (fase B): logo + texto ───────────────── */
+.pp-credential{display:flex;align-items:center;gap:20px;padding:16px 20px;border:1px solid var(--pp-ink);background:#FFFFFF;color:var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink)}
+.pp-credential img{flex:none;width:auto;height:88px}
+.pp-credential p{margin:0;font-size:.9375rem;line-height:1.5}
+
+/* ── Movimiento reducido ─────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .pp-btn-lime{transition:none;animation:none}
+  .pp-btn-lime:active{transform:none}
+  body.pp-paper-page::before{animation:none}
+}
