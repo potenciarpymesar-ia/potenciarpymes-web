@@ -73,13 +73,19 @@ body.pp-paper-page .dd-offer .button.dd-cta{display:flex;width:100%}
 .dd-facts li{padding:10px 0;border-top:1px solid rgba(17,17,15,.16)}
 .dd-facts li:last-child{padding-bottom:0}
 .dd-terms a,.dd-free a{font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.dd-credentials{margin-bottom:32px}
+.dd-pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 0;padding:0 4px 4px 0;list-style:none}
+.dd-pains li{padding:18px 20px;border:1px solid var(--pp-ink);background:#FFFFFF;color:var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink);font-size:1.0625rem;font-weight:700;line-height:1.45}
+.dd-pair{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pp-proof .dd-pair .pp-credential{max-width:none}
+.dd-shot-note{margin-top:10px;font-size:.8125rem;line-height:1.5}
+.dd-final-title{margin-bottom:16px;font-family:var(--pp-font-display);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;line-height:1.1}
 .dd-final{margin-top:24px;padding-top:40px;padding-bottom:24px;border-top:1px solid rgba(17,17,15,.16);text-align:center}
 .dd-free{margin-top:32px;font-size:.9375rem;line-height:1.7}
 body.pp-paper-page .button.dd-sticky{display:none}
 @media (max-width:800px){
   body.pp-paper-page .dd-hero{padding:84px 0 8px}
   .dd-hero-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .dd-pains{grid-template-columns:minmax(0,1fr);gap:12px}
   body.pp-paper-page .dd-hero h1{max-width:none!important;font-size:clamp(1.75rem,8.6vw,3rem)!important}
   .dd-lead{margin-top:10px;font-size:.9375rem}
 }
@@ -105,39 +111,80 @@ body.pp-paper-page .button.dd-sticky{display:none}
       <div class="wrap dd-hero-grid">
         <div>
           <p class="eyebrow">Diagnóstico Digital Completo</p>
-          <h1>Diagnóstico Digital Completo para <em>tu negocio.</em></h1>
-          <p class="dd-lead">Reviso los canales y datos que me compartas (tu tienda o tus publicaciones, la medición, tus redes) y te digo qué conviene arreglar primero.</p>
+          <!-- TEXTO A APROBAR -->
+          <h1>Dejá de adivinar qué arreglar <em>primero.</em></h1>
+          <p class="dd-lead">Reviso tu tienda o tus publicaciones, la medición y tus redes. Te llevás un plan claro: qué cambiar, en qué orden y por qué.</p>
         </div>
         <div class="dd-offer">
           <p class="dd-price">$350.000 <span>IVA incluido</span></p>
           <p class="dd-price-note">Precio de lanzamiento hasta el 2/3/2027. Desde el 3/3/2027, $450.000 IVA incluido.</p>
           <a class="button dd-cta" data-event="solicitud_diagnostico_completo" href="https://wa.me/5491150161326?text=Hola%2C%20quiero%20el%20Diagn%C3%B3stico%20Digital%20Completo.%20Mi%20negocio%20es%3A%20" target="_blank" rel="noopener">QUIERO MI DIAGNÓSTICO ↗</a>
           <p class="dd-cta-note">Me escribís por WhatsApp y te paso las condiciones y el link de Mercado Pago.</p>
-          <ul class="dd-facts"><li>Entrega en 10 días hábiles desde que me das los accesos</li><li>Reunión de 60 minutos</li><li>La implementación va aparte</li></ul>
+          <ul class="dd-facts"><li>Reunión de 30 minutos: te explico el porqué de cada punto</li><li>Entrega en 10 días hábiles desde que me das los accesos</li><li>La implementación va aparte</li></ul>
         </div>
       </div>
     </section>
 
     <div class="wrap dd-body">
+      <!-- TEXTO A APROBAR: sección nueva. -->
+      <section class="pp-proof" aria-labelledby="dd-suena">
+        <h2 id="dd-suena" class="pp-section-title">¿Te suena <em>conocido?</em></h2>
+        <ul class="dd-pains">
+          <li>Entra gente a tu tienda, pero compran pocos y no sabés por qué.</li>
+          <li>Publicás en redes y no sabés si eso te trae ventas.</li>
+          <li>No estás seguro de que tus visitas y ventas se estén midiendo bien.</li>
+          <li>Tenés mil cosas para mejorar y no sabés por cuál empezar.</li>
+        </ul>
+      </section>
+
       <section class="pp-proof" aria-labelledby="dd-incluye">
-        <h2 id="dd-incluye" class="pp-section-title">Qué <em>incluye</em></h2>
-        <!-- TEXTO A APROBAR: resumen armado con los datos aprobados, para buscadores y asistentes de IA. -->
-        <p class="pp-proof-intro ia-answer">En Potenciar Pymes reviso los canales y datos que me compartas y te entrego una auditoría con capturas, un plan de acción por prioridad, guías prácticas y una reunión de 60 minutos. Cuesta $350.000 IVA incluido hasta el 2/3/2027 y lo recibís en 10 días hábiles desde que me das los accesos.</p>
+        <h2 id="dd-incluye" class="pp-section-title">Qué te <em>llevás</em></h2>
+        <!-- TEXTO A APROBAR -->
+        <p class="pp-proof-intro ia-answer">El Diagnóstico Digital Completo de Potenciar Pymes es una revisión de tu tienda o tus publicaciones, la medición y las redes, con un plan de acción por prioridad. Cuesta $350.000 IVA incluido hasta el 2/3/2027 y lo recibís en 10 días hábiles desde que me das los accesos.</p>
         <ol class="pp-numgrid pp-includes">
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Auditoría con capturas.</strong><p>De tu tienda o tus publicaciones, la medición y las redes. Reviso todos los canales y datos que me compartas, en todo lo que mi auditoría pueda analizar e informar.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">02</span><strong>Plan de acción por prioridad.</strong><p>Qué resolver primero y qué puede esperar.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Guías prácticas.</strong><p>Para lo que puedas hacer por tu cuenta.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Reunión de 60 minutos.</strong><p>Para explicártelo.</p></li>
+    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Ves qué está fallando.</strong><p>Una auditoría con capturas de tu tienda o publicaciones, la medición y las redes. Reviso todos los canales y datos que me compartas, en todo lo que mi auditoría pueda analizar e informar.</p></li>
+    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">02</span><strong>Sabés por dónde empezar.</strong><p>Un plan de acción por prioridad: qué resolver ya y qué puede esperar, para no gastar tiempo ni plata en lo que todavía no importa.</p></li>
+    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Podés avanzar por tu cuenta.</strong><p>Guías prácticas para resolver vos lo que esté a tu alcance.</p></li>
+    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Entendés el porqué.</strong><p>Una reunión de 30 minutos donde te explico qué encontré, por qué importa cada punto y qué haría primero.</p></li>
         </ol>
       </section>
 
+      <section class="pp-proof" aria-labelledby="dd-quien">
+        <h2 id="dd-quien" class="pp-section-title">Quién <em>lo hace</em></h2>
+        <div class="pp-proof-grid">
+      <div class="dd-pair">
+        <div class="pp-credential"><img src="/assets/tiendanube/tiendanube-partners-horizontal.png" width="231" height="132" alt="Tiendanube Partners" loading="lazy" decoding="async"><p><strong>Agencia certificada</strong><span>Tiendanube Partners</span></p></div>
+      <article class="pp-case">
+        <div class="pp-case-visual pp-case-visual--shot"><img src="/assets/casos/nutrepharma.jpg" width="960" height="600" alt="Captura de la tienda online de Nutrepharma" loading="lazy" decoding="async"></div>
+        <div class="pp-case-meta"><span class="pp-chip">Suplementos</span><span class="pp-chip pp-chip--lime">Uno de mis primeros clientes</span></div>
+        <h3>Nutrepharma</h3>
+        <p><strong>Qué se trabajó</strong>Medición con Google Analytics 4 y Clarity, WhatsApp Business con catálogo de Tiendanube integrado, SEO, GEO, copywriting y foto de producto, configuración integral de la tienda.</p>
+        <p><strong>Resultado</strong>Una tienda lista para vender, entregada llave en mano.</p>
+      </article>
+      </div>
+      <div class="dd-pair">
+        <div class="pp-credential"><img src="/assets/partners/mercado-libre-symbol.png" width="130" height="52" alt="Mercado Libre" loading="lazy" decoding="async"><p><strong>Consultora certificada</strong><span>por Mercado Libre</span></p></div>
+      <article class="pp-case">
+        <div class="pp-case-visual pp-case-visual--shot"><img src="/assets/casos/hardtech-mercadolibre.jpg" width="960" height="600" alt="Publicación de la tienda oficial de Hardtech Store en Mercado Libre" loading="lazy" decoding="async"></div>
+        <!-- TEXTO A APROBAR -->
+        <p class="dd-shot-note">Su tienda oficial en Mercado Libre (captura del 10/12/2026).</p>
+        <div class="pp-case-meta"><span class="pp-chip">Tienda online</span><span class="pp-chip pp-chip--lime">Cliente actual</span></div>
+        <h3>Hardtech Store</h3>
+        <p><strong>Qué se trabajó</strong>Renovación completa de su Tiendanube ya existente: nuevo template y estética, mejora del branding, SEO, GEO y copywriting, imágenes pensadas para convertir, fichas de producto en HTML con más información, optimización de las herramientas de medición y contenido para sus redes sociales.</p>
+        <p><strong>Resultado</strong>Proyecto en curso: la tienda se está renovando de punta a punta, de la estética a la medición.</p>
+      </article>
+      </div>
+        </div>
+      </section>
+
       <section class="pp-proof" aria-labelledby="dd-como">
-        <h2 id="dd-como" class="pp-section-title">Cómo <em>es</em></h2>
+        <h2 id="dd-como" class="pp-section-title">Cuatro pasos y <em>listo</em></h2>
+        <!-- TEXTO A APROBAR -->
         <ol class="pp-numgrid pp-includes">
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Me escribís.</strong><p>Me contás qué vendés y por dónde.</p></li>
+    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Me escribís.</strong><p>Contame qué vendés y por dónde.</p></li>
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">02</span><strong>Pagás.</strong><p>Te mando las condiciones y el link de Mercado Pago.</p></li>
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Me das los accesos.</strong><p>Me invitás como usuario con permiso limitado. Nunca te pido contraseñas.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Recibís tu diagnóstico.</strong><p>En 10 días hábiles desde los accesos, con la reunión.</p></li>
+    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Recibís tu plan.</strong><p>En 10 días hábiles desde los accesos, y lo repasamos juntos en la reunión.</p></li>
         </ol>
       </section>
 
@@ -146,30 +193,6 @@ body.pp-paper-page .button.dd-sticky{display:none}
         <p class="pp-proof-intro">La implementación de los cambios (se cotiza aparte, si la querés), la publicidad paga ni la gestión de tus canales. No prometo ventas, posiciones ni visitas: te digo qué conviene mejorar y en qué orden.</p>
         <!-- TEXTO A APROBAR: enlace a las condiciones. -->
         <p class="dd-terms"><a href="/terminos#condiciones-diagnostico">Ver las condiciones completas</a></p>
-      </section>
-
-      <section class="pp-proof" aria-labelledby="dd-quien">
-        <h2 id="dd-quien" class="pp-section-title">Quién <em>lo hace</em></h2>
-        <div class="pp-proof-credentials dd-credentials">
-          <div class="pp-credential"><img src="/assets/tiendanube/tiendanube-partners-horizontal.png" width="231" height="132" alt="Tiendanube Partners" loading="lazy" decoding="async"><p><strong>Agencia certificada</strong><span>Tiendanube Partners</span></p></div>
-          <div class="pp-credential"><img src="/assets/partners/mercado-libre-symbol.png" width="130" height="52" alt="Mercado Libre" loading="lazy" decoding="async"><p><strong>Consultora certificada</strong><span>por Mercado Libre</span></p></div>
-        </div>
-        <div class="pp-proof-grid">
-      <article class="pp-case">
-        <div class="pp-case-visual pp-case-visual--shot"><img src="/assets/casos/hardtech.jpg" width="960" height="600" alt="Captura de la tienda online de Hardtech Store" loading="lazy" decoding="async"></div>
-        <div class="pp-case-meta"><span class="pp-chip">Tienda online</span><span class="pp-chip pp-chip--lime">Cliente actual</span></div>
-        <h3>Hardtech Store</h3>
-        <p><strong>Qué se trabajó</strong>Renovación completa de su Tiendanube ya existente: nuevo template y estética, mejora del branding, SEO, GEO y copywriting, imágenes pensadas para convertir, fichas de producto en HTML con más información, optimización de las herramientas de medición y contenido para sus redes sociales.</p>
-        <p><strong>Resultado</strong>Proyecto en curso: la tienda se está renovando de punta a punta, de la estética a la medición.</p>
-      </article>
-      <article class="pp-case">
-        <div class="pp-case-visual pp-case-visual--shot"><img src="/assets/casos/nutrepharma.jpg" width="960" height="600" alt="Captura de la tienda online de Nutrepharma" loading="lazy" decoding="async"></div>
-        <div class="pp-case-meta"><span class="pp-chip">Suplementos</span><span class="pp-chip pp-chip--lime">Uno de mis primeros clientes</span></div>
-        <h3>Nutrepharma</h3>
-        <p><strong>Qué se trabajó</strong>Medición con Google Analytics 4 y Clarity, WhatsApp Business con catálogo de Tiendanube integrado, SEO, GEO, copywriting y foto de producto, configuración integral de la tienda.</p>
-        <p><strong>Resultado</strong>Una tienda lista para vender, entregada llave en mano.</p>
-      </article>
-        </div>
       </section>
     </div>
 
@@ -185,6 +208,8 @@ body.pp-paper-page .button.dd-sticky{display:none}
     </section>
 
     <section class="wrap dd-final" aria-label="Pedir el diagnóstico">
+      <!-- TEXTO A APROBAR -->
+      <p class="dd-final-title">Sabé qué arreglar primero.</p>
       <p class="dd-price">$350.000 <span>IVA incluido</span></p>
       <a class="button dd-cta" data-event="solicitud_diagnostico_completo" href="https://wa.me/5491150161326?text=Hola%2C%20quiero%20el%20Diagn%C3%B3stico%20Digital%20Completo.%20Mi%20negocio%20es%3A%20" target="_blank" rel="noopener">QUIERO MI DIAGNÓSTICO ↗</a>
       <p class="dd-cta-note">Me escribís por WhatsApp y te paso las condiciones y el link de Mercado Pago.</p>

@@ -11,7 +11,7 @@ const dd = read('diagnostico-digital.html');
 
 test('Diagnóstico: muestra precio con vigencia, plazo, reunión, forma de pago y límites', () => {
   const body = text(dd);
-  for (const phrase of ['$350.000 IVA incluido', 'hasta el 2/3/2027', '$450.000 IVA incluido', '10 días hábiles', 'Reunión de 60 minutos', 'Mercado Pago', 'La implementación va aparte', 'No prometo ventas']) {
+  for (const phrase of ['$350.000 IVA incluido', 'hasta el 2/3/2027', '$450.000 IVA incluido', '10 días hábiles', 'Reunión de 30 minutos', 'Mercado Pago', 'La implementación va aparte', 'No prometo ventas']) {
     assert.ok(body.includes(phrase), 'falta: ' + phrase);
   }
 });
