@@ -71,3 +71,19 @@ footer a.pp-regret { display: inline-flex; align-items: center; min-height: 32px
 .pp-regret-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 24px 0; }
 /* "arrepentimiento" no entra en una línea de celular con el tamaño general. */
 @media (max-width: 767px) { body[data-service="arrepentimiento"] .svc-hero h1 { font-size: clamp(1.75rem, 9vw, 3rem) !important; } }
+/* Menú: el Diagnóstico pago, destacado frente a las opciones gratis. */
+html body #nav .nav-links a.nav-paid { color: #d7ff3f; opacity: 1; font-weight: 800; }
+html body #nav .nav-links a .nav-paid-tag { display: none; }
+@media (max-width: 900px) {
+  html body #nav .nav-links a .nav-paid-tag { display: inline-block; margin-left: 10px; padding: 3px 7px; background: #d7ff3f; color: #11110f; font-size: 11px; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; }
+}
+/* Con siete enlaces, en pantallas medianas se juntan un poco para entrar en una fila. */
+@media (min-width: 961px) and (max-width: 1279px) {
+  html body #nav .nav-inner .nav-links { gap: 13px; font-size: 11px; letter-spacing: .04em; flex-wrap: nowrap; }
+  html body #nav .nav-inner .nav-links > a { white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  html body #nav .nav-inner .nav-cta .nav-cta-long { display: none !important; }
+  html body #nav .nav-inner .nav-cta .nav-cta-short { display: inline !important; }
+  html body #nav .nav-inner .nav-cta { white-space: nowrap; }
+}
