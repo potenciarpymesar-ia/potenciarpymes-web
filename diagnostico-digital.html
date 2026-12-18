@@ -95,6 +95,7 @@ body.pp-paper-page .button.dd-sticky{display:none}
   body.pp-paper-page .button.dd-sticky.is-visible{visibility:visible}
 }
 </style>
+<link rel="stylesheet" href="/assets/productos.css">
 <link rel="stylesheet" href="/pp-editorial.css">
 </head>
 <body class="pp-paper-page pp-home-style dd-page">
@@ -144,6 +145,18 @@ body.pp-paper-page .button.dd-sticky{display:none}
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Podés avanzar por tu cuenta.</strong><p>Guías prácticas para resolver vos lo que esté a tu alcance.</p></li>
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Entendés el porqué.</strong><p>Una reunión de 30 minutos donde te explico qué encontré, por qué importa cada punto y qué haría primero.</p></li>
         </ol>
+      </section>
+
+      <section class="pp-proof" aria-labelledby="dd-vs">
+        <h2 id="dd-vs" class="pp-section-title">Gratis o <em>completo</em></h2>
+        <table class="pr-table"><thead><tr><th scope="col">Primera lectura gratis</th><th scope="col">Diagnóstico Digital Completo</th></tr></thead><tbody>
+          <tr><td>20 señales públicas de tu web</td><td class="pr-yes">Más de 140 puntos revisados</td></tr>
+          <tr><td>Sin acceso a tus cuentas</td><td class="pr-yes">Medición, Search Console, tienda y canales por dentro</td></tr>
+          <tr><td>Resultado automático en pantalla</td><td class="pr-yes">Plan de acción por prioridad, con capturas</td></tr>
+          <tr><td>Sin reunión</td><td class="pr-yes">Reunión de 30 minutos</td></tr>
+          <tr><td><a href="/auditoria-web">Hacer la primera lectura</a></td><td class="pr-yes">$350.000 IVA incluido</td></tr>
+        </tbody></table>
+        <p class="pr-note">Si en 30 días contratás la <a href="/base-urgente">Base urgente</a>, te descuento los $350.000. Con <a href="/agente-ia">Agente IA</a> o <a href="/crm-pymes">CRM Pymes</a>, el primer mes va sin cargo. <span class="pr-confirm">a confirmar</span></p>
       </section>
 
       <section class="pp-proof" aria-labelledby="dd-quien">
@@ -196,7 +209,8 @@ body.pp-paper-page .button.dd-sticky{display:none}
       <div class="ia-faq-item"><h3>¿Cuánto tarda?</h3><p>10 días hábiles desde que me das los accesos.</p></div>
       <div class="ia-faq-item"><h3>¿Cómo pago?</h3><p>Con un link de pago de Mercado Pago. Te emito factura.</p></div>
       <div class="ia-faq-item"><h3>¿Qué canales revisás?</h3><p>Todos los que me compartas, en todo lo que mi auditoría pueda analizar e informar.</p></div>
-      <div class="ia-faq-item"><h3>¿Incluye hacer los cambios?</h3><p>No. La implementación va aparte y es opcional.</p></div>
+      <div class="ia-faq-item"><h3>¿Incluye hacer los cambios?</h3><p>No. La implementación va aparte y es opcional. Si querés que la haga yo, está la <a href="/base-urgente">Base urgente</a>: un mes, precio cerrado.</p></div>
+      <div class="ia-faq-item"><h3>¿En qué se diferencia de la primera lectura gratis?</h3><p>La primera lectura mira 20 señales públicas sin acceso a tus cuentas. El diagnóstico revisa más de 140 puntos por dentro y te deja un plan por prioridad con reunión.</p></div>
       <div class="ia-faq-item"><h3>¿Me asegurás más ventas?</h3><p>No. El diagnóstico te muestra qué mejorar y en qué orden; las ventas dependen de más cosas.</p></div>
       <div class="ia-faq-item"><h3>¿Puedo arrepentirme?</h3><p>Sí. Si contratás como consumidor final, tenés 10 días corridos para arrepentirte sin costo. Si contratás para tu negocio, podés cancelar cuando quieras: antes de darme los accesos te devuelvo todo; si ya empecé, pagás solo lo trabajado.</p></div>
     </section>
@@ -230,7 +244,9 @@ body.pp-paper-page .button.dd-sticky{display:none}
     (function(){var sticky=document.querySelector('.dd-sticky');var buttons=document.querySelectorAll('.dd-cta');if(!sticky)return;if(!('IntersectionObserver'in window)){sticky.classList.add('is-visible');return}var visible=new Set();var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target)});sticky.classList.toggle('is-visible',visible.size===0)});buttons.forEach(function(button){observer.observe(button)})})();
   </script>
 <script src="/design-system.js" defer></script>
+<script src="/vendor/gsap-3.13.0.min.js" defer></script>
+<script src="/assets/productos-motion.js" defer></script>
 <div class="consumer-notice" style="box-sizing:border-box;width:100%;padding:20px 24px;background:#11110F;color:#aaa;font-size:12px;line-height:1.6;text-align:center;letter-spacing:normal;"><p style="margin:0;color:inherit;font:inherit;">Dirección General de Defensa y Protección al Consumidor<br>Para consultas y/o denuncias <a href="https://buenosaires.gob.ar/defensaconsumidor/como-denunciar" style="color:inherit;text-decoration:underline;font:inherit;">Ingrese aquí</a></p></div>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"$350.000 IVA incluido hasta el 2/3/2027. Desde el 3/3/2027, $450.000 IVA incluido. Incluye lo mismo."}},{"@type":"Question","name":"¿Cuánto tarda?","acceptedAnswer":{"@type":"Answer","text":"10 días hábiles desde que me das los accesos."}},{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con un link de pago de Mercado Pago. Te emito factura."}},{"@type":"Question","name":"¿Qué canales revisás?","acceptedAnswer":{"@type":"Answer","text":"Todos los que me compartas, en todo lo que mi auditoría pueda analizar e informar."}},{"@type":"Question","name":"¿Incluye hacer los cambios?","acceptedAnswer":{"@type":"Answer","text":"No. La implementación va aparte y es opcional."}},{"@type":"Question","name":"¿Me asegurás más ventas?","acceptedAnswer":{"@type":"Answer","text":"No. El diagnóstico te muestra qué mejorar y en qué orden; las ventas dependen de más cosas."}},{"@type":"Question","name":"¿Puedo arrepentirme?","acceptedAnswer":{"@type":"Answer","text":"Sí. Si contratás como consumidor final, tenés 10 días corridos para arrepentirte sin costo. Si contratás para tu negocio, podés cancelar cuando quieras: antes de darme los accesos te devuelvo todo; si ya empecé, pagás solo lo trabajado."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"$350.000 IVA incluido hasta el 2/3/2027. Desde el 3/3/2027, $450.000 IVA incluido. Incluye lo mismo."}},{"@type":"Question","name":"¿Cuánto tarda?","acceptedAnswer":{"@type":"Answer","text":"10 días hábiles desde que me das los accesos."}},{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con un link de pago de Mercado Pago. Te emito factura."}},{"@type":"Question","name":"¿Qué canales revisás?","acceptedAnswer":{"@type":"Answer","text":"Todos los que me compartas, en todo lo que mi auditoría pueda analizar e informar."}},{"@type":"Question","name":"¿Incluye hacer los cambios?","acceptedAnswer":{"@type":"Answer","text":"No. La implementación va aparte y es opcional. Si querés que la haga yo, está la Base urgente: un mes, precio cerrado."}},{"@type":"Question","name":"¿En qué se diferencia de la primera lectura gratis?","acceptedAnswer":{"@type":"Answer","text":"La primera lectura mira 20 señales públicas sin acceso a tus cuentas. El diagnóstico revisa más de 140 puntos por dentro y te deja un plan por prioridad con reunión."}},{"@type":"Question","name":"¿Me asegurás más ventas?","acceptedAnswer":{"@type":"Answer","text":"No. El diagnóstico te muestra qué mejorar y en qué orden; las ventas dependen de más cosas."}},{"@type":"Question","name":"¿Puedo arrepentirme?","acceptedAnswer":{"@type":"Answer","text":"Sí. Si contratás como consumidor final, tenés 10 días corridos para arrepentirte sin costo. Si contratás para tu negocio, podés cancelar cuando quieras: antes de darme los accesos te devuelvo todo; si ya empecé, pagás solo lo trabajado."}}]}</script>
 </body>
 </html>
