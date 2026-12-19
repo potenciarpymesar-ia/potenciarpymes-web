@@ -504,5 +504,38 @@
       "clarity",
       "ads"
     ]
+  },
+  "paquetes-tiendanube.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@48,82..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "medicion-lista.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@48,82..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
+  },
+  "chequeo-mensual.html": {
+    "fonts": [
+      "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@48,82..100,400..800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    ],
+    "tools": [
+      "gtm",
+      "pixel",
+      "clarity",
+      "ads"
+    ]
   }
 }

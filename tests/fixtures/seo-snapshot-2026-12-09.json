@@ -156,6 +156,17 @@
     ],
     "h1": "Tiendanube vs Mercado Libre: ¿cuál elegir?"
   },
+  "chequeo-mensual.html": {
+    "title": "Chequeo mensual de tu tienda online | Potenciar Pymes",
+    "description": "Chequeo mensual: una vez por mes reviso 20 puntos de tu tienda (medición, Google, WhatsApp) y te aviso si algo se rompe. $25.000 por mes IVA incluido.",
+    "canonical": "https://potenciarpymes.ar/chequeo-mensual",
+    "robots": null,
+    "jsonld": [
+      "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"Chequeo mensual de tu tienda online\",\"url\":\"https://potenciarpymes.ar/chequeo-mensual\",\"description\":\"Chequeo mensual: una vez por mes reviso 20 puntos de tu tienda (medición, Google, WhatsApp) y te aviso si algo se rompe. $25.000 por mes IVA incluido.\",\"provider\":{\"@type\":\"Organization\",\"name\":\"Potenciar Pymes\",\"url\":\"https://potenciarpymes.ar/\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"Argentina\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"25000\",\"priceCurrency\":\"ARS\",\"url\":\"https://potenciarpymes.ar/chequeo-mensual\",\"priceSpecification\":{\"@type\":\"PriceSpecification\",\"price\":\"25000\",\"priceCurrency\":\"ARS\",\"valueAddedTaxIncluded\":true}}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Inicio\",\"item\":\"https://potenciarpymes.ar/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Chequeo mensual de tu tienda online\",\"item\":\"https://potenciarpymes.ar/chequeo-mensual\"}]}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Necesito darte accesos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Reviso lo que cualquiera puede ver de tu tienda.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué pasa si encontrás algo roto?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Te aviso y te digo cómo arreglarlo. Si querés que lo haga yo, te lo cotizo.\"}},{\"@type\":\"Question\",\"name\":\"¿Hay permanencia?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, es mensual.\"}}]}"
+    ],
+    "h1": "Que tu tienda no se rompa sin que te enteres."
+  },
   "como-usar-claude-en-tu-pyme.html": {
     "title": "Cómo usar Claude en tu pyme | Potenciar Pymes",
     "description": "Explorá cómo darle contexto a Claude, escribir instrucciones claras y aplicarlo a tareas concretas de tu pyme. Elegí un caso para empezar.",
@@ -317,6 +328,17 @@
     ],
     "h1": "Todo lo que uso para ordenar una tienda online. Gratis, en tu Notion."
   },
+  "medicion-lista.html": {
+    "title": "Medición lista: GA4 y píxel de Meta | Potenciar Pymes",
+    "description": "Medición lista: dejo instalados y probados Google Analytics 4, el píxel de Meta y el registro de clics a WhatsApp en tu tienda. $240.000 IVA incluido.",
+    "canonical": "https://potenciarpymes.ar/medicion-lista",
+    "robots": null,
+    "jsonld": [
+      "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"Medición lista: GA4 y píxel de Meta instalados\",\"url\":\"https://potenciarpymes.ar/medicion-lista\",\"description\":\"Medición lista: dejo instalados y probados Google Analytics 4, el píxel de Meta y el registro de clics a WhatsApp en tu tienda. $240.000 IVA incluido.\",\"provider\":{\"@type\":\"Organization\",\"name\":\"Potenciar Pymes\",\"url\":\"https://potenciarpymes.ar/\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"Argentina\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"240000\",\"priceCurrency\":\"ARS\",\"url\":\"https://potenciarpymes.ar/medicion-lista\",\"priceSpecification\":{\"@type\":\"PriceSpecification\",\"price\":\"240000\",\"priceCurrency\":\"ARS\",\"valueAddedTaxIncluded\":true}}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Inicio\",\"item\":\"https://potenciarpymes.ar/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Medición lista: GA4 y píxel de Meta instalados\",\"item\":\"https://potenciarpymes.ar/medicion-lista\"}]}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Cuánto tarda?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"3 días hábiles desde que me das los accesos.\"}},{\"@type\":\"Question\",\"name\":\"¿Y si algo deja de medir?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Si algo de lo que instalé deja de medir en los primeros 30 días, lo arreglo sin cargo.\"}},{\"@type\":\"Question\",\"name\":\"¿Necesito saber de Analytics?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Te muestro las 3 pantallas que importan.\"}},{\"@type\":\"Question\",\"name\":\"¿Y después?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Con el Chequeo mensual te aviso si algo se rompe.\"}}]}"
+    ],
+    "h1": "Sabé de dónde vienen tus ventas."
+  },
   "mercado-libre.html": {
     "title": "Consultoría para vender en Mercado Libre | Potenciar Pymes",
     "description": "Conocé cómo reviso tus publicaciones, catálogo y operación en Mercado Libre. Defino qué priorizar según el alcance de tu negocio.",
@@ -347,6 +369,17 @@
       "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Inicio\",\"item\":\"https://potenciarpymes.ar/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Recursos\",\"item\":\"https://potenciarpymes.ar/recursos\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Las 5 métricas de ventas que importan\",\"item\":\"https://potenciarpymes.ar/metricas-que-importan\"}]}"
     ],
     "h1": "Las 5 métricas de ventas que importan"
+  },
+  "paquetes-tiendanube.html": {
+    "title": "Paquetes de Tiendanube con precio cerrado | Potenciar Pymes",
+    "description": "Tres paquetes para dejar tu Tiendanube lista para vender: configuración, carga de productos, fichas, medición y Mercado Libre. Desde $390.000 + IVA.",
+    "canonical": "https://potenciarpymes.ar/paquetes-tiendanube",
+    "robots": null,
+    "jsonld": [
+      "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Service\",\"name\":\"Paquetes de Tiendanube con precio cerrado\",\"url\":\"https://potenciarpymes.ar/paquetes-tiendanube\",\"description\":\"Tres paquetes para dejar tu Tiendanube lista para vender: configuración, carga de productos, fichas, medición y Mercado Libre. Desde $390.000 + IVA.\",\"provider\":{\"@type\":\"Organization\",\"name\":\"Potenciar Pymes\",\"url\":\"https://potenciarpymes.ar/\"},\"areaServed\":{\"@type\":\"Country\",\"name\":\"Argentina\"}},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Inicio\",\"item\":\"https://potenciarpymes.ar/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Paquetes de Tiendanube con precio cerrado\",\"item\":\"https://potenciarpymes.ar/paquetes-tiendanube\"}]}]}",
+      "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Incluye el plan de Tiendanube?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. El plan mensual y las aplicaciones pagas van por tu cuenta y quedan a tu nombre.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué tengo que darte?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tu logo, las fotos y la planilla de productos. Me das acceso con un usuario de permiso limitado.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuántos cambios puedo pedir?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Una ronda de cambios antes de publicar.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo pago?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Con link de Mercado Pago. Te emito factura.\"}},{\"@type\":\"Question\",\"name\":\"¿Y después?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Podés sumar el Agente IA, CRM Pymes o el Chequeo mensual para que la tienda siga funcionando bien.\"}}]}"
+    ],
+    "h1": "Tu tienda lista para vender. Con precio cerrado."
   },
   "privacidad.html": {
     "title": "Política de Privacidad | Potenciar Pymes",

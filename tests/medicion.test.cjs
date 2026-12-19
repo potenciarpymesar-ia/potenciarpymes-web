@@ -137,7 +137,7 @@ test('ninguna página carga medición por su cuenta', () => {
     assert.ok(tags.length <= 1, page);
     measured += tags.length;
   }
-  assert.equal(measured, 46);
+  assert.equal(measured, 49);
 });
 
 test('el contacto del test y el chequeo cuentan recién cuando el envío salió bien', () => {
