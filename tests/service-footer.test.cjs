@@ -48,7 +48,7 @@ for (const page of pages) {
     assert.match(footer[1], /FRENQUEL JONATHAN · CUIT 20-27768640-7/);
     const header = html.match(/<header class="nav"[\s\S]*?<\/header>/i);
     assert.ok(header, 'la página debe tener el menú de la portada');
-    for (const href of ['/soluciones', '/recursos', '/#diagnostico', '/#contacto']) {
+    for (const href of ['/#oferta', '/auditoria-web', '/diagnostico-digital', '/recursos', '/#contacto']) {
       assert.equal(anchors(header[0]).filter((link) => link.href === href).length >= 1, true, `${page}: falta ${href} en el menú`);
     }
   });
