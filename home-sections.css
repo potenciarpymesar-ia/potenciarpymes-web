@@ -522,3 +522,21 @@
 #main>section.oferta .oferta-note a{color:var(--pp-ink);text-decoration:underline;text-underline-offset:3px}
 @media (max-width:960px){#main>section.oferta .oferta-levels{grid-template-columns:repeat(2,minmax(0,1fr))}#main>section.oferta .oferta-head{grid-template-columns:1fr}}
 @media (max-width:600px){#main>section.oferta{padding-left:20px;padding-right:20px}#main>section.oferta .oferta-levels{grid-template-columns:1fr}}
+
+/* Color por sección y por nivel, dentro de la paleta de la marca */
+#main>section.fronts,#main>section.proof-cases,#main>section.diagnostic{background:var(--pp-paper-alt)}
+#main>section.oferta .oferta-level:nth-child(1){background:var(--pp-paper-alt)}
+#main>section.oferta .oferta-level:nth-child(2){background:var(--pp-lime)}
+#main>section.oferta .oferta-level:nth-child(2) .oferta-items span{color:var(--pp-ink)}
+#main>section.oferta .oferta-level:nth-child(3){background:var(--pp-ink);color:var(--pp-paper)}
+#main>section.oferta .oferta-level:nth-child(3) .oferta-step,#main>section.oferta .oferta-level:nth-child(3) .oferta-items,#main>section.oferta .oferta-level:nth-child(3) .oferta-items a{border-color:var(--pp-paper);color:var(--pp-paper)}
+#main>section.oferta .oferta-level:nth-child(3) .oferta-items span{color:var(--pp-paper)}
+#main>section.oferta .oferta-level:nth-child(3) .oferta-items a:focus-visible{outline-color:var(--pp-paper)}
+/* Casos compactos: resultado a la vista, detalle desplegable */
+#main>section.proof-cases .proof-more{margin:0;border-top:1px solid var(--pps-line)}
+#main>section.proof-cases .proof-more summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:10px 0;cursor:pointer;font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pp-ink);list-style:none}
+#main>section.proof-cases .proof-more summary::-webkit-details-marker{display:none}
+#main>section.proof-cases .proof-more summary::after{content:'+';font-size:1.25rem;line-height:1}
+#main>section.proof-cases .proof-more[open] summary::after{content:'−'}
+#main>section.proof-cases .proof-more summary:focus-visible{outline:2px solid var(--pp-ink);outline-offset:2px}
+#main>section.proof-cases .proof-more p{margin:0 0 12px;font-size:.9375rem;line-height:1.55;color:var(--pps-ink-soft);overflow-wrap:anywhere}
