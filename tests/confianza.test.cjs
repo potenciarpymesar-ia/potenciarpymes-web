@@ -97,8 +97,9 @@ test('all three cases tell what was worked on and the result, without figures, a
 test('home and files changed for trust contain no unconfirmed revenue claims', () => {
   // Only the task scope: llms.txt and private documents must not be read or changed.
   const files = ['index.html', 'resources-library.js', 'tests/confianza.test.cjs', 'tests/seo-technical.test.cjs', ...articles];
-  const forbidden = [['$', '500'], ['500', 'M']].map(parts => parts.join(''));
-  for (const file of new Set(files)) for (const claim of forbidden) assert.ok(!read(file).includes(claim), `${file}: unconfirmed revenue claim`);
+  // Una cifra de facturación sin miles cuenta; un precio con miles (punto) no. Partes separadas para no coincidir con este archivo.
+  const forbidden = [new RegExp('\\$' + '5' + '00(?![.\\d])'), new RegExp('5' + '00\\s?M\\b')];
+  for (const file of new Set(files)) for (const claim of forbidden) assert.doesNotMatch(read(file), claim, `${file}: unconfirmed revenue claim`);
 });
 
 test('home credentials have two consistent cards, original accessible logos and no inline styles', () => {
