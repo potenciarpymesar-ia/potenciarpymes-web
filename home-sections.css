@@ -540,3 +540,4 @@
 #main>section.proof-cases .proof-more[open] summary::after{content:'−'}
 #main>section.proof-cases .proof-more summary:focus-visible{outline:2px solid var(--pp-ink);outline-offset:2px}
 #main>section.proof-cases .proof-more p{margin:0 0 12px;font-size:.9375rem;line-height:1.55;color:var(--pps-ink-soft);overflow-wrap:anywhere}
+#main>section.proof-cases .proof-evidence>p:first-child{font-family:var(--pps-display);font-size:clamp(1.25rem,1.6vw,1.5rem);font-weight:600;font-variation-settings:'wdth' 100;line-height:1.2;letter-spacing:-.01em;color:var(--pp-ink)}
