@@ -72,8 +72,8 @@ footer > p:has(> a[href^="/recursos/"]) > a {
         <div class="dd-offer">
           <p class="dd-price">Gratis</p>
           <p class="dd-price-note">Plantilla de Notion. El plan gratis de Notion alcanza.</p>
-          <a class="button dd-cta" data-event="solicitud_kit" href="#kit-form">QUIERO EL KIT ↗</a>
-          <p class="dd-cta-note">Dejás tu nombre y WhatsApp y te lo mando. <span class="pr-confirm">a confirmar</span></p>
+          <a class="button dd-cta" data-event="solicitud_kit" href="#kit-form">ANOTARME PARA EL KIT ↗</a>
+          <p class="dd-cta-note">Te anotás con tu nombre y WhatsApp y te lo mando cuando esté listo. También podés anotarte <a class="track-whatsapp" href="https://wa.me/5491150161326?text=Hola%2C%20quiero%20anotarme%20para%20el%20Kit%20Pyme%20Digital." target="_blank" rel="noopener">por WhatsApp</a>.</p>
           <ul class="dd-facts"><li>Checklist de 10 puntos</li><li>5 prompts para WhatsApp</li><li>Tracker de métricas, también en Google Sheets</li></ul>
         </div>
       </div>
@@ -85,10 +85,10 @@ footer > p:has(> a[href^="/recursos/"]) > a {
           <label for="kit-nombre">Tu nombre</label><input id="kit-nombre" name="nombre" autocomplete="given-name" required maxlength="100">
           <label for="kit-wa">Tu WhatsApp</label><input id="kit-wa" name="whatsapp" type="tel" autocomplete="tel" required maxlength="30" placeholder="11 1234 5678">
           <input class="pr-hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="button" type="submit">QUIERO EL KIT ↗</button>
+          <button class="button" type="submit">ANOTARME PARA EL KIT ↗</button>
           <p class="dd-shot-note" id="kit-msg" role="status"></p>
         </form>
-        <div class="pr-form-ok"><p class="pr-note">Listo. Te mando el link del Kit por WhatsApp. <span class="pr-confirm">a confirmar</span></p></div>
+        <div class="pr-form-ok"><p class="pr-note">Listo, quedaste anotado. Te mando el Kit por WhatsApp cuando esté listo.</p></div>
         <script>
         (function(){var f=document.getElementById('kit-form'),m=document.getElementById('kit-msg');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var n=f.nombre.value.trim(),w=f.whatsapp.value.trim();if(!n||w.replace(/[^0-9]/g,'').length<8){m.textContent='Completá tu nombre y un WhatsApp válido.';return}m.textContent='Enviando…';fetch('/api/diagnostic-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:n,whatsapp:w,rubro:'Kit Pyme Digital (Notion)',hp:f.hp.value})}).then(function(r){if(!r.ok)throw 0;f.classList.add('is-sent');m.textContent='';window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'solicitud_kit',location:'kit'})}).catch(function(){m.textContent='No se pudo enviar. Escribime por WhatsApp y te lo mando.'})})})();
         </script>
@@ -115,10 +115,10 @@ footer > p:has(> a[href^="/recursos/"]) > a {
     <section class="wrap dd-final" aria-label="Cierre">
       <p class="dd-final-title">Ordená tu tienda con lo que uso yo.</p>
       <p class="dd-price">Gratis</p>
-      <a class="button dd-cta" data-event="solicitud_kit" href="#kit-form">QUIERO EL KIT ↗</a>
-      <p class="dd-cta-note">Dejás tu nombre y WhatsApp y te lo mando. <span class="pr-confirm">a confirmar</span></p>
+      <a class="button dd-cta" data-event="solicitud_kit" href="#kit-form">ANOTARME PARA EL KIT ↗</a>
+      <p class="dd-cta-note">Te anotás con tu nombre y WhatsApp y te lo mando cuando esté listo. También podés anotarte <a class="track-whatsapp" href="https://wa.me/5491150161326?text=Hola%2C%20quiero%20anotarme%20para%20el%20Kit%20Pyme%20Digital." target="_blank" rel="noopener">por WhatsApp</a>.</p>
     </section>
-    <a class="button dd-sticky" data-event="solicitud_kit" href="#kit-form">QUIERO EL KIT ↗</a>
+    <a class="button dd-sticky" data-event="solicitud_kit" href="#kit-form">ANOTARME PARA EL KIT ↗</a>
   </main>
   <footer class="footer"><span>© 2026 POTENCIAR PYMES · BUENOS AIRES<small class="footer-legal">FRENQUEL JONATHAN · CUIT 20-27768640-7 · Ciudad Autónoma de Buenos Aires, Argentina · <a href="mailto:info@potenciarpymes.ar">info@potenciarpymes.ar</a> · <a href="https://wa.me/5491150161326">WhatsApp +54 9 11 5016-1326</a></small></span><div class="footer-links"><a class="pp-regret" href="/arrepentimiento">Botón de arrepentimiento</a><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a><a href="https://instagram.com/potenciarpymes" target="_blank" rel="noopener">Instagram</a><a href="/eliminacion-de-datos">Eliminación de datos</a></div>
   <nav class="discovery-links" aria-label="Blog y guías prácticas">
