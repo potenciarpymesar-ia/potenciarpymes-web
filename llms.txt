@@ -50,7 +50,7 @@ Productos con precio publicado (pesos argentinos):
 - Chequeo mensual de la tienda online: $25.000 por mes, precio final. https://potenciarpymes.ar/chequeo-mensual
 - Paquetes Tiendanube con precio cerrado: $390.000, $750.000 y $1.250.000 precio final. https://potenciarpymes.ar/paquetes-tiendanube
 - Base urgente (arreglos críticos en un mes): $500.000 precio final. https://potenciarpymes.ar/base-urgente
-- Agente IA para Mercado Libre: desde $59.000 por mes, precio final (1.000 respuestas); 3.000 respuestas a $149.000. Alta: $250.000 precio final, una sola vez. https://potenciarpymes.ar/agente-ia
+- Agente IA para Mercado Libre: desde $59.000 por mes, precio final (1.000 respuestas); 3.000 respuestas a $149.000. Alta: $250.000 precio final, una sola vez, solo si se contrata el agente solo; los clientes de CRM Pymes lo suman sin alta. Prueba gratis con 10 preguntas reales de Mercado Libre. https://potenciarpymes.ar/agente-ia
 - CRM Pymes para Tiendanube: desde $39.000 por mes, precio final; planes con 500, 1.500 y 5.000 asistencias de IA. https://potenciarpymes.ar/crm-pymes
 - Kit Pyme Digital: gratis. https://potenciarpymes.ar/kit
 
