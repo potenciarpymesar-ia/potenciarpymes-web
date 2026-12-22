@@ -1,0 +1,79 @@
+/* Chequeo web: ideas de la portada (título con marcador, tablero, cinta y sombras de tinta). */
+body.pp-paper-page .svc-hero.aw-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;row-gap:clamp(24px,3vw,40px)}
+body.pp-paper-page .aw-head{grid-column:1/-1}
+body.pp-paper-page .aw-hero h1{font-size:clamp(2.5rem,6vw,5.6rem);line-height:1;letter-spacing:-.03em;max-width:none;margin:0}
+body.pp-paper-page .aw-hero h1 em{display:table;margin-top:.14em;padding:.02em .16em .08em;font-style:normal;color:var(--pp-ink);border:1.5px solid var(--pp-ink);box-shadow:6px 6px 0 var(--pp-ink);background:linear-gradient(var(--pp-lime),var(--pp-lime)) 0 0/100% 100% no-repeat;transform:rotate(-1deg)}
+
+body.pp-paper-page .aw-hero .audit-tool{margin:0;background:#fff;border:1.5px solid var(--pp-ink);box-shadow:8px 8px 0 var(--pp-ink)}
+body.pp-paper-page .aw-hero .audit-input{background:#fff;color:var(--pp-ink);border:1.5px solid var(--pp-ink);caret-color:var(--pp-ink)}
+body.pp-paper-page .aw-hero .audit-input::placeholder{color:rgba(17,17,15,.6)}
+body.pp-paper-page .aw-hero .audit-input:focus{border-color:var(--pp-ink);box-shadow:0 0 0 4px var(--pp-lime)}
+body.pp-paper-page .aw-hero .audit-submit{background:var(--pp-lime);color:var(--pp-ink);border:1.5px solid var(--pp-ink);box-shadow:4px 4px 0 var(--pp-ink);transition:transform .18s ease,box-shadow .18s ease}
+body.pp-paper-page .aw-hero .audit-submit:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pp-ink)}
+body.pp-paper-page .aw-hero .audit-submit:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--pp-ink)}
+
+/* Tablero */
+.aw-board{margin-top:28px;padding:16px 18px;background:var(--pp-ink);color:var(--pp-paper);box-shadow:6px 6px 0 rgba(17,17,15,.18)}
+.aw-board-label{margin:0 0 12px;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,238,232,.76)}
+.aw-flap{display:flex;align-items:center;gap:3px;min-height:58px;border-block:1px solid rgba(240,238,232,.18);font-family:var(--pp-font-display);font-size:clamp(1rem,2vw,1.8rem);font-weight:800;color:var(--pp-lime);white-space:nowrap;overflow:hidden;perspective:420px}
+.aw-cell{display:inline-grid;place-items:center;width:1em;height:1.3em;flex:none;background:linear-gradient(#22221f calc(50% - .5px),#000 50%,#22221f calc(50% + .5px))}
+body.pp-paper-page .aw-board .aw-summary{margin:10px 0 0;min-height:3em;font-size:.86rem;line-height:1.5;color:var(--pp-paper)}
+
+/* Cinta */
+.aw-marquee{overflow:hidden;background:var(--pp-ink);color:var(--pp-paper)}
+.aw-track{display:flex;width:max-content}
+.aw-track ul{display:flex;flex:none;margin:0;padding:0;list-style:none}
+.aw-track li{display:flex;align-items:center;gap:26px;padding:18px 26px 18px 0;font-family:var(--pp-font-display);font-size:clamp(1.05rem,1.9vw,1.55rem);font-weight:700;text-transform:uppercase;white-space:nowrap}
+.aw-track li::after{content:'';width:9px;height:9px;background:var(--pp-lime);transform:rotate(45deg)}
+.aw-controls{display:flex;justify-content:flex-end;padding:10px 20px 0}
+.aw-controls button{min-height:44px;padding:8px 12px;background:var(--pp-paper);color:var(--pp-ink);border:1px solid var(--pp-ink);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.aw-controls button[hidden]{display:none}
+
+/* Qué mira: franja de cuatro, como los frentes de la portada */
+body.pp-paper-page .svc-section ul.aw-signals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;list-style:none}
+body.pp-paper-page .svc-section ul.aw-signals li{margin:0;padding:22px 18px;background:#fff;border:1.5px solid var(--pp-ink);box-shadow:5px 5px 0 var(--pp-ink);font-family:var(--pp-font-display);font-size:1.15rem;font-weight:700;line-height:1.3;transition:background-color .2s ease}
+body.pp-paper-page .svc-section ul.aw-signals li::before{content:none}
+body.pp-paper-page .svc-section ul.aw-signals li:hover{background:var(--pp-lime)}
+
+/* Lo que no ve: bloque en tinta para cortar el ritmo */
+body.pp-paper-page .svc-body .svc-section.aw-locked{padding:clamp(24px,4vw,48px);margin-top:56px;background:var(--pp-ink);box-shadow:8px 8px 0 var(--pp-lime)}
+body.pp-paper-page .aw-locked :is(h2,p,p a){color:var(--pp-paper)}
+body.pp-paper-page .aw-locked .pr-locked li{color:var(--pp-ink);padding:14px 16px 14px 44px}
+body.pp-paper-page .svc-body .svc-section h2{max-width:none;font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.05}
+body.pp-paper-page .aw-locked a{border-color:var(--pp-lime)}
+
+@media(max-width:960px){
+  body.pp-paper-page .svc-hero.aw-hero{grid-template-columns:minmax(0,1fr)}
+  /* En celular el formulario va antes que el texto largo. */
+  body.pp-paper-page .aw-hero .audit-tool{order:1}
+  body.pp-paper-page .aw-copy{order:2}
+  body.pp-paper-page .svc-section ul.aw-signals{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  body.pp-paper-page .svc-section ul.aw-signals{grid-template-columns:minmax(0,1fr)}
+  .aw-flap{font-size:.95rem;gap:2px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .aw-track{animation:aw-marquee 40s linear infinite}
+  .aw-paused .aw-track{animation-play-state:paused}
+  body.pp-paper-page .aw-hero h1 em{animation:aw-marker .7s .35s cubic-bezier(.65,0,.35,1) backwards}
+  /* En celular el título no se esconde: igual que en la portada. */
+  @media(min-width:781px){body.pp-paper-page .aw-hero h1{animation:aw-curtain .8s cubic-bezier(.16,1,.3,1) backwards}}
+  @supports (animation-timeline:view()){
+    body.pp-paper-page ul.aw-signals li,body.pp-paper-page .aw-locked li{animation:aw-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    body.pp-paper-page .aw-signals li:nth-child(2),body.pp-paper-page .aw-locked li:nth-child(2){animation-range:entry 15% entry 115%}
+    body.pp-paper-page .aw-signals li:nth-child(3),body.pp-paper-page .aw-locked li:nth-child(3){animation-range:entry 30% entry 130%}
+    body.pp-paper-page .aw-signals li:nth-child(4),body.pp-paper-page .aw-locked li:nth-child(4){animation-range:entry 45% entry 145%}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .aw-track{width:auto}
+  .aw-track ul{flex-wrap:wrap;padding-inline:20px}
+  .aw-track ul[aria-hidden]{display:none}
+  body.pp-paper-page .aw-hero .audit-submit{transition:none}
+}
+@keyframes aw-marquee{to{transform:translateX(-50%)}}
+@keyframes aw-marker{from{background-size:0 100%}}
+@keyframes aw-curtain{from{clip-path:inset(0 0 100% 0);transform:translateY(28px)}to{clip-path:inset(-12px -12px -16px -12px)}}
+@keyframes aw-rise{from{opacity:0;transform:translateY(36px)}}

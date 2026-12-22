@@ -1313,6 +1313,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 </style>
   <link rel="stylesheet" href="/assets/visibilidad-ia.css">
 <link rel="stylesheet" href="/assets/productos.css">
+<link rel="stylesheet" href="/assets/auditoria-web.css">
 <link rel="stylesheet" href="/pp-editorial.css">
 </head>
 <body class="pp-paper-page pp-nav-space" data-service="auditoria-web">
@@ -1326,14 +1327,21 @@ footer > p:has(> a[href^="/recursos/"]) > a {
     </div>
   </header>
 <main id="main">
-  <section class="section svc-hero container reveal">
-    <div>
+  <section class="section svc-hero aw-hero container reveal">
+    <div class="aw-head">
       <span class="svc-tag">PRIMERA LECTURA GRATIS</span>
       <h1>Mirá tu web como la ve Google. <em>Gratis, en un minuto.</em></h1>
+    </div>
+    <div class="aw-copy">
       <p class="lead ia-answer">En Potenciar Pymes ofrezco un chequeo web gratis para pymes argentinas que quieren revisar señales públicas de SEO, medición y vías de contacto. Ingresá la dirección de tu sitio, sin contraseñas ni acceso a cuentas. Los resultados muestran señales observables que pueden requerir validación; no reemplazan una revisión humana completa.</p>
     <p class="ia-updated">Última actualización: diciembre de 2026</p>
       <p class="lead">Sin contraseñas ni acceso a tus cuentas. Los resultados muestran señales observables que pueden requerir validación.</p>
       <a class="audit-complete-link" href="/diagnostico-digital">CONOCER EL DIAGNÓSTICO COMPLETO ↗</a>
+      <div class="aw-board" aria-hidden="true">
+        <p class="aw-board-label">Qué mira este chequeo</p>
+        <div class="aw-flap" id="awBoard">SEO TÉCNICO</div>
+        <p class="aw-summary" id="awSummary">SEO técnico: título, meta description, robots.txt, sitemap, HTTPS</p>
+      </div>
     </div>
       <div class="audit-tool" id="auditTool" aria-label="Chequeo web gratis">
         <div class="audit-step active" id="auditStepUrl">
@@ -1398,18 +1406,26 @@ footer > p:has(> a[href^="/recursos/"]) > a {
       </div>
   </section>
 
+  <div class="aw-marquee">
+    <div class="aw-track">
+      <ul aria-label="Señales que mira el chequeo"><li>Título</li><li>Meta description</li><li>robots.txt</li><li>Sitemap</li><li>HTTPS</li><li>Datos estructurados</li><li>llms.txt</li><li>GA4</li><li>GTM</li><li>Meta Pixel</li><li>Google Ads</li><li>Formularios</li><li>WhatsApp</li></ul>
+      <ul aria-hidden="true"><li>Título</li><li>Meta description</li><li>robots.txt</li><li>Sitemap</li><li>HTTPS</li><li>Datos estructurados</li><li>llms.txt</li><li>GA4</li><li>GTM</li><li>Meta Pixel</li><li>Google Ads</li><li>Formularios</li><li>WhatsApp</li></ul>
+    </div>
+  </div>
+  <div class="aw-controls"><button type="button" id="awPause" aria-pressed="false" hidden>Pausar animación</button></div>
+
   <div class="section svc-body container">
     <section class="svc-section reveal">
       <h2>Qué mira este chequeo</h2>
-      <ul>
-        <li>SEO técnico: título, meta description, robots.txt, sitemap, HTTPS</li>
-        <li>Presencia de datos estructurados (JSON-LD) y llms.txt</li>
-        <li>Presencia de referencias a GA4, GTM, Meta Pixel y Google Ads en el HTML público</li>
-        <li>Presencia de formularios y enlaces a WhatsApp en la página</li>
+      <ul class="aw-signals">
+        <li data-flap="SEO TÉCNICO">SEO técnico: título, meta description, robots.txt, sitemap, HTTPS</li>
+        <li data-flap="DATOS PARA IA">Presencia de datos estructurados (JSON-LD) y llms.txt</li>
+        <li data-flap="MEDICIÓN">Presencia de referencias a GA4, GTM, Meta Pixel y Google Ads en el HTML público</li>
+        <li data-flap="CONTACTO">Presencia de formularios y enlaces a WhatsApp en la página</li>
       </ul>
     </section>
 
-    <section class="svc-section reveal">
+    <section class="svc-section aw-locked reveal">
       <h2>Lo que la primera lectura no ve</h2>
       <p>La primera lectura mira 20 señales públicas. El Diagnóstico Digital Completo revisa más de 140 puntos con acceso a tus cuentas:</p>
       <ul class="pr-locked">
@@ -1782,6 +1798,7 @@ footer > p:has(> a[href^="/recursos/"]) > a {
 }
 </script>
 <script src="/design-system.js" defer></script>
+<script src="/assets/auditoria-web.js" defer></script>
 <div class="consumer-notice" style="box-sizing:border-box;width:100%;padding:20px 24px;background:#11110F;color:#aaa;font-size:12px;line-height:1.6;text-align:center;letter-spacing:normal;"><p style="margin:0;color:inherit;font:inherit;">Dirección General de Defensa y Protección al Consumidor<br>Para consultas y/o denuncias <a href="https://buenosaires.gob.ar/defensaconsumidor/como-denunciar" style="color:inherit;text-decoration:underline;font:inherit;">Ingrese aquí</a></p></div>
 </body>
 </html>
