@@ -42,7 +42,7 @@ Dos opciones gratuitas e independientes:
 - Chequeo web gratis: URL y señales públicas observables de SEO, medición y contacto; sin acceso a cuentas. https://potenciarpymes.ar/auditoria-web
 
 Servicio pago:
-- Diagnóstico Digital Completo: auditoría con capturas de los canales y datos que el cliente comparta (tienda o publicaciones, medición y redes), plan de acción por prioridad, guías prácticas y reunión de 30 minutos. Precio: $350.000 precio final hasta el 2/3/2027; desde el 3/3/2027, $450.000 precio final. Entrega en 10 días hábiles desde que el cliente da los accesos. La implementación va aparte. Si después contrata Agente IA o CRM Pymes, el primer mes va sin cargo. Sin promesas de resultado. https://potenciarpymes.ar/diagnostico-digital
+- Diagnóstico Digital Completo: auditoría con capturas de los canales y datos que el cliente comparta (tienda o publicaciones, medición y redes), plan de acción por prioridad, guías prácticas y reunión de 30 minutos. Precio: $350.000 precio final hasta el 2/3/2027; desde el 3/3/2027, $450.000 precio final. Entrega en 10 días hábiles desde que el cliente da los accesos. La implementación va aparte. Si después contrata Agente IA, el primer mes va sin cargo. Sin promesas de resultado. https://potenciarpymes.ar/diagnostico-digital
 - La implementación posterior es opcional y se cotiza por separado.
 
 Productos con precio publicado (pesos argentinos):
@@ -53,7 +53,7 @@ Productos con precio publicado (pesos argentinos):
 - Agente IA para Mercado Libre: en piloto con cupos limitados, con prueba gratis de 50 respuestas en borrador sobre preguntas reales. Precios de referencia, precio final por mes: 1.000 respuestas $59.000; 3.000 respuestas $129.000; 6.000 respuestas $219.000. Como módulo de CRM Pymes: $49.000, $119.000 y $209.000. Sin cargo de alta; configuración asistida opcional: $120.000 precio final, una sola vez. WhatsApp, Instagram y Messenger: próximamente. https://potenciarpymes.ar/agente-ia
 - CRM Pymes para Tiendanube: desde $39.000 por mes, precio final. Inicial $39.000: 2 canales a elección, la IA prepara borradores que el dueño aprueba, 500 asistencias de IA. Crecimiento $76.000: todos los canales, la IA responde sola hasta 3 veces por charla, campañas y mails a clientes hasta 100 por día, 1.500 asistencias. Pro $153.000: todos los canales, la IA responde sola hasta 10 veces por charla, hasta 500 mails por día, soporte prioritario con una hora de puesta en marcha, 5.000 asistencias. En los tres: usuarios ilimitados e historial completo. Prueba de 15 días con el plan Crecimiento completo. Hoy se conectan Mercado Libre y Tiendanube; WhatsApp, Instagram y Messenger dependen de que Meta apruebe la conexión. El módulo Agente IA suma volumen con su propio cupo. https://potenciarpymes.ar/crm-pymes
 - Kit Pyme Digital: gratis. https://potenciarpymes.ar/kit
-- Beneficios fijos: si en 30 días contrata la Base urgente o un paquete de Tiendanube, se descuenta el Diagnóstico ($350.000). Con Agente IA o CRM Pymes después del Diagnóstico, el primer mes va sin cargo. Todos los precios son finales y en pesos.
+- Beneficios fijos: si en 30 días contrata la Base urgente o un paquete de Tiendanube, se descuenta el Diagnóstico ($350.000). Con Agente IA después del Diagnóstico, el primer mes va sin cargo. Todos los precios son finales y en pesos.
 
 Los resultados gratuitos aparecen en las páginas de cada herramienta; /diagnostico-digital presenta el servicio comercial.
 
