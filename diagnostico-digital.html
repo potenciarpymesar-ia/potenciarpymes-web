@@ -96,6 +96,7 @@ body.pp-paper-page .button.dd-sticky{display:none}
 }
 </style>
 <link rel="stylesheet" href="/assets/productos.css">
+<link rel="stylesheet" href="/assets/diagnostico.css">
 <link rel="stylesheet" href="/pp-editorial.css">
 </head>
 <body class="pp-paper-page pp-home-style dd-page">
@@ -110,11 +111,12 @@ body.pp-paper-page .button.dd-sticky{display:none}
   <main id="contenido">
     <section class="hero dd-hero">
       <div class="wrap dd-hero-grid">
-        <div>
+        <div class="dd-head">
           <p class="eyebrow">Diagnóstico Digital Completo</p>
           <h1>Dejá de adivinar qué arreglar <em>primero.</em></h1>
-          <p class="dd-lead">Reviso tu tienda o tus publicaciones, la medición y tus redes. Te llevás un plan claro: qué cambiar, en qué orden y por qué.</p>
         </div>
+        <div class="dd-buy">
+          <p class="dd-lead">Reviso tu tienda o tus publicaciones, la medición y tus redes. Te llevás un plan claro: qué cambiar, en qué orden y por qué.</p>
         <div class="dd-offer">
           <p class="dd-price">$350.000 <span>precio final</span></p>
           <p class="dd-price-note">Precio de lanzamiento hasta el 2/3/2027. Desde el 3/3/2027, $450.000 precio final.</p>
@@ -122,11 +124,26 @@ body.pp-paper-page .button.dd-sticky{display:none}
           <p class="dd-cta-note">Me escribís por WhatsApp y te paso las condiciones y el link de Mercado Pago.</p>
           <ul class="dd-facts"><li>Reunión de 30 minutos: te explico el porqué de cada punto</li><li>Entrega en 10 días hábiles desde que me das los accesos</li><li>La implementación va aparte</li></ul>
         </div>
+        </div>
+        <!-- TEXTO A APROBAR -->
+        <figure class="dd-plan">
+          <figcaption><strong>Tu plan, por prioridad</strong><span>Ejemplo ilustrativo: el orden real sale de tu revisión.</span></figcaption>
+          <ol class="dd-sort">
+            <li style="--from:2;--x:-6px;--tilt:-2.5deg"><b>1</b><span>Medición de ventas</span><em>Resolver ya</em></li>
+            <li style="--from:2;--x:14px;--tilt:2deg"><b>2</b><span>Fichas de producto</span><em>Resolver ya</em></li>
+            <li style="--from:-2;--x:-14px;--tilt:1.5deg"><b>3</b><span>WhatsApp y consultas</span><em>Después</em></li>
+            <li style="--from:-2;--x:8px;--tilt:-2deg"><b>4</b><span>Contenido en redes</span><em>Puede esperar</em></li>
+          </ol>
+        </figure>
       </div>
     </section>
 
+    <!-- TEXTO A APROBAR -->
+    <div class="dd-marquee"><div class="dd-track"><ul><li>Tienda online</li><li>Publicaciones</li><li>Medición</li><li>Search Console</li><li>Redes sociales</li><li>Capturas</li><li>Plan por prioridad</li><li>Guías prácticas</li><li>Reunión de 30 minutos</li></ul><ul aria-hidden="true"><li>Tienda online</li><li>Publicaciones</li><li>Medición</li><li>Search Console</li><li>Redes sociales</li><li>Capturas</li><li>Plan por prioridad</li><li>Guías prácticas</li><li>Reunión de 30 minutos</li></ul></div></div>
+    <div class="dd-controls"><button type="button" id="ddPause" aria-pressed="false" hidden>Pausar animación</button></div>
+
     <div class="wrap dd-body">
-      <section class="pp-proof" aria-labelledby="dd-suena">
+      <section class="pp-proof dd-band" aria-labelledby="dd-suena">
         <h2 id="dd-suena" class="pp-section-title">¿Te suena <em>conocido?</em></h2>
         <ul class="dd-pains">
           <li>Entra gente a tu tienda, pero compran pocos y no sabés por qué.</li>
@@ -139,16 +156,21 @@ body.pp-paper-page .button.dd-sticky{display:none}
       <section class="pp-proof" aria-labelledby="dd-incluye">
         <h2 id="dd-incluye" class="pp-section-title">Qué te <em>llevás</em></h2>
         <p class="pp-proof-intro ia-answer">El Diagnóstico Digital Completo de Potenciar Pymes es una revisión de tu tienda o tus publicaciones, la medición y las redes, con un plan de acción por prioridad. Cuesta $350.000 precio final hasta el 2/3/2027 y lo recibís en 10 días hábiles desde que me das los accesos.</p>
-        <ol class="pp-numgrid pp-includes">
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Ves qué está fallando.</strong><p>Una auditoría con capturas de tu tienda o publicaciones, la medición y las redes. Reviso todos los canales y datos que me compartas, en todo lo que mi auditoría pueda analizar e informar.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">02</span><strong>Sabés por dónde empezar.</strong><p>Un plan de acción por prioridad: qué resolver ya y qué puede esperar, para no gastar tiempo ni plata en lo que todavía no importa.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Podés avanzar por tu cuenta.</strong><p>Guías prácticas para resolver vos lo que esté a tu alcance.</p></li>
-    <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Entendés el porqué.</strong><p>Una reunión de 30 minutos donde te explico qué encontré, por qué importa cada punto y qué haría primero.</p></li>
+        <ol class="pp-numgrid pp-includes dd-stack">
+    <li class="pp-numgrid-item" style="--n:0"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Ves qué está fallando.</strong><p>Una auditoría con capturas de tu tienda o publicaciones, la medición y las redes. Reviso todos los canales y datos que me compartas, en todo lo que mi auditoría pueda analizar e informar.</p></li>
+    <li class="pp-numgrid-item" style="--n:1"><span class="pp-numgrid-num" aria-hidden="true">02</span><strong>Sabés por dónde empezar.</strong><p>Un plan de acción por prioridad: qué resolver ya y qué puede esperar, para no gastar tiempo ni plata en lo que todavía no importa.</p></li>
+    <li class="pp-numgrid-item" style="--n:2"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Podés avanzar por tu cuenta.</strong><p>Guías prácticas para resolver vos lo que esté a tu alcance.</p></li>
+    <li class="pp-numgrid-item" style="--n:3"><span class="pp-numgrid-num" aria-hidden="true">04</span><strong>Entendés el porqué.</strong><p>Una reunión de 30 minutos donde te explico qué encontré, por qué importa cada punto y qué haría primero.</p></li>
         </ol>
       </section>
 
       <section class="pp-proof" aria-labelledby="dd-vs">
         <h2 id="dd-vs" class="pp-section-title">Gratis o <em>completo</em></h2>
+        <!-- TEXTO A APROBAR -->
+        <div class="dd-depth">
+          <figure><figcaption><b>20</b>señales públicas en la primera lectura gratis</figcaption><div class="dd-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+          <figure><figcaption><b>+140</b>puntos revisados en el Diagnóstico Digital Completo</figcaption><div class="dd-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+        </div>
         <table class="pr-table"><thead><tr><th scope="col">Primera lectura gratis</th><th scope="col">Diagnóstico Digital Completo</th></tr></thead><tbody>
           <tr><td>20 señales públicas de tu web</td><td class="pr-yes">Más de 140 puntos revisados</td></tr>
           <tr><td>Sin acceso a tus cuentas</td><td class="pr-yes">Medición, Search Console, tienda y canales por dentro</td></tr>
@@ -188,7 +210,7 @@ body.pp-paper-page .button.dd-sticky{display:none}
 
       <section class="pp-proof" aria-labelledby="dd-como">
         <h2 id="dd-como" class="pp-section-title">Cuatro pasos y <em>listo</em></h2>
-        <ol class="pp-numgrid pp-includes">
+        <ol class="pp-numgrid pp-includes dd-steps">
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">01</span><strong>Me escribís.</strong><p>Contame qué vendés y por dónde.</p></li>
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">02</span><strong>Pagás.</strong><p>Te mando las condiciones y el link de Mercado Pago.</p></li>
     <li class="pp-numgrid-item"><span class="pp-numgrid-num" aria-hidden="true">03</span><strong>Me das los accesos.</strong><p>Me invitás como usuario con permiso limitado. Nunca te pido contraseñas.</p></li>
@@ -244,8 +266,9 @@ body.pp-paper-page .button.dd-sticky{display:none}
     (function(){var sticky=document.querySelector('.dd-sticky');var buttons=document.querySelectorAll('.dd-cta');if(!sticky)return;if(!('IntersectionObserver'in window)){sticky.classList.add('is-visible');return}var visible=new Set();var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)visible.add(entry.target);else visible.delete(entry.target)});sticky.classList.toggle('is-visible',visible.size===0)});buttons.forEach(function(button){observer.observe(button)})})();
   </script>
 <script src="/design-system.js" defer></script>
-<script src="/vendor/gsap-3.13.0.min.js" defer></script>
-<script src="/assets/productos-motion.js" defer></script>
+<script>
+    (function(){var b=document.getElementById('ddPause');if(!b||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;b.hidden=false;b.addEventListener('click',function(){var p=document.body.classList.toggle('dd-paused');b.textContent=p?'Reanudar animación':'Pausar animación';b.setAttribute('aria-pressed',String(p))})})();
+</script>
 <div class="consumer-notice" style="box-sizing:border-box;width:100%;padding:20px 24px;background:#11110F;color:#aaa;font-size:12px;line-height:1.6;text-align:center;letter-spacing:normal;"><p style="margin:0;color:inherit;font:inherit;">Dirección General de Defensa y Protección al Consumidor<br>Para consultas y/o denuncias <a href="https://buenosaires.gob.ar/defensaconsumidor/como-denunciar" style="color:inherit;text-decoration:underline;font:inherit;">Ingrese aquí</a></p></div>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"$350.000 precio final hasta el 2/3/2027. Desde el 3/3/2027, $450.000 precio final. Incluye lo mismo."}},{"@type":"Question","name":"¿Cuánto tarda?","acceptedAnswer":{"@type":"Answer","text":"10 días hábiles desde que me das los accesos."}},{"@type":"Question","name":"¿Cómo pago?","acceptedAnswer":{"@type":"Answer","text":"Con un link de pago de Mercado Pago. Te emito factura."}},{"@type":"Question","name":"¿Qué canales revisás?","acceptedAnswer":{"@type":"Answer","text":"Todos los que me compartas, en todo lo que mi auditoría pueda analizar e informar."}},{"@type":"Question","name":"¿Incluye hacer los cambios?","acceptedAnswer":{"@type":"Answer","text":"No. La implementación va aparte y es opcional. Si querés que la haga yo, está la Base urgente: un mes, precio cerrado."}},{"@type":"Question","name":"¿En qué se diferencia de la primera lectura gratis?","acceptedAnswer":{"@type":"Answer","text":"La primera lectura mira 20 señales públicas sin acceso a tus cuentas. El diagnóstico revisa más de 140 puntos por dentro y te deja un plan por prioridad con reunión."}},{"@type":"Question","name":"¿Me asegurás más ventas?","acceptedAnswer":{"@type":"Answer","text":"No. El diagnóstico te muestra qué mejorar y en qué orden; las ventas dependen de más cosas."}},{"@type":"Question","name":"¿Puedo arrepentirme?","acceptedAnswer":{"@type":"Answer","text":"Sí. Si contratás como consumidor final, tenés 10 días corridos para arrepentirte sin costo. Si contratás para tu negocio, podés cancelar cuando quieras: antes de darme los accesos te devuelvo todo; si ya empecé, pagás solo lo trabajado."}}]}</script>
 </body>
