@@ -34,6 +34,9 @@ body.pp-paper-page.pp-home-style section.dd-hero h1 em{display:inline-block;padd
 /* Títulos de sección más grandes */
 body.pp-paper-page.pp-home-style .dd-body .pp-section-title{font-size:clamp(2.4rem,5.6vw,4.8rem);max-width:18ch}
 
+/* Palabra destacada en Bricolage, como la del título principal (sin la serif de las fichas). */
+body.pp-paper-page.pp-home-style .dd-body .pp-section-title em{font-family:var(--pp-font-display);font-style:normal;font-weight:800;letter-spacing:inherit}
+
 /* ¿Te suena?: bloque en tinta */
 body.pp-paper-page .dd-body .dd-band{padding:clamp(26px,5vw,64px);background:var(--pp-ink);box-shadow:10px 10px 0 var(--pp-lime)}
 body.pp-paper-page.pp-home-style .dd-band h2.pp-section-title,body.pp-paper-page.pp-home-style .dd-band h2 em{color:var(--pp-paper);background:none}
