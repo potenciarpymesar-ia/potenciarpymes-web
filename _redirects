@@ -2,6 +2,8 @@ https://www.potenciarpymes.ar/* https://potenciarpymes.ar/:splat 301!
 http://www.potenciarpymes.ar/* https://potenciarpymes.ar/:splat 301!
 http://potenciarpymes.ar/* https://potenciarpymes.ar/:splat 301!
 
+/kit-gratis /kit 302
+
 /diagnostico /diagnostico.html 200
 /diagnostico.html /diagnostico 301
 
