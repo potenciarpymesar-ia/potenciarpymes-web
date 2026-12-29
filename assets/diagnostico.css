@@ -18,7 +18,7 @@ body.pp-paper-page.pp-home-style section.dd-hero h1 em{display:inline-block;padd
 .dd-sort{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .dd-sort li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:68px;padding:0 14px;background:var(--pp-paper);color:var(--pp-ink);font-weight:800;line-height:1.25}
 .dd-sort b{display:grid;place-items:center;width:34px;height:34px;background:var(--pp-ink);color:var(--pp-lime);font-family:var(--pp-font-display);font-size:1.15rem}
-.dd-sort em{padding:5px 8px;border:1px solid var(--pp-ink);font-size:.625rem;font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.dd-sort em{padding:5px 8px;border:1px solid var(--pp-ink);font-size:.6875rem;font-style:normal;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .dd-sort li:nth-child(-n+2) em{background:var(--pp-lime)}
 
 /* Cinta */
@@ -75,6 +75,11 @@ body.pp-paper-page section.dd-final{margin-bottom:56px;padding:clamp(40px,7vw,96
 body.pp-paper-page .dd-final .dd-final-title{font-size:clamp(2.4rem,6.4vw,5.6rem);line-height:1.02;color:var(--pp-paper)}
 body.pp-paper-page .dd-final :is(p,a:not(.button),.ia-updated){color:var(--pp-paper)}
 body.pp-paper-page.pp-home-style .dd-final .button.dd-cta{box-shadow:6px 6px 0 var(--pp-paper);min-height:60px;padding:19px 30px;font-size:.9375rem}
+
+.dd-final .dd-price-note a{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+
+/* La barra fija de celular no tapa lo que se enfoca con teclado (WCAG 2.4.11). */
+@media(max-width:767px){html{scroll-padding-bottom:96px}}
 
 @media(max-width:900px){
   body.pp-paper-page .dd-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "buy" "plan"}
