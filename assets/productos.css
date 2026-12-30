@@ -39,3 +39,5 @@ body.pp-paper-page .button:hover{transform:translate(2px,2px);box-shadow:2px 2px
 @media (max-width:800px){.pr-plans,.pr-demo{grid-template-columns:minmax(0,1fr)}.pr-plan.is-featured{transform:none}.pr-table{font-size:.875rem}.pr-table th,.pr-table td{padding:10px}}
 @media (max-width:767px){.pr-motion-toggle{bottom:76px}}
 @media (prefers-reduced-motion:reduce){body.pp-paper-page .button,body.pp-paper-page .button:hover{transition:none;transform:none}}
+/* Tablas de 4 columnas: que entren en el celular sin desbordar. */
+@media (max-width:480px){.pr-table:has(th:nth-child(4)){font-size:.75rem;hyphens:auto;overflow-wrap:anywhere}.pr-table:has(th:nth-child(4)) :is(th,td){padding:8px 5px}.pr-table:has(th:nth-child(4)) th{font-size:.625rem;letter-spacing:0;hyphens:manual;overflow-wrap:normal}.pr-table:has(th:nth-child(4)) td:first-child{width:31%}}
